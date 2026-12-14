@@ -584,7 +584,7 @@
             color: #ffffff;
         }
 
-        /* Acordeón de Pagos por Mesa / Familia */
+        /* Acordeón de Pagos por Familia */
         .pay-summary-strip {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -1112,7 +1112,7 @@
                     <div class="brand-subtitle">GALA 27 DIC · 19:30 HRS</div>
                     <div class="brand-title">Cena de Acción de Gracias</div>
                     <div class="brand-desc">
-                        <span>Panel de mesas, recaudación y ensaladas · Centro Cristiano Manzanal</span>
+                        <span>Panel de familias, recaudación y ensaladas · Centro Cristiano Manzanal</span>
                         <span id="cloudSyncBadge" style="display:inline-flex; align-items:center; gap:5px; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:99px; background:rgba(212,175,55,0.22); color:var(--bordo-primary);">
                             <i class="fa-solid fa-cloud"></i> Listo para conectar
                         </span>
@@ -1175,7 +1175,7 @@
                 </button>
             </div>
 
-            <!-- Tabla Unificada y por Mesa (Colapsable) -->
+            <!-- Tabla Unificada y por Familia (Colapsable) -->
             <div class="table-card" id="tablaSection">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; cursor:pointer;" onclick="toggleListaInvitados()">
                     <div style="display:flex; align-items:center; gap:12px;">
@@ -1184,7 +1184,7 @@
                         </div>
                         <div>
                             <h3 style="font-family:'Cinzel Decorative', serif; font-size:1.1rem; font-weight:900; color:var(--bordo-primary);">
-                                Directorio de Invitados y Mesas
+                                Directorio de Invitados y Familias
                             </h3>
                             <p style="font-size:0.8rem; color:var(--text-muted); font-weight:600; margin-top:2px;">
                                 <span id="tablaResumenCount">0 invitados registrados</span> · Toca para ver o buscar en la lista completa
@@ -1218,7 +1218,7 @@
                                 <i class="fa-solid fa-list-ul"></i> Lista Invitados
                             </button>
                             <button class="tab-btn" id="tabFamilias" onclick="cambiarVistaTabla('familias')">
-                                <i class="fa-solid fa-people-roof"></i> Por Reserva / Mesa
+                                <i class="fa-solid fa-people-roof"></i> Por Reserva / Familia
                             </button>
                         </div>
                     </div>
@@ -1278,13 +1278,13 @@
             <div id="checkinChecklistContainer" class="checkin-grid"></div>
         </div>
 
-        <!-- ==================== VISTA DEDICADA: CONTROL DE PAGOS POR MESA ==================== -->
+        <!-- ==================== VISTA DEDICADA: CONTROL DE PAGOS POR FAMILIA ==================== -->
         <div id="paymentControlView" class="sub-view">
             <div class="sub-header-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
                     <div>
                         <h2 style="font-family:'Cinzel Decorative', serif; color:var(--bordo-primary); font-size:1.35rem; font-weight:900;">
-                            <i class="fa-solid fa-coins" style="color:var(--gold-dark);"></i> Control de Pagos por Mesa
+                            <i class="fa-solid fa-coins" style="color:var(--gold-dark);"></i> Control de Pagos por Familia
                         </h2>
                         <p style="font-size:0.86rem; color:var(--text-muted); font-weight:600; margin-top:2px;">
                             Revisa los comprobantes adjuntados en Drive o marca pagos recibidos en recepción.
@@ -1324,10 +1324,10 @@
                         <input type="text" id="paySearchInput" placeholder="Buscar por titular, código #AG- o integrante..." oninput="renderVistaPagos()">
                     </div>
                     <div class="view-tabs">
-                        <button class="tab-btn active" id="payFilterTodos" onclick="setPayFilter('todos')">Todas las Mesas</button>
+                        <button class="tab-btn active" id="payFilterTodos" onclick="setPayFilter('todos')">Todas las Familias</button>
                         <button class="tab-btn" id="payFilterComprobantes" onclick="setPayFilter('comprobantes')">Con Comprobante</button>
                         <button class="tab-btn" id="payFilterPendientes" onclick="setPayFilter('pendientes')">Con Saldo Pendiente</button>
-                        <button class="tab-btn" id="payFilterPagados" onclick="setPayFilter('pagados')">Mesa Pagada ✓</button>
+                        <button class="tab-btn" id="payFilterPagados" onclick="setPayFilter('pagados')">Familia Pagada ✓</button>
                     </div>
                 </div>
             </div>
@@ -1364,7 +1364,7 @@
                         <div class="pay-stat-num" id="balTotalPendiente" style="color:#b45309;">$0</div>
                     </div>
                     <div class="pay-stat-box">
-                        <div class="pay-stat-label">Mesas con Ensalada</div>
+                        <div class="pay-stat-label">Familias con Ensalada</div>
                         <div class="pay-stat-num" id="balTotalEnsaladas" style="color:var(--gold-dark);">0 de 0</div>
                     </div>
                 </div>
@@ -1383,7 +1383,7 @@
                 </div>
                 <div class="chart-card">
                     <h3><i class="fa-solid fa-bowl-food" style="color:var(--bordo-primary);"></i> Ensaladas Comprometidas</h3>
-                    <div class="chart-hint"><i class="fa-solid fa-hand-pointer"></i> Toca un segmento para filtrar mesas</div>
+                    <div class="chart-hint"><i class="fa-solid fa-hand-pointer"></i> Toca un segmento para filtrar familias</div>
                     <div class="chart-wrapper"><canvas id="chartEnsaladas"></canvas></div>
                 </div>
             </div>
@@ -1482,7 +1482,7 @@
 
                 <div style="background:#ffffff; border:1.5px solid var(--border-gold); border-radius:16px; padding:12px; margin-top:4px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                        <span style="font-size:0.8rem; font-weight:800; color:var(--bordo-primary);">Acompañantes en esta mesa</span>
+                        <span style="font-size:0.8rem; font-weight:800; color:var(--bordo-primary);">Acompañantes de esta familia</span>
                         <button type="button" class="btn btn-gold" style="padding:5px 10px; font-size:0.76rem;" onclick="agregarAcompWalkin()">
                             <i class="fa-solid fa-plus"></i> Agregar
                         </button>
@@ -2023,9 +2023,9 @@
             }
 
             const activos = grupo.miembros.filter(m => !esNoAsiste(m.stableKey));
-            const totalMesa = activos.reduce((s, m) => s + m.valor, 0);
-            const pagadoMesa = activos.filter(m => m.valor > 0 && paymentMap[m.stableKey]).reduce((s, m) => s + m.valor, 0);
-            const pagadoCompleto = pagadoMesa >= totalMesa;
+            const totalFamilia = activos.reduce((s, m) => s + m.valor, 0);
+            const pagadoFamilia = activos.filter(m => m.valor > 0 && paymentMap[m.stableKey]).reduce((s, m) => s + m.valor, 0);
+            const pagadoCompleto = pagadoFamilia >= totalFamilia;
 
             const comprobanteBtn = grupo.comprobanteUrl
                 ? `<a href="${grupo.comprobanteUrl}" target="_blank" rel="noopener" class="btn-receipt" style="margin-top:6px;"><i class="fa-solid fa-receipt"></i> Ver Comprobante Adjunto</a>`
@@ -2039,7 +2039,7 @@
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
                             <span class="badge badge-bordo">${grupo.codigoCupon}</span>
                             <span class="badge ${pagadoCompleto ? 'badge-green' : 'badge-amber'}">
-                                ${pagadoCompleto ? `Pagado ✓ (${formatearCLP(totalMesa)})` : `Pendiente: ${formatearCLP(totalMesa - pagadoMesa)}`}
+                                ${pagadoCompleto ? `Pagado ✓ (${formatearCLP(totalFamilia)})` : `Pendiente: ${formatearCLP(totalFamilia - pagadoFamilia)}`}
                             </span>
                         </div>
 
@@ -2055,11 +2055,11 @@
                         </div>
 
                         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-                            <button type="button" class="btn btn-gala" style="padding:10px; font-size:0.82rem;" onclick="darIngresoMesaQR('${grupo.groupId}')">
+                            <button type="button" class="btn btn-gala" style="padding:10px; font-size:0.82rem;" onclick="darIngresoFamiliaQR('${grupo.groupId}')">
                                 <i class="fa-solid fa-champagne-glasses"></i> ${yaIngreso ? 'En Salón ✓' : 'Confirmar Ingreso'}
                             </button>
                             ${!pagadoCompleto ? `
-                                <button type="button" class="btn btn-gold" style="padding:10px; font-size:0.82rem;" onclick="pagarMesaDesdeQR('${grupo.groupId}')">
+                                <button type="button" class="btn btn-gold" style="padding:10px; font-size:0.82rem;" onclick="pagarFamiliaDesdeQR('${grupo.groupId}')">
                                     <i class="fa-solid fa-check-double"></i> Marcar Pagado
                                 </button>
                             ` : `
@@ -2104,12 +2104,12 @@
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
                         <span class="badge badge-bordo">${grupo.codigoCupon}</span>
                         <span class="badge ${pagadoCompleto ? 'badge-green' : 'badge-amber'}">
-                            ${pagadoCompleto ? `Pagado ✓ (${formatearCLP(totalMesa)})` : `Pendiente: ${formatearCLP(totalMesa - pagadoMesa)}`}
+                            ${pagadoCompleto ? `Pagado ✓ (${formatearCLP(totalFamilia)})` : `Pendiente: ${formatearCLP(totalFamilia - pagadoFamilia)}`}
                         </span>
                     </div>
 
                     <div style="font-family:'Cormorant Garamond', serif; font-size:1.35rem; font-weight:700; color:var(--bordo-primary); margin-top:6px;">
-                        Mesa ${grupo.titular}
+                        Familia ${grupo.titular}
                     </div>
                     ${comprobanteBtn}
                     ${grupo.ensalada ? `<div style="font-size:0.8rem; color:var(--text-muted); font-weight:700; margin-top:4px; margin-bottom:4px;">🥗 Ensalada: ${grupo.ensalada}</div>` : ''}
@@ -2126,11 +2126,11 @@
                     <div style="margin:4px 0 10px;">${listaInvitadosHTML}</div>
 
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-                        <button type="button" id="btnConfirmarSeleccionQR" class="btn btn-gala" style="padding:10px; font-size:0.82rem;" onclick="confirmarSeleccionMesaQR('${grupo.groupId}')">
+                        <button type="button" id="btnConfirmarSeleccionQR" class="btn btn-gala" style="padding:10px; font-size:0.82rem;" onclick="confirmarSeleccionFamiliaQR('${grupo.groupId}')">
                             <i class="fa-solid fa-champagne-glasses"></i> Ingresar (${yaIngresadosCount})
                         </button>
                         ${!pagadoCompleto ? `
-                            <button type="button" class="btn btn-gold" style="padding:10px; font-size:0.82rem;" onclick="pagarMesaDesdeQR('${grupo.groupId}')">
+                            <button type="button" class="btn btn-gold" style="padding:10px; font-size:0.82rem;" onclick="pagarFamiliaDesdeQR('${grupo.groupId}')">
                                 <i class="fa-solid fa-check-double"></i> Marcar Pagado
                             </button>
                         ` : `
@@ -2171,7 +2171,7 @@
             actualizarContadorSeleccionQR();
         }
 
-        function confirmarSeleccionMesaQR(groupId) {
+        function confirmarSeleccionFamiliaQR(groupId) {
             const grupo = gruposFamiliares.find(g => g.groupId === groupId);
             if (!grupo) return;
             const boxes = document.querySelectorAll('#qrScanResultArea .qr-guest-check');
@@ -2193,7 +2193,7 @@
             procesarTextoQR(grupo.codigoCupon, true);
         }
 
-        function darIngresoMesaQR(groupId) {
+        function darIngresoFamiliaQR(groupId) {
             const grupo = gruposFamiliares.find(g => g.groupId === groupId);
             if (!grupo) return;
             const keys = [];
@@ -2207,7 +2207,7 @@
             procesarTextoQR(grupo.codigoCupon, true);
         }
 
-        function pagarMesaDesdeQR(groupId) {
+        function pagarFamiliaDesdeQR(groupId) {
             marcarFamiliaCompleta(groupId, true);
             const grupo = gruposFamiliares.find(g => g.groupId === groupId);
             if (grupo) procesarTextoQR(grupo.codigoCupon, true);
@@ -2298,7 +2298,7 @@
 
             const codigoCupon = 'AG-' + Math.floor(1000 + Math.random() * 9000);
             const idx = gruposFamiliares.length;
-            const groupId = `mesa_${idx}_${codigoCupon}`;
+            const groupId = `familia_${idx}_${codigoCupon}`;
             const fechaStr = new Date().toLocaleDateString('es-CL');
 
             let totalMonto = VALOR_ADULTO;
@@ -2458,7 +2458,7 @@
                                 <span class="badge badge-bordo">${p.codigoCupon}</span>
                             </div>
                             <div style="font-size:0.78rem; color:var(--text-muted); font-weight:600; margin-top:3px;">
-                                ${p.rol} · Reserva: ${p.titularGrupo}
+                                ${p.rol} · Familia: ${p.titularGrupo}
                             </div>
                         </div>
                         <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
@@ -2602,7 +2602,7 @@
                                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                     <i class="fa-solid ${isExpanded ? 'fa-chevron-down' : 'fa-chevron-right'}" style="color:var(--gold-dark);"></i>
                                     <span style="font-family:'Cormorant Garamond', serif; font-weight:700; font-size:1.25rem; color:var(--bordo-primary);">
-                                        Mesa ${g.titular}
+                                        Familia ${g.titular}
                                     </span>
                                     <span class="badge badge-bordo">${g.codigoCupon}</span>
                                     <span class="badge badge-gray">${g.miembros.length} cupo(s)</span>
@@ -2762,7 +2762,7 @@
                 ${grupo && grupo.miembros.length > 1 ? `
                     <div class="drawer-box">
                         <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">
-                            Integrantes de la Mesa (${grupo.miembros.length})
+                            Integrantes de la Familia (${grupo.miembros.length})
                         </div>
                         ${miembrosHTML}
                     </div>
@@ -2823,7 +2823,7 @@
                     const ensalada = String(row.mensaje || '').trim();
                     const modalidadPago = String(row.modalidadPago || 'Pendiente').trim();
                     const comprobanteUrl = String(row.comprobanteUrl || '').trim();
-                    const groupId = `mesa_${idx}_${codigoCupon}`;
+                    const groupId = `familia_${idx}_${codigoCupon}`;
 
                     const miembrosGrupo = [];
 
@@ -2886,7 +2886,7 @@
                 renderVistaPagos();
                 if (selectedPersonKey) renderFichaPersona();
                 setCloudSyncStatus('ok', 'Nube sincronizada ✓');
-                if (!silencioso) mostrarEstado(`Sincronizado: ${personasUnificadas.length} invitados en ${gruposFamiliares.length} mesas.`, false);
+                if (!silencioso) mostrarEstado(`Sincronizado: ${personasUnificadas.length} invitados en ${gruposFamiliares.length} familias.`, false);
             } catch (err) {
                 setCloudSyncStatus('local', 'Modo local');
                 if (!silencioso) mostrarEstado('Error al conectar con Google Sheets.', true);
@@ -2927,7 +2927,7 @@
 
             const resumenCountEl = document.getElementById('tablaResumenCount');
             if (resumenCountEl) {
-                resumenCountEl.innerText = `${total} invitado(s) en ${gruposFamiliares.length} mesa(s)`;
+                resumenCountEl.innerText = `${total} invitado(s) en ${gruposFamiliares.length} familia(s)`;
             }
 
             const balAsist = document.getElementById('balTotalAsistentes');
@@ -3070,7 +3070,7 @@
                         <th>Invitado</th>
                         <th>Tramo / Edad</th>
                         <th>Estado Pago / Comprobante</th>
-                        <th>Mesa / Titular</th>
+                        <th>Familia / Titular</th>
                         <th>Ensalada</th>
                         <th>WhatsApp</th>
                     </tr>
@@ -3118,7 +3118,7 @@
                             <td style="font-weight:800; color:var(--bordo-primary);">${p.nombre}</td>
                             <td style="font-weight:700;">${edadTxt}</td>
                             <td>${pagoBadge}${compLink}</td>
-                            <td>${p.rol === 'Titular' ? '<span class="badge badge-gold">Titular</span>' : `Mesa <strong>${p.titularGrupo}</strong>`}</td>
+                            <td>${p.rol === 'Titular' ? '<span class="badge badge-gold">Titular</span>' : `Familia <strong>${p.titularGrupo}</strong>`}</td>
                             <td style="font-size:0.84rem; max-width:200px;">${p.ensalada ? `🥗 ${p.ensalada}` : '<span style="color:#94a3b8;">-</span>'}</td>
                             <td>${crearWhatsappLink(p.telefono, p.titularGrupo, p.codigoCupon)}</td>
                         </tr>
@@ -3128,7 +3128,7 @@
                 thead.innerHTML = `
                     <tr>
                         <th>Cupón</th>
-                        <th>Titular Mesa</th>
+                        <th>Titular Familia</th>
                         <th>Invitados</th>
                         <th>Cobro / Comprobante</th>
                         <th>Ensalada Comprometida</th>
@@ -3144,14 +3144,14 @@
                 );
 
                 if (!filtradas.length) {
-                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted); font-weight:600;">No se encontraron mesas.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted); font-weight:600;">No se encontraron familias.</td></tr>`;
                     return;
                 }
 
                 tbody.innerHTML = filtradas.map(g => {
                     const activos = g.miembros.filter(m => !esNoAsiste(m.stableKey));
-                    const totalMesa = activos.reduce((s, m) => s + m.valor, 0);
-                    const pagadoMesa = activos.filter(m => m.valor > 0 && paymentMap[m.stableKey]).reduce((s, m) => s + m.valor, 0);
+                    const totalFamilia = activos.reduce((s, m) => s + m.valor, 0);
+                    const pagadoFamilia = activos.filter(m => m.valor > 0 && paymentMap[m.stableKey]).reduce((s, m) => s + m.valor, 0);
 
                     const nombresHtml = g.miembros.map(m => {
                         const e = m.edad !== null ? ` (${m.edad}a)` : '';
@@ -3171,8 +3171,8 @@
                             <td style="font-weight:800; color:var(--bordo-primary);">${g.titular}</td>
                             <td>${nombresHtml}</td>
                             <td>
-                                <span class="badge ${pagadoMesa === totalMesa ? 'badge-green' : 'badge-amber'}">
-                                    ${formatearCLP(pagadoMesa)} / ${formatearCLP(totalMesa)}
+                                <span class="badge ${pagadoFamilia === totalFamilia ? 'badge-green' : 'badge-amber'}">
+                                    ${formatearCLP(pagadoFamilia)} / ${formatearCLP(totalFamilia)}
                                 </span>
                                 ${compLink}
                             </td>
@@ -3206,7 +3206,7 @@
                     'Modalidad': p.modalidadPago || 'Pendiente',
                     'Comprobante Drive': p.comprobanteUrl || '',
                     'Rol': p.rol,
-                    'Titular Mesa': p.titularGrupo,
+                    'Titular Familia': p.titularGrupo,
                     'En Salón': checkinMap[p.stableKey] ? 'Sí' : 'No',
                     'Ensalada': p.ensalada,
                     'WhatsApp': p.telefono
