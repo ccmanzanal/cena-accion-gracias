@@ -9,7 +9,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Librería de Escaneo QR -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
@@ -22,9 +22,11 @@
             --gold-light: #f3e5ab;
             --gold-dark: #aa8222;
             --cream-bg: #fffcf7;
+            --glass-bg: rgba(255, 252, 247, 0.94);
             --border-gold: rgba(212, 175, 55, 0.55);
             --text-dark: #2a0810;
             --text-muted: #6b4c53;
+            --card-radius: 26px;
         }
 
         * {
@@ -38,78 +40,143 @@
             background: radial-gradient(circle at top center, #6b0f26 0%, #3d0814 55%, #24040b 100%);
             color: var(--text-dark);
             min-height: 100vh;
-            padding: 16px 12px 70px;
+            padding: 20px 14px 80px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .gala-ambient {
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 18% 22%, rgba(243, 229, 171, 0.4), transparent),
+                radial-gradient(2px 2px at 80% 15%, rgba(212, 175, 55, 0.35), transparent),
+                radial-gradient(3px 3px at 70% 82%, rgba(243, 229, 171, 0.28), transparent);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .container {
-            max-width: 960px;
+            max-width: 1120px;
             margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
-        /* Topbar */
-        .topbar {
-            background: rgba(255, 252, 247, 0.96);
+        /* Header Bento Card */
+        .header-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
             border: 2px solid var(--border-gold);
-            border-radius: 24px;
-            padding: 18px 20px;
+            border-radius: var(--card-radius);
+            padding: 22px 24px;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
-            margin-bottom: 18px;
+            gap: 16px;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 28px rgba(212, 175, 55, 0.2);
+            margin-bottom: 20px;
         }
 
-        .topbar-title {
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffffff, #f8f0df);
+            border: 2.5px solid var(--gold-primary);
+            box-shadow: 0 10px 24px rgba(94, 11, 31, 0.28);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.13);
+        }
+
+        .event-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            margin-bottom: 3px;
+        }
+
+        .main-title {
             font-family: 'Cinzel Decorative', serif;
-            font-size: 1.25rem;
+            font-size: 1.45rem;
             font-weight: 900;
             color: var(--bordo-primary);
+            line-height: 1.15;
         }
 
-        .topbar-sub {
-            font-size: 0.78rem;
+        .subtitle-church {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-muted);
         }
 
-        .topbar-actions {
+        .header-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 10px;
         }
 
+        /* Botones */
         .btn {
             border: 1.5px solid var(--border-gold);
             background: #ffffff;
             color: var(--bordo-primary);
-            padding: 10px 14px;
+            padding: 11px 16px;
             border-radius: 14px;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
+            gap: 8px;
             transition: all 0.2s ease;
+            text-decoration: none;
         }
 
         .btn:hover {
             background: var(--gold-light);
+            transform: translateY(-1px);
         }
 
         .btn-gala {
             background: linear-gradient(135deg, var(--bordo-deep), var(--bordo-rich));
             color: var(--gold-light);
             border: 1.5px solid var(--gold-primary);
+            box-shadow: 0 8px 20px rgba(61, 8, 20, 0.28);
+        }
+
+        .btn-gala:hover {
+            background: linear-gradient(135deg, var(--bordo-rich), var(--bordo-deep));
+            color: #ffffff;
         }
 
         .btn-gold {
             background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 55%, #b38728 100%);
             color: #24040b;
             border: 1.5px solid #fff6d6;
+            box-shadow: 0 8px 20px rgba(170, 130, 34, 0.3);
         }
 
         .btn-success {
@@ -122,120 +189,250 @@
             background: #166534;
         }
 
-        /* KPI Cards */
+        /* Bento KPI Grid */
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 18px;
+            gap: 14px;
+            margin-bottom: 20px;
         }
 
         .kpi-card {
-            background: rgba(255, 252, 247, 0.95);
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
             border: 1.5px solid var(--border-gold);
-            border-radius: 20px;
-            padding: 14px 16px;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            border-radius: 22px;
+            padding: 18px 20px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55px;
+            height: 55px;
+            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.25), transparent 70%);
+        }
+
+        .kpi-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
         }
 
         .kpi-label {
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 0.8px;
             color: var(--text-muted);
+        }
+
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: rgba(94, 11, 31, 0.08);
+            color: var(--bordo-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
         }
 
         .kpi-value {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.75rem;
+            font-size: 2rem;
             font-weight: 700;
             color: var(--bordo-primary);
-            margin-top: 2px;
+            line-height: 1.1;
         }
 
-        .kpi-foot {
-            font-size: 0.74rem;
+        .kpi-sub {
+            font-size: 0.76rem;
             font-weight: 700;
             color: var(--gold-dark);
+            margin-top: 4px;
         }
 
-        /* Panel Principal */
-        .main-panel {
-            background: rgba(255, 252, 247, 0.96);
+        /* Navegación por Pestañas */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: rgba(255, 252, 247, 0.14);
+            backdrop-filter: blur(12px);
+            padding: 6px;
+            border-radius: 18px;
+            border: 1.5px solid var(--border-gold);
+            margin-bottom: 18px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 140px;
+            border: none;
+            background: transparent;
+            color: var(--gold-light);
+            padding: 12px 14px;
+            border-radius: 13px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--cream-bg);
+            color: var(--bordo-primary);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Panel Contenido Principal */
+        .content-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
             border: 2px solid var(--border-gold);
-            border-radius: 24px;
-            padding: 20px;
-            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+            border-radius: var(--card-radius);
+            padding: 22px;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
         }
 
-        .filter-bar {
+        .filters-row {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 220px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-dark);
         }
 
         .search-input {
-            flex: 1;
-            min-width: 210px;
-            padding: 11px 14px;
+            width: 100%;
+            padding: 12px 14px 12px 38px;
             border-radius: 14px;
             border: 1.5px solid var(--border-gold);
+            background: #ffffff;
             font-size: 0.88rem;
             font-weight: 600;
             outline: none;
         }
 
         .filter-select {
-            padding: 11px 14px;
+            padding: 12px 14px;
             border-radius: 14px;
             border: 1.5px solid var(--border-gold);
             background: #ffffff;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: var(--bordo-primary);
             outline: none;
         }
 
-        /* Lista de Familias / Reservas */
+        /* Tarjetas de Familias */
         .familia-card {
             background: #ffffff;
             border: 1.5px solid var(--border-gold);
-            border-radius: 18px;
-            padding: 15px 16px;
-            margin-bottom: 12px;
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 18px rgba(94, 11, 31, 0.06);
+            transition: all 0.2s ease;
+        }
+
+        .familia-card:hover {
+            border-color: var(--bordo-primary);
+        }
+
+        .familia-top {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             gap: 12px;
+            margin-bottom: 10px;
         }
 
         .badge {
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            padding: 4px 10px;
+            padding: 4px 11px;
             border-radius: 99px;
             font-size: 0.74rem;
             font-weight: 800;
         }
 
+        .badge-code { background: rgba(94, 11, 31, 0.1); color: var(--bordo-primary); }
         .badge-paid { background: #dcfce7; color: #15803d; }
         .badge-pending { background: #fef3c7; color: #b45309; }
         .badge-review { background: #dbeafe; color: #1d4ed8; }
         .badge-in { background: #f3e8ff; color: #6b21a8; }
 
-        /* MODAL ESCÁNER QR CON SCROLL GARANTIZADO */
+        .acomp-box {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.82rem;
+            color: var(--text-dark);
+            margin-top: 8px;
+        }
+
+        .familia-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(212, 175, 55, 0.28);
+        }
+
+        /* Sección Ensaladas */
+        .ensalada-item {
+            background: #ffffff;
+            border: 1.5px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* MODAL ESCÁNER QR CON SCROLL 100% HABILITADO */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(20, 3, 7, 0.82);
-            backdrop-filter: blur(6px);
+            background: rgba(20, 3, 7, 0.85);
+            backdrop-filter: blur(8px);
             z-index: 9999;
-            padding: 14px;
-            overflow-y: auto; /* Permite hacer scroll en toda la pantalla si el modal es alto */
+            padding: 12px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             align-items: flex-start;
             justify-content: center;
         }
@@ -247,21 +444,21 @@
         .modal-box {
             background: #fffcf7;
             border: 2.5px solid var(--gold-primary);
-            border-radius: 24px;
+            border-radius: 26px;
             width: 100%;
-            max-width: 500px;
-            max-height: 90vh; /* Limita altura al 90% de la pantalla */
-            overflow-y: auto; /* Habilita scroll interno fluido */
+            max-width: 520px;
+            max-height: 92vh;
+            overflow-y: auto;
             -webkit-overflow-scrolling: touch;
-            padding: 20px 18px 26px;
+            padding: 20px 18px 28px;
             margin: auto;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
             position: relative;
         }
 
         #qrReaderBox {
             width: 100%;
-            border-radius: 16px;
+            border-radius: 18px;
             overflow: hidden;
             border: 2px solid var(--gold-primary);
             background: #1a0409;
@@ -271,95 +468,184 @@
             display: none;
             background: #ffffff;
             border: 2px solid var(--gold-primary);
-            border-radius: 18px;
+            border-radius: 20px;
             padding: 16px;
-            margin-top: 12px;
+            margin-top: 10px;
         }
 
         .scan-result-panel.active {
             display: block;
         }
 
-        .integrante-item {
+        /* Lista de integrantes seleccionables para pago individual o grupal */
+        .integrante-check-row {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 7px 10px;
-            background: rgba(94, 11, 31, 0.05);
-            border-radius: 10px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-top: 6px;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            background: rgba(94, 11, 31, 0.04);
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            border-radius: 13px;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
         }
 
-        @media (max-width: 720px) {
+        .integrante-check-row.selected {
+            background: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        .integrante-check-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #15803d;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 820px) {
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+            .main-title { font-size: 1.2rem; }
         }
     </style>
 </head>
 <body>
+    <div class="gala-ambient"></div>
+
     <div class="container">
-        <!-- Cabecera -->
-        <div class="topbar">
-            <div>
-                <div class="topbar-title">Panel Cena de Acción de Gracias</div>
-                <div class="topbar-sub">Control de Familias, Pagos y Recepción · Centro Cristiano Manzanal</div>
+        <!-- Header Principal -->
+        <div class="header-card">
+            <div class="brand-cluster">
+                <div class="logo-circle">
+                    <img src="logo-cena.png" alt="Logo Cena" onerror="this.style.display='none'; document.getElementById('logoFallbackDash').style.display='flex';">
+                    <div id="logoFallbackDash" style="display:none; color:var(--bordo-primary); font-size:1.6rem;">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="event-tag">Centro Cristiano Manzanal</div>
+                    <h1 class="main-title">Panel Cena de Acción de Gracias</h1>
+                    <div class="subtitle-church">Administración de Familias, Pagos, Ensaladas y Recepción QR</div>
+                </div>
             </div>
-            <div class="topbar-actions">
+
+            <div class="header-actions">
                 <button type="button" class="btn btn-gold" onclick="abrirModalEscaner()">
                     <i class="fa-solid fa-qrcode"></i> Escanear Pase QR
                 </button>
-                <button type="button" class="btn" onclick="cargarReservas()">
-                    <i class="fa-solid fa-rotate"></i> Actualizar Lista
+                <button type="button" class="btn btn-gala" onclick="cargarReservas()">
+                    <i class="fa-solid fa-rotate"></i> Actualizar Datos
                 </button>
             </div>
         </div>
 
-        <!-- KPIs -->
+        <!-- Tarjetas KPI Bento -->
         <div class="kpi-grid">
             <div class="kpi-card">
-                <div class="kpi-label">Familias / Reservas</div>
+                <div class="kpi-header">
+                    <span class="kpi-label">Familias Inscritas</span>
+                    <div class="kpi-icon"><i class="fa-solid fa-people-roof"></i></div>
+                </div>
                 <div class="kpi-value" id="kpiFamilias">0</div>
-                <div class="kpi-foot">Grupos inscritos</div>
+                <div class="kpi-sub">Grupos registrados</div>
             </div>
+
             <div class="kpi-card">
-                <div class="kpi-label">Total Asistentes</div>
+                <div class="kpi-header">
+                    <span class="kpi-label">Total Asistentes</span>
+                    <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                </div>
                 <div class="kpi-value" id="kpiCupos">0</div>
-                <div class="kpi-foot" id="kpiIngresados">0 ingresados al salón</div>
+                <div class="kpi-sub" id="kpiIngresados">0 ingresados al salón</div>
             </div>
+
             <div class="kpi-card">
-                <div class="kpi-label">Recaudado Pagado</div>
+                <div class="kpi-header">
+                    <span class="kpi-label">Recaudado Pagado</span>
+                    <div class="kpi-icon" style="color:#15803d; background:#dcfce7;"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
                 <div class="kpi-value" id="kpiPagado">$0</div>
-                <div class="kpi-foot">Confirmado</div>
+                <div class="kpi-sub" id="kpiPagadosCount">0 familias pagadas</div>
             </div>
+
             <div class="kpi-card">
-                <div class="kpi-label">Por Cobrar</div>
+                <div class="kpi-header">
+                    <span class="kpi-label">Por Cobrar / Revisar</span>
+                    <div class="kpi-icon" style="color:#b45309; background:#fef3c7;"><i class="fa-solid fa-clock"></i></div>
+                </div>
                 <div class="kpi-value" id="kpiPendiente">$0</div>
-                <div class="kpi-foot">Pendiente / Recepción</div>
+                <div class="kpi-sub" id="kpiEnsaladasCount">0 ensaladas comprometidas</div>
             </div>
         </div>
 
-        <!-- Listado de Familias -->
-        <div class="main-panel">
-            <div class="filter-bar">
-                <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, código AG-XXXX o ensalada..." oninput="renderListaFamilias()">
-                <select id="filterPago" class="filter-select" onchange="renderListaFamilias()">
-                    <option value="TODOS">Todos los pagos</option>
-                    <option value="Pagado">Pagados</option>
-                    <option value="Por revisar">Comprobante por revisar</option>
-                    <option value="Pendiente">Pendientes / Recepción</option>
-                </select>
-                <select id="filterAsistencia" class="filter-select" onchange="renderListaFamilias()">
-                    <option value="TODOS">Todos (Ingreso)</option>
-                    <option value="Ingresado">Ya ingresaron</option>
-                    <option value="No ingresado">Faltan por llegar</option>
-                </select>
+        <!-- Pestañas -->
+        <div class="nav-tabs">
+            <button type="button" class="tab-btn active" id="tabBtnFamilias" onclick="cambiarTab('familias')">
+                <i class="fa-solid fa-list-check"></i> Familias e Inscritos
+            </button>
+            <button type="button" class="tab-btn" id="tabBtnEnsaladas" onclick="cambiarTab('ensaladas')">
+                <i class="fa-solid fa-bowl-food"></i> Control de Ensaladas
+            </button>
+            <button type="button" class="tab-btn" id="tabBtnComprobantes" onclick="cambiarTab('comprobantes')">
+                <i class="fa-solid fa-file-invoice-dollar"></i> Comprobantes Adjuntos
+            </button>
+        </div>
+
+        <!-- Contenedor Principal -->
+        <div class="content-panel">
+            <!-- VISTA 1: FAMILIAS -->
+            <div id="viewFamilias">
+                <div class="filters-row">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, código AG-XXXX, teléfono o acompañante..." oninput="renderListaFamilias()">
+                    </div>
+                    <select id="filterPago" class="filter-select" onchange="renderListaFamilias()">
+                        <option value="TODOS">Todos los pagos</option>
+                        <option value="Pagado">Pagados</option>
+                        <option value="Por revisar">Comprobante por revisar</option>
+                        <option value="Pendiente">Pendientes / Recepción</option>
+                    </select>
+                    <select id="filterAsistencia" class="filter-select" onchange="renderListaFamilias()">
+                        <option value="TODOS">Todos (Asistencia)</option>
+                        <option value="Ingresado">Ya ingresaron</option>
+                        <option value="No ingresado">Faltan por llegar</option>
+                    </select>
+                </div>
+
+                <div id="listaFamiliasContainer">
+                    <div style="text-align:center; padding:34px; color:var(--text-muted); font-weight:700;">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Cargando registros desde Google Sheets...
+                    </div>
+                </div>
             </div>
 
-            <div id="listaFamiliasContainer">
-                <div style="text-align:center; padding:30px; color:var(--text-muted); font-weight:700;">
-                    <i class="fa-solid fa-spinner fa-spin"></i> Cargando registros de familias...
+            <!-- VISTA 2: ENSALADAS -->
+            <div id="viewEnsaladas" style="display:none;">
+                <div style="margin-bottom:14px;">
+                    <h2 style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary);">
+                        Resumen de Ensaladas Comprometidas
+                    </h2>
+                    <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
+                        Listado de las familias que indicaron aporte de ensalada en su reserva.
+                    </p>
                 </div>
+                <div id="listaEnsaladasContainer"></div>
+            </div>
+
+            <!-- VISTA 3: COMPROBANTES -->
+            <div id="viewComprobantes" style="display:none;">
+                <div style="margin-bottom:14px;">
+                    <h2 style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary);">
+                        Comprobantes de Transferencia Subidos
+                    </h2>
+                    <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
+                        Revisa el archivo adjunto en Google Drive y valida el pago con un clic.
+                    </p>
+                </div>
+                <div id="listaComprobantesContainer"></div>
             </div>
         </div>
     </div>
@@ -367,62 +653,68 @@
     <!-- ==================== MODAL ESCÁNER QR ==================== -->
     <div id="modalEscaner" class="modal-overlay">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <div style="font-family:'Cormorant Garamond', serif; font-size:1.35rem; font-weight:700; color:var(--bordo-primary);">
-                    <i class="fa-solid fa-qrcode" style="color:var(--gold-dark);"></i> Control de Acceso QR
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                <div style="font-family:'Cormorant Garamond', serif; font-size:1.4rem; font-weight:700; color:var(--bordo-primary);">
+                    <i class="fa-solid fa-qrcode" style="color:var(--gold-dark);"></i> Recepción y Escáner QR
                 </div>
-                <button type="button" class="btn" style="padding:6px 11px;" onclick="cerrarModalEscaner()">
+                <button type="button" class="btn" style="padding:7px 12px;" onclick="cerrarModalEscaner()">
                     <i class="fa-solid fa-xmark"></i> Cerrar
                 </button>
             </div>
 
-            <!-- Visor Cámara -->
+            <!-- Cámara QR + Búsqueda Manual -->
             <div id="qrCameraWrapper">
                 <div id="qrReaderBox"></div>
-                <div style="margin-top:10px; display:flex; gap:8px;">
-                    <input type="text" id="manualCodeInput" class="search-input" placeholder="O escribe código manual (ej: AG-1234)" style="text-transform:uppercase;">
+                <div style="margin-top:12px; display:flex; gap:8px;">
+                    <input type="text" id="manualCodeInput" class="search-input" style="padding-left:14px; text-transform:uppercase;" placeholder="O escribe código (ej: AG-1234)">
                     <button type="button" class="btn btn-gala" onclick="buscarManualEnEscaner()">Buscar</button>
                 </div>
             </div>
 
-            <!-- Resultado del Pase Escaneado (Con Scroll Habilitado y Botones Claros) -->
+            <!-- Resultado del Pase Escaneado (Con Scroll Habilitado y Selección por Persona) -->
             <div id="scanResultPanel" class="scan-result-panel">
-                <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(212,175,55,0.35); padding-bottom:10px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1.5px solid rgba(212,175,55,0.35); padding-bottom:10px; margin-bottom:10px;">
                     <div>
-                        <span id="scanCodigo" style="background:rgba(94,11,31,0.12); color:var(--bordo-primary); padding:3px 10px; border-radius:99px; font-weight:800; font-size:0.8rem;">#AG-0000</span>
-                        <div id="scanNombre" style="font-family:'Cormorant Garamond', serif; font-size:1.45rem; font-weight:700; color:var(--bordo-primary); margin-top:4px;">-</div>
+                        <span id="scanCodigo" class="badge badge-code">#AG-0000</span>
+                        <div id="scanNombre" style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary); margin-top:4px;">-</div>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Familia</div>
-                        <div id="scanMonto" style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary);">$0</div>
+                        <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Reserva</div>
+                        <div id="scanMonto" style="font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:700; color:var(--bordo-primary);">$0</div>
                     </div>
                 </div>
 
-                <!-- Estado actual de Pago y Asistencia -->
+                <!-- Estado actual -->
                 <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;" id="scanBadgesRow"></div>
 
-                <!-- Detalle de Integrantes (Titular + Acompañantes) -->
+                <!-- Selección de Integrantes que Pagan / Ingresan -->
                 <div style="margin-bottom:14px;">
-                    <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">
-                        Integrantes en este Pase (<span id="scanTotalCupos">1</span>):
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--bordo-primary);">
+                            Selecciona quiénes pagan ahora (<span id="scanTotalCupos">1</span> cupos):
+                        </span>
+                        <button type="button" style="border:none; background:none; color:var(--gold-dark); font-size:0.76rem; font-weight:800; cursor:pointer; text-decoration:underline;" onclick="seleccionarTodosIntegrantes()">
+                            Marcar todos
+                        </button>
                     </div>
                     <div id="scanIntegrantesList"></div>
+                    <div id="scanSubtotalSeleccionado" style="margin-top:8px; text-align:right; font-size:0.86rem; font-weight:800; color:#15803d;"></div>
                 </div>
 
-                <!-- Ensalada si comprometió -->
+                <!-- Ensalada -->
                 <div id="scanEnsaladaInfo" style="font-size:0.8rem; font-weight:700; color:var(--bordo-primary); background:#fffbeb; border:1px solid #fde68a; padding:8px 10px; border-radius:10px; margin-bottom:14px; display:none;"></div>
 
-                <!-- BOTONES DE ACCIÓN EN RECEPCIÓN -->
-                <div style="display:flex; flex-direction:column; gap:9px;">
-                    <button type="button" id="btnPagarYEntrar" class="btn btn-success" style="width:100%; padding:13px; font-size:0.92rem;" onclick="procesarAccionRecepcion(true, true)">
-                        <i class="fa-solid fa-hand-holding-dollar"></i> Marcar Pagado y Dar Ingreso
+                <!-- BOTONES CLAROS DE RECEPCIÓN -->
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <button type="button" id="btnPagarYEntrar" class="btn btn-success" style="width:100%; padding:14px; font-size:0.94rem;" onclick="procesarAccionRecepcion(true, true)">
+                        <i class="fa-solid fa-hand-holding-dollar"></i> Confirmar Pago e Ingreso
                     </button>
 
                     <button type="button" id="btnSoloEntrar" class="btn btn-gala" style="width:100%; padding:12px; font-size:0.88rem;" onclick="procesarAccionRecepcion(false, true)">
-                        <i class="fa-solid fa-door-open"></i> Confirmar Ingreso al Salón
+                        <i class="fa-solid fa-door-open"></i> Confirmar Solo Ingreso al Salón
                     </button>
 
-                    <button type="button" class="btn btn-gold" style="width:100%; padding:11px; font-size:0.86rem;" onclick="reiniciarEscanerSiguientePase()">
+                    <button type="button" class="btn btn-gold" style="width:100%; padding:12px; font-size:0.88rem;" onclick="reiniciarEscanerSiguientePase()">
                         <i class="fa-solid fa-qrcode"></i> Escanear Siguiente Pase
                     </button>
                 </div>
@@ -436,24 +728,85 @@
         let todasLasReservas = [];
         let html5QrCode = null;
         let reservaEscaneadaActual = null;
+        let integrantesActuales = [];
 
         function formatearCLP(monto) {
             return '$' + Number(monto || 0).toLocaleString('es-CL');
         }
 
+        function limpiarTelefonoWhatsApp(tel) {
+            let nums = String(tel || '').replace(/[^0-9]/g, '');
+            if (nums.length === 9 && nums.startsWith('9')) nums = '56' + nums;
+            return nums;
+        }
+
+        /**
+         * Normaliza los registros sin importar si Apps Script devuelve un array directo
+         * o un objeto { reservas: [...] } / { data: [...] } y soporta distintos nombres de columna.
+         */
+        function normalizarRegistro(raw) {
+            return {
+                codigoCupon: raw.codigoCupon || raw.codigo || raw.cupon || raw['Código Cupón'] || raw['Codigo'] || '',
+                fecha: raw.fecha || raw.timestamp || raw['Fecha'] || '',
+                nombre: raw.nombre || raw.titular || raw['Nombre'] || 'Sin nombre',
+                telefono: raw.telefono || raw.whatsapp || raw['Teléfono'] || '',
+                enGrupo: raw.enGrupo || raw['En Grupo'] || 'No',
+                acompanantes: raw.acompanantes || raw['Acompañantes'] || '',
+                totalCupos: Number(raw.totalCupos || raw.cupos || raw['Total Cupos'] || 1),
+                totalMonto: Number(raw.totalMonto || raw.monto || raw['Total Monto'] || 0),
+                mensaje: raw.mensaje || raw.ensalada || raw['Mensaje / Ensalada'] || raw['Ensalada'] || '',
+                estadoPago: raw.estadoPago || raw['Estado Pago'] || 'Pendiente',
+                asistencia: raw.asistencia || raw['Asistencia'] || '',
+                comprobanteUrl: raw.comprobanteUrl || raw.comprobante || raw['Comprobante'] || ''
+            };
+        }
+
         async function cargarReservas() {
             const container = document.getElementById('listaFamiliasContainer');
-            container.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted); font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Actualizando datos...</div>`;
+            container.innerHTML = `<div style="text-align:center; padding:34px; color:var(--text-muted); font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando registros desde Google Sheets...</div>`;
 
             try {
-                const resp = await fetch(SCRIPT_URL);
+                const resp = await fetch(`${SCRIPT_URL}?action=listar&t=${Date.now()}`);
                 const data = await resp.json();
-                todasLasReservas = Array.isArray(data) ? data : [];
+
+                let listaCruda = [];
+                if (Array.isArray(data)) {
+                    listaCruda = data;
+                } else if (data && Array.isArray(data.reservas)) {
+                    listaCruda = data.reservas;
+                } else if (data && Array.isArray(data.data)) {
+                    listaCruda = data.data;
+                } else if (data && Array.isArray(data.records)) {
+                    listaCruda = data.records;
+                }
+
+                todasLasReservas = listaCruda
+                    .map(normalizarRegistro)
+                    .filter(r => r.codigoCupon || r.nombre !== 'Sin nombre');
+
                 actualizarKPIs();
                 renderListaFamilias();
+                renderListaEnsaladas();
+                renderListaComprobantes();
             } catch (err) {
-                container.innerHTML = `<div style="text-align:center; padding:24px; color:#b91c1c; font-weight:700;">Error al cargar los registros. Revisa tu conexión o la URL del Script.</div>`;
+                console.error(err);
+                container.innerHTML = `
+                    <div style="text-align:center; padding:26px; color:#b91c1c; font-weight:700;">
+                        No se pudieron leer los registros desde Google Sheets.<br>
+                        <span style="font-size:0.8rem; font-weight:600;">Verifica que tu Apps Script esté implementado con acceso para "Cualquier usuario".</span>
+                    </div>
+                `;
             }
+        }
+
+        function cambiarTab(tab) {
+            document.getElementById('tabBtnFamilias').classList.toggle('active', tab === 'familias');
+            document.getElementById('tabBtnEnsaladas').classList.toggle('active', tab === 'ensaladas');
+            document.getElementById('tabBtnComprobantes').classList.toggle('active', tab === 'comprobantes');
+
+            document.getElementById('viewFamilias').style.display = tab === 'familias' ? 'block' : 'none';
+            document.getElementById('viewEnsaladas').style.display = tab === 'ensaladas' ? 'block' : 'none';
+            document.getElementById('viewComprobantes').style.display = tab === 'comprobantes' ? 'block' : 'none';
         }
 
         function actualizarKPIs() {
@@ -462,6 +815,8 @@
             let totalIngresados = 0;
             let montoPagado = 0;
             let montoPendiente = 0;
+            let familiasPagadas = 0;
+            let ensaladasCount = 0;
 
             todasLasReservas.forEach(r => {
                 const cupos = Number(r.totalCupos || 1);
@@ -476,8 +831,13 @@
 
                 if (estadoPago === 'pagado') {
                     montoPagado += monto;
+                    familiasPagadas++;
                 } else {
                     montoPendiente += monto;
+                }
+
+                if (r.mensaje && r.mensaje.trim() !== '') {
+                    ensaladasCount++;
                 }
             });
 
@@ -485,7 +845,9 @@
             document.getElementById('kpiCupos').innerText = totalCupos;
             document.getElementById('kpiIngresados').innerText = `${totalIngresados} ingresados al salón`;
             document.getElementById('kpiPagado').innerText = formatearCLP(montoPagado);
+            document.getElementById('kpiPagadosCount').innerText = `${familiasPagadas} familias pagadas`;
             document.getElementById('kpiPendiente').innerText = formatearCLP(montoPendiente);
+            document.getElementById('kpiEnsaladasCount').innerText = `${ensaladasCount} ensaladas anotadas`;
         }
 
         function renderListaFamilias() {
@@ -495,7 +857,7 @@
             const fAsis = document.getElementById('filterAsistencia').value;
 
             const filtradas = todasLasReservas.filter(r => {
-                const texto = `${r.codigoCupon} ${r.nombre} ${r.acompanantes} ${r.mensaje}`.toLowerCase();
+                const texto = `${r.codigoCupon} ${r.nombre} ${r.telefono} ${r.acompanantes} ${r.mensaje}`.toLowerCase();
                 if (query && !texto.includes(query)) return false;
 
                 const estadoPago = (r.estadoPago || 'Pendiente');
@@ -511,7 +873,7 @@
             });
 
             if (!filtradas.length) {
-                container.innerHTML = `<div style="text-align:center; padding:26px; color:var(--text-muted); font-weight:700;">No hay familias que coincidan con el filtro.</div>`;
+                container.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted); font-weight:700;">No hay familias registradas que coincidan con la búsqueda.</div>`;
                 return;
             }
 
@@ -520,35 +882,118 @@
                 const esPagado = estadoPago === 'Pagado';
                 const esRevisar = estadoPago.toLowerCase().includes('revisar');
                 const yaIngreso = (r.asistencia || '').toLowerCase().includes('ingresado');
-
                 const badgePagoClass = esPagado ? 'badge-paid' : (esRevisar ? 'badge-review' : 'badge-pending');
+
+                const telClean = limpiarTelefonoWhatsApp(r.telefono);
+                const msgWsp = encodeURIComponent(`Hola ${r.nombre}, te saludamos del equipo de la Cena de Acción de Gracias (Centro Cristiano Manzanal). Tu código de reserva es #${r.codigoCupon}.`);
 
                 return `
                     <div class="familia-card">
-                        <div style="flex:1; min-width:230px;">
-                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
-                                <span style="font-weight:900; color:var(--bordo-primary); font-size:0.84rem;">#${r.codigoCupon}</span>
-                                <span class="badge ${badgePagoClass}">${estadoPago}</span>
-                                ${yaIngreso ? `<span class="badge badge-in"><i class="fa-solid fa-check"></i> Ingresado</span>` : ''}
+                        <div class="familia-top">
+                            <div>
+                                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:5px;">
+                                    <span class="badge badge-code">#${r.codigoCupon}</span>
+                                    <span class="badge ${badgePagoClass}">${estadoPago}</span>
+                                    ${yaIngreso ? `<span class="badge badge-in"><i class="fa-solid fa-check"></i> Ingresado</span>` : ''}
+                                </div>
+                                <div style="font-family:'Cormorant Garamond', serif; font-size:1.35rem; font-weight:700; color:var(--bordo-primary);">${r.nombre}</div>
+                                <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">
+                                    <i class="fa-brands fa-whatsapp" style="color:#16a34a;"></i> ${r.telefono || 'Sin teléfono'} · <strong>${r.totalCupos} cupo(s)</strong>
+                                </div>
                             </div>
-                            <div style="font-weight:800; font-size:1rem; color:var(--text-dark);">${r.nombre}</div>
-                            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600; margin-top:2px;">
-                                <strong>${r.totalCupos} cupo(s)</strong> · Total: <strong>${formatearCLP(r.totalMonto)}</strong>
-                                ${r.acompanantes ? `<br>Acompañantes: ${r.acompanantes}` : ''}
-                                ${r.mensaje ? `<br>🥗 Ensalada: ${r.mensaje}` : ''}
+
+                            <div style="text-align:right;">
+                                <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Adhesión Total</div>
+                                <div style="font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:700; color:var(--bordo-primary);">${formatearCLP(r.totalMonto)}</div>
                             </div>
-                            ${r.comprobanteUrl ? `<div style="margin-top:6px;"><a href="${r.comprobanteUrl}" target="_blank" style="font-size:0.78rem; font-weight:800; color:#1d4ed8;"><i class="fa-solid fa-file-invoice"></i> Ver Comprobante Adjunto</a></div>` : ''}
                         </div>
 
-                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        ${r.acompanantes ? `
+                            <div class="acomp-box">
+                                <strong><i class="fa-solid fa-users" style="color:var(--gold-dark);"></i> Integrantes / Acompañantes:</strong> ${r.acompanantes}
+                            </div>
+                        ` : ''}
+
+                        ${r.mensaje ? `
+                            <div style="font-size:0.82rem; font-weight:700; color:var(--bordo-primary); margin-top:8px;">
+                                🥗 Ensalada: <span style="font-weight:600; color:var(--text-dark);">${r.mensaje}</span>
+                            </div>
+                        ` : ''}
+
+                        <div class="familia-actions">
                             ${!esPagado ? `
-                                <button type="button" class="btn btn-success" style="padding:8px 12px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', 'Pagado', null)">
+                                <button type="button" class="btn btn-success" style="padding:8px 13px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', 'Pagado', null)">
                                     <i class="fa-solid fa-check"></i> Marcar Pagado
                                 </button>
                             ` : ''}
+
                             ${!yaIngreso ? `
-                                <button type="button" class="btn btn-gala" style="padding:8px 12px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', null, 'Ingresado')">
-                                    <i class="fa-solid fa-door-open"></i> Dar Ingreso
+                                <button type="button" class="btn btn-gala" style="padding:8px 13px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', null, 'Ingresado')">
+                                    <i class="fa-solid fa-door-open"></i> Confirmar Ingreso
+                                </button>
+                            ` : ''}
+
+                            ${r.comprobanteUrl ? `
+                                <a href="${r.comprobanteUrl}" target="_blank" class="btn btn-gold" style="padding:8px 13px; font-size:0.78rem;">
+                                    <i class="fa-solid fa-file-invoice"></i> Ver Comprobante
+                                </a>
+                            ` : ''}
+
+                            ${telClean ? `
+                                <a href="https://wa.me/${telClean}?text=${msgWsp}" target="_blank" class="btn" style="padding:8px 13px; font-size:0.78rem; color:#15803d; border-color:#86efac;">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                                </a>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderListaEnsaladas() {
+            const container = document.getElementById('listaEnsaladasContainer');
+            const conEnsalada = todasLasReservas.filter(r => r.mensaje && r.mensaje.trim() !== '');
+
+            if (!conEnsalada.length) {
+                container.innerHTML = `<div style="text-align:center; padding:26px; color:var(--text-muted); font-weight:700;">Aún no hay ensaladas registradas.</div>`;
+                return;
+            }
+
+            container.innerHTML = conEnsalada.map(r => `
+                <div class="ensalada-item">
+                    <div>
+                        <div style="font-weight:800; color:var(--bordo-primary); font-size:0.95rem;">🥗 ${r.mensaje}</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Familia: <strong>${r.nombre}</strong> (#${r.codigoCupon})</div>
+                    </div>
+                    <span class="badge badge-code">${r.totalCupos} pers.</span>
+                </div>
+            `).join('');
+        }
+
+        function renderListaComprobantes() {
+            const container = document.getElementById('listaComprobantesContainer');
+            const conComprobante = todasLasReservas.filter(r => r.comprobanteUrl && r.comprobanteUrl.trim() !== '');
+
+            if (!conComprobante.length) {
+                container.innerHTML = `<div style="text-align:center; padding:26px; color:var(--text-muted); font-weight:700;">No hay comprobantes adjuntos todavía.</div>`;
+                return;
+            }
+
+            container.innerHTML = conComprobante.map(r => {
+                const esPagado = r.estadoPago === 'Pagado';
+                return `
+                    <div class="ensalada-item">
+                        <div>
+                            <div style="font-weight:800; color:var(--bordo-primary); font-size:0.95rem;">${r.nombre} (#${r.codigoCupon})</div>
+                            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Monto: <strong>${formatearCLP(r.totalMonto)}</strong> · Estado: <strong>${r.estadoPago}</strong></div>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <a href="${r.comprobanteUrl}" target="_blank" class="btn btn-gold" style="padding:8px 12px; font-size:0.78rem;">
+                                <i class="fa-solid fa-eye"></i> Ver Archivo
+                            </a>
+                            ${!esPagado ? `
+                                <button type="button" class="btn btn-success" style="padding:8px 12px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', 'Pagado', null)">
+                                    <i class="fa-solid fa-check"></i> Validar Pago
                                 </button>
                             ` : ''}
                         </div>
@@ -578,12 +1023,13 @@
                 }
                 actualizarKPIs();
                 renderListaFamilias();
+                renderListaComprobantes();
             } catch (err) {
                 alert('Error al guardar el cambio. Intenta nuevamente.');
             }
         }
 
-        // ==================== ESCÁNER QR ====================
+        // ==================== ESCÁNER QR CON SELECCIÓN DE PAGOS ====================
         function abrirModalEscaner() {
             document.getElementById('modalEscaner').classList.add('active');
             reiniciarEscanerSiguientePase();
@@ -604,6 +1050,7 @@
 
         function reiniciarEscanerSiguientePase() {
             reservaEscaneadaActual = null;
+            integrantesActuales = [];
             document.getElementById('scanResultPanel').classList.remove('active');
             document.getElementById('qrCameraWrapper').style.display = 'block';
             document.getElementById('manualCodeInput').value = '';
@@ -620,9 +1067,7 @@
                     procesarCodigoLeido(decodedText);
                 },
                 () => {}
-            ).catch(() => {
-                // Si no hay cámara disponible, queda visible el buscador manual
-            });
+            ).catch(() => {});
         }
 
         function buscarManualEnEscaner() {
@@ -653,6 +1098,64 @@
             mostrarFichaEscaneada(encontrada);
         }
 
+        function construirIntegrantesConMonto(r) {
+            const lista = [
+                { id: 0, label: `${r.nombre} (Titular)`, monto: 5000, checked: true }
+            ];
+
+            if (r.acompanantes && r.acompanantes.trim() !== '') {
+                const partes = r.acompanantes.split(';').map(x => x.trim()).filter(Boolean);
+                partes.forEach((txt, idx) => {
+                    let monto = 5000;
+                    if (txt.toLowerCase().includes('gratis')) monto = 0;
+                    else if (txt.includes('3.000') || txt.includes('3000')) monto = 3000;
+                    lista.push({ id: idx + 1, label: txt, monto, checked: true });
+                });
+            }
+            return lista;
+        }
+
+        function toggleIntegranteCheck(idx) {
+            if (!integrantesActuales[idx]) return;
+            integrantesActuales[idx].checked = !integrantesActuales[idx].checked;
+            renderIntegrantesEscaneados();
+        }
+
+        function seleccionarTodosIntegrantes() {
+            integrantesActuales.forEach(i => i.checked = true);
+            renderIntegrantesEscaneados();
+        }
+
+        function renderIntegrantesEscaneados() {
+            const listEl = document.getElementById('scanIntegrantesList');
+            let sumaSeleccionada = 0;
+
+            listEl.innerHTML = integrantesActuales.map((item, idx) => {
+                if (item.checked) sumaSeleccionada += item.monto;
+                return `
+                    <label class="integrante-check-row ${item.checked ? 'selected' : ''}" onclick="toggleIntegranteCheck(${idx}); return false;">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <input type="checkbox" ${item.checked ? 'checked' : ''} readonly>
+                            <span style="font-size:0.84rem; font-weight:700; color:var(--text-dark);">${item.label}</span>
+                        </div>
+                        <span style="font-size:0.84rem; font-weight:800; color:var(--bordo-primary);">
+                            ${item.monto === 0 ? 'Gratis' : formatearCLP(item.monto)}
+                        </span>
+                    </label>
+                `;
+            }).join('');
+
+            const esPagado = (reservaEscaneadaActual.estadoPago || '') === 'Pagado';
+            const btnPagar = document.getElementById('btnPagarYEntrar');
+
+            if (!esPagado) {
+                document.getElementById('scanSubtotalSeleccionado').innerText = `Seleccionado para cobrar: ${formatearCLP(sumaSeleccionada)}`;
+                btnPagar.innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> Cobrar ${formatearCLP(sumaSeleccionada)} e Ingresar`;
+            } else {
+                document.getElementById('scanSubtotalSeleccionado').innerText = 'Esta reserva ya figura como Pagada';
+            }
+        }
+
         function mostrarFichaEscaneada(r) {
             document.getElementById('qrCameraWrapper').style.display = 'none';
             const panel = document.getElementById('scanResultPanel');
@@ -672,25 +1175,8 @@
                 <span class="badge ${yaIngreso ? 'badge-in' : 'badge-review'}">${yaIngreso ? 'Ya ingresó al salón' : 'Pendiente de ingreso'}</span>
             `;
 
-            // Desglosar titular + acompañantes para ver quién paga qué
-            let htmlIntegrantes = `
-                <div class="integrante-item">
-                    <span><i class="fa-solid fa-user" style="color:var(--bordo-primary);"></i> ${r.nombre} (Titular)</span>
-                    <span style="color:var(--bordo-primary);">$5.000</span>
-                </div>
-            `;
-
-            if (r.acompanantes && r.acompanantes.trim() !== '') {
-                const lista = r.acompanantes.split(';').map(x => x.trim()).filter(Boolean);
-                lista.forEach(ac => {
-                    htmlIntegrantes += `
-                        <div class="integrante-item">
-                            <span><i class="fa-solid fa-user-group" style="color:var(--gold-dark);"></i> ${ac}</span>
-                        </div>
-                    `;
-                });
-            }
-            document.getElementById('scanIntegrantesList').innerHTML = htmlIntegrantes;
+            integrantesActuales = construirIntegrantesConMonto(r);
+            renderIntegrantesEscaneados();
 
             const ensaladaBox = document.getElementById('scanEnsaladaInfo');
             if (r.mensaje && r.mensaje.trim() !== '') {
@@ -700,7 +1186,6 @@
                 ensaladaBox.style.display = 'none';
             }
 
-            // Ajustar visibilidad de botones según si ya pagó o ya ingresó
             const btnPagarYEntrar = document.getElementById('btnPagarYEntrar');
             const btnSoloEntrar = document.getElementById('btnSoloEntrar');
 
@@ -711,18 +1196,24 @@
                     : '<i class="fa-solid fa-door-open"></i> Confirmar Ingreso al Salón';
             } else {
                 btnPagarYEntrar.style.display = 'flex';
-                btnPagarYEntrar.innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> Cobrar ${formatearCLP(r.totalMonto)} y Dar Ingreso`;
-                btnSoloEntrar.innerHTML = '<i class="fa-solid fa-door-open"></i> Dar Ingreso (Pago Pendiente)';
+                btnSoloEntrar.innerHTML = '<i class="fa-solid fa-door-open"></i> Confirmar Solo Ingreso (Pago Pendiente)';
             }
 
-            // Llevar el scroll del modal arriba suavemente para ver todo claro
             document.querySelector('.modal-box').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         async function procesarAccionRecepcion(marcarPagado, marcarIngreso) {
             if (!reservaEscaneadaActual) return;
             const codigo = reservaEscaneadaActual.codigoCupon;
-            const nuevoPago = marcarPagado ? 'Pagado' : null;
+            const totalReserva = Number(reservaEscaneadaActual.totalMonto || 0);
+            const montoSeleccionado = integrantesActuales.reduce((acc, item) => item.checked ? acc + item.monto : acc, 0);
+
+            let nuevoPago = null;
+            if (marcarPagado) {
+                nuevoPago = (montoSeleccionado >= totalReserva)
+                    ? 'Pagado'
+                    : `Abonado ${formatearCLP(montoSeleccionado)} de ${formatearCLP(totalReserva)}`;
+            }
             const nuevaAsistencia = marcarIngreso ? 'Ingresado' : null;
 
             const btn1 = document.getElementById('btnPagarYEntrar');
