@@ -54,19 +54,6 @@
             animation: vipSlidePrev 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        .slide-step {
-            display: none;
-        }
-
-        .slide-step.active {
-            display: block;
-            animation: vipSlideNext 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .slide-step.prev-anim {
-            animation: vipSlidePrev 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
         @keyframes vipSlideNext {
             0% {
                 opacity: 0;
@@ -91,17 +78,17 @@
 
         /* Cascada suave en elementos internos al entrar */
         .slide-step.active .question-kicker {
-            animation: magicRise 1.7s 0.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: magicRise 1.1s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         .slide-step.active .question-title {
-            animation: magicRise 1.9s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: magicRise 1.2s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         .slide-step.active .question-desc {
-            animation: magicRise 2.1s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: magicRise 1.3s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
         .slide-step.active .big-input,
         .slide-step.active .choice-cards {
-            animation: magicRise 2.3s 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+            animation: magicRise 1.4s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
         }
 
         @keyframes magicRise {
@@ -324,13 +311,15 @@
             margin-bottom: 14px;
             overflow: hidden;
             position: relative;
-            padding: 8px;
+            padding: 0;
         }
 
         .logo-frame img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
+            border-radius: 50%;
+            transform: scale(1.13);
         }
 
         .logo-placeholder-inner {
@@ -669,6 +658,11 @@
             max-width: 92vw;
         }
 
+        .toast-banner.success {
+            background: #14532d;
+            border-color: var(--gold-primary);
+        }
+
         .toast-banner.show {
             transform: translateX(-50%) translateY(0);
         }
@@ -694,9 +688,44 @@
             box-shadow: 0 12px 24px rgba(61, 8, 20, 0.28), 0 0 16px rgba(212, 175, 55, 0.22);
         }
 
+        .btn-next:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px rgba(61, 8, 20, 0.36), 0 0 22px rgba(212, 175, 55, 0.32);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.72;
+            cursor: not-allowed;
+        }
+
+        /* Botón secundario sutil en portada para adjuntar comprobante */
+        .btn-already-registered {
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1.5px dashed rgba(94, 11, 31, 0.32);
+            background: rgba(255, 255, 255, 0.78);
+            color: var(--bordo-primary);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-already-registered:hover {
+            background: #ffffff;
+            border-color: var(--gold-primary);
+            border-style: solid;
+        }
+
         /* CUPÓN / PASE DIGITAL VIP DE GALA (ESTILO TICKET ANTIGUO ART DÉCO) */
         .vip-coupon-wrapper {
-            margin: 14px 0 18px;
+            margin: 14px 0 16px;
             position: relative;
         }
 
@@ -710,7 +739,6 @@
             background: #2f050f;
         }
 
-        /* Muescas circulares superior e inferior en la línea de corte del talón */
         .vip-coupon-card::before,
         .vip-coupon-card::after {
             content: '';
@@ -727,7 +755,6 @@
         .vip-coupon-card::before { top: -13px; }
         .vip-coupon-card::after { bottom: -13px; }
 
-        /* Cuerpo izquierdo bordó con patrón sutil de gala */
         .ticket-main-body {
             flex: 1;
             background:
@@ -742,7 +769,6 @@
             justify-content: space-between;
         }
 
-        /* Marco interior con esquinas cóncavas Art Déco doradas */
         .ticket-deco-frame {
             border: 1.5px solid rgba(212, 175, 55, 0.78);
             border-radius: 12px;
@@ -856,7 +882,6 @@
             flex-shrink: 0;
         }
 
-        /* Talón derecho dorado metálico con dientes perforados */
         .ticket-gold-stub {
             width: 124px;
             flex-shrink: 0;
@@ -931,7 +956,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .btn-gold-outline {
@@ -955,10 +980,213 @@
             transform: translateY(-2px);
         }
 
+        /* SECCIÓN POST-INSCRIPCIÓN: PAGO O RECEPCIÓN */
+        .payment-decision-box {
+            background: #ffffff;
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 22px rgba(94, 11, 31, 0.08);
+        }
+
+        .payment-decision-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--bordo-primary);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .payment-choice-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .btn-transfer-now {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--gold-primary);
+            background: linear-gradient(135deg, var(--bordo-deep), var(--bordo-rich));
+            color: var(--gold-light);
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 18px rgba(61, 8, 20, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .btn-transfer-now:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 22px rgba(61, 8, 20, 0.3);
+        }
+
+        .btn-pay-reception {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(94, 11, 31, 0.25);
+            background: #fffcf7;
+            color: var(--bordo-primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-pay-reception:hover {
+            border-color: var(--gold-dark);
+            background: rgba(243, 229, 171, 0.28);
+        }
+
+        /* Tarjeta de Datos Bancarios + Adjuntar Comprobante */
+        .bank-transfer-panel {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1.5px dashed rgba(212, 175, 55, 0.5);
+            animation: magicRise 0.45s ease both;
+        }
+
+        .bank-card {
+            background: linear-gradient(145deg, #fffdf9, #f9f2e4);
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+
+        .bank-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .bank-card-header span {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--bordo-primary);
+        }
+
+        .btn-copy-mini {
+            background: var(--bordo-primary);
+            color: var(--gold-light);
+            border: none;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-copy-mini:hover {
+            background: var(--bordo-deep);
+        }
+
+        .bank-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 12px;
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 460px) {
+            .bank-details-grid { grid-template-columns: 1fr; }
+        }
+
+        .bank-field strong {
+            display: block;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .bank-field span {
+            font-weight: 800;
+            color: var(--bordo-deep);
+        }
+
+        .upload-dropzone {
+            border: 2px dashed var(--gold-dark);
+            border-radius: 16px;
+            background: #fffdf9;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 10px;
+        }
+
+        .upload-dropzone:hover {
+            background: rgba(243, 229, 171, 0.25);
+            border-color: var(--bordo-primary);
+        }
+
+        .upload-dropzone i {
+            font-size: 1.6rem;
+            color: var(--gold-dark);
+            margin-bottom: 6px;
+        }
+
+        .upload-preview-box {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--bordo-deep);
+        }
+
+        .status-confirmed-pill {
+            background: #f0fdf4;
+            border: 1.5px solid #86efac;
+            color: #166534;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.45;
+            margin-top: 10px;
+        }
+
+        .ticket-lookup-result {
+            background: #ffffff;
+            border: 1.5px solid var(--gold-primary);
+            border-radius: 18px;
+            padding: 16px;
+            margin-top: 14px;
+            box-shadow: 0 8px 20px rgba(94, 11, 31, 0.07);
+        }
+
         .spinner {
             display: inline-block;
-            width: 20px;
-            height: 20px;
+            width: 19px;
+            height: 19px;
             border: 3px solid rgba(243, 229, 171, 0.35);
             border-radius: 50%;
             border-top-color: var(--gold-light);
@@ -1002,9 +1230,8 @@
                 <!-- SLIDE 0: PORTADA DE GALA -->
                 <div class="slide-step active" data-step="0">
                     <div class="header-brand">
-                        <!-- Espacio preparado para el logo (guarda tu archivo como logo-cena.png junto a este HTML) -->
                         <div class="logo-frame">
-                            <img src="logo-cena.png" alt="Logo Cena Acción de Gracias" style="width:100%; height:100%; object-fit:cover; border-radius:50%; transform:scale(1.13);" onerror="this.style.display='none'; document.getElementById('dashLogoFallback').style.display='flex';">
+                            <img src="logo-cena.png" alt="Logo Cena Acción de Gracias" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
                             <div id="logoFallback" class="logo-placeholder-inner" style="display:none;">
                                 <i class="fa-solid fa-champagne-glasses"></i>
                                 <span>Espacio<br>Logo</span>
@@ -1030,6 +1257,9 @@
                         <button type="button" class="btn-next" onclick="nextSlide(event)">
                             Reservar mi Lugar <i class="fa-solid fa-star"></i>
                         </button>
+                        <button type="button" class="btn-already-registered" onclick="abrirBuscadorComprobante()">
+                            <i class="fa-solid fa-receipt"></i> ¿Ya te inscribiste? Si hiciste el pago, adjunta tu comprobante acá
+                        </button>
                         <span class="enter-hint">O presiona <kbd>Enter ↵</kbd> para comenzar</span>
                     </div>
                 </div>
@@ -1040,7 +1270,7 @@
                     <h2 class="question-title">¿Cuál es tu nombre completo?</h2>
                     <p class="question-desc">Ingresa tu nombre y apellido para registrar tu reserva en la mesa.</p>
 
-                    <input type="text" id="nombreTitular" class="big-input" placeholder="Ej: Camila Soto Muñoz" autocomplete="name">
+                    <input type="text" id="nombreTitular" class="big-input" placeholder="Ej: Camila Soto Muñoz" autocomplete="name" oninput="guardarBorradorLocal()">
 
                     <div class="slide-footer">
                         <button type="button" class="btn-next" onclick="validateAndNext(1)">
@@ -1056,7 +1286,7 @@
                     <h2 class="question-title" id="telQuestionTitle">¿Cuál es tu número de WhatsApp?</h2>
                     <p class="question-desc">Te enviaremos la confirmación de tu reserva y detalles de la velada.</p>
 
-                    <input type="tel" id="telefonoTitular" class="big-input" placeholder="+56 9 1234 5678" autocomplete="tel">
+                    <input type="tel" id="telefonoTitular" class="big-input" placeholder="+56 9 1234 5678" autocomplete="tel" oninput="guardarBorradorLocal()">
 
                     <div class="slide-footer">
                         <button type="button" class="btn-next" onclick="validateAndNext(2)">
@@ -1116,7 +1346,7 @@
                     <h2 class="question-title">¿Ya tienes alguna ensalada pensada? 🥗✨</h2>
                     <p class="question-desc">Como gran familia, cada mesa brillará con lo que compartamos. Cuéntanos con qué rica ensalada nos vas a sorprender esa noche (o déjalo en blanco si aún la estás ideando).</p>
 
-                    <textarea id="mensaje" class="big-input" rows="3" style="font-size: 1rem; font-weight: 500;" placeholder="Ej: Una ensalada César con mucho cariño, palta reina, o mi especialidad secreta..."></textarea>
+                    <textarea id="mensaje" class="big-input" rows="3" style="font-size: 1rem; font-weight: 500;" placeholder="Ej: Una ensalada César con mucho cariño, palta reina, o mi especialidad secreta..." oninput="guardarBorradorLocal()"></textarea>
 
                     <div class="slide-footer">
                         <button type="button" id="submitBtn" class="btn-next" onclick="submitForm()">
@@ -1125,13 +1355,13 @@
                     </div>
                 </div>
 
-                <!-- SLIDE 6: CUPÓN DIGITAL DE GALA -->
+                <!-- SLIDE 6: CUPÓN DIGITAL DE GALA + OPCIONES DE PAGO -->
                 <div class="slide-step" data-step="6">
                     <div style="text-align: center;">
                         <h2 style="font-family: 'Cinzel Decorative', serif; color: var(--bordo-primary); font-size: 1.45rem; font-weight: 900;">
                             <i class="fa-solid fa-sparkles" style="color: var(--gold-dark);"></i> ¡Tu Cupón Digital!
                         </h2>
-                        <p style="color: var(--text-muted); font-size: 0.86rem; margin-top: 2px;">Guarda o descarga tu pase para presentarlo al ingreso de la cena.</p>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 2px;">Tu reserva ya quedó guardada. Descarga tu pase y elige cómo deseas realizar tu aporte:</p>
                     </div>
 
                     <div class="vip-coupon-wrapper">
@@ -1191,9 +1421,134 @@
                         </button>
                     </div>
 
-                    <button type="button" class="btn-next" style="padding: 13px 20px; font-size: 0.96rem;" onclick="resetForm()">
-                        <i class="fa-solid fa-rotate-left"></i> Registrar otra reserva
+                    <!-- MÓDULO DE PAGO POST-INSCRIPCIÓN -->
+                    <div class="payment-decision-box" id="paymentDecisionBox">
+                        <div class="payment-decision-title">
+                            <i class="fa-solid fa-hand-holding-heart" style="color: var(--gold-dark);"></i> ¿Cómo deseas gestionar tu adhesión?
+                        </div>
+
+                        <div class="payment-choice-buttons" id="paymentChoiceButtons">
+                            <button type="button" class="btn-transfer-now" onclick="mostrarPanelTransferencia()">
+                                <i class="fa-solid fa-building-columns"></i> Transferir ahora y adjuntar el comprobante
+                            </button>
+                            <button type="button" class="btn-pay-reception" id="btnPayReception" onclick="confirmarPagoRecepcion()">
+                                <i class="fa-solid fa-door-open"></i> Reservar y pagar en recepción
+                            </button>
+                        </div>
+
+                        <!-- Panel desplegable de datos bancarios + adjuntar comprobante -->
+                        <div class="bank-transfer-panel" id="bankTransferPanel" style="display:none;">
+                            <div class="bank-card">
+                                <div class="bank-card-header">
+                                    <span><i class="fa-solid fa-landmark"></i> Datos para Transferencia</span>
+                                    <button type="button" class="btn-copy-mini" onclick="copiarDatosBancarios()">
+                                        <i class="fa-regular fa-copy"></i> Copiar datos
+                                    </button>
+                                </div>
+                                <div class="bank-details-grid">
+                                    <div class="bank-field">
+                                        <strong>Nombre Titular</strong>
+                                        <span>Karina Montanares</span>
+                                    </div>
+                                    <div class="bank-field">
+                                        <strong>RUT</strong>
+                                        <span>13.776.354-0</span>
+                                    </div>
+                                    <div class="bank-field">
+                                        <strong>Banco</strong>
+                                        <span>Banco Estado</span>
+                                    </div>
+                                    <div class="bank-field">
+                                        <strong>Tipo y N° de Cuenta</strong>
+                                        <span>CuentaRUT · 13776354</span>
+                                    </div>
+                                    <div class="bank-field" style="grid-column: 1 / -1; padding-top:4px; border-top:1px dashed rgba(212,175,55,0.4);">
+                                        <strong>Monto Exacto a Transferir (Código <span id="bankRefCode">#AG-2026</span>)</strong>
+                                        <span id="bankAmountDisplay" style="font-size: 1.05rem; color: var(--bordo-primary);">$5.000 CLP</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <input type="file" id="receiptFileInput" accept="image/*" style="display:none;" onchange="procesarArchivoComprobante(this, 'post')">
+
+                            <div class="upload-dropzone" id="uploadDropzonePost" onclick="document.getElementById('receiptFileInput').click()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <div style="font-weight: 800; font-size: 0.9rem; color: var(--bordo-primary);">Adjuntar captura o foto del comprobante</div>
+                                <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">Puedes ir a tu app del banco tranquilo; esta pantalla quedará guardada aquí al volver.</div>
+                            </div>
+
+                            <div class="upload-preview-box" id="uploadPreviewPost">
+                                <span id="uploadFileNamePost" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">comprobante.jpg</span>
+                                <button type="button" onclick="limpiarComprobante('post')" style="background:none; border:none; color:#b91c1c; font-weight:800; cursor:pointer;">Cambiar</button>
+                            </div>
+
+                            <button type="button" class="btn-next" id="btnSendReceiptPost" style="padding: 13px 18px; font-size: 0.95rem;" onclick="enviarComprobante('post')">
+                                <i class="fa-solid fa-paper-plane"></i> Enviar Comprobante
+                            </button>
+                        </div>
+
+                        <div id="paymentStatusConfirmed" class="status-confirmed-pill" style="display:none;"></div>
+                    </div>
+
+                    <button type="button" class="btn-already-registered" style="margin-top: 4px;" onclick="resetForm()">
+                        <i class="fa-solid fa-plus"></i> Hacer otra inscripción nueva
                     </button>
+                </div>
+
+                <!-- SLIDE 7: BUSCAR TICKET Y ADJUNTAR COMPROBANTE DESDE INICIO -->
+                <div class="slide-step" data-step="7">
+                    <div class="question-kicker"><i class="fa-solid fa-receipt"></i> Comprobante de Pago</div>
+                    <h2 class="question-title">Adjunta tu comprobante</h2>
+                    <p class="question-desc" style="margin-bottom: 14px;">Ingresa el código de tu ticket (aparece en la esquina de tu cupón, ej: <strong>AG-4821</strong>) para ver tu monto y subir la transferencia.</p>
+
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" id="lookupTicketInput" class="big-input" style="text-transform: uppercase; font-family: monospace; letter-spacing: 1px;" placeholder="Ej: AG-4821">
+                        <button type="button" id="btnLookupTicket" class="btn-next" style="width: auto; padding: 0 20px; flex-shrink: 0;" onclick="buscarTicketPorCodigo()">
+                            Buscar
+                        </button>
+                    </div>
+
+                    <div id="lookupResultArea" style="display:none;" class="ticket-lookup-result">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
+                            <span style="font-size: 0.76rem; font-weight: 800; color: var(--gold-dark); text-transform: uppercase;">Reserva Encontrada</span>
+                            <span id="lookupStatusBadge" style="font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: rgba(212,175,55,0.2); color: var(--bordo-primary);">Pendiente</span>
+                        </div>
+                        <div id="lookupHolderName" style="font-size: 1.15rem; font-weight: 800; color: var(--bordo-deep);">Nombre Titular</div>
+                        <div id="lookupDetailsText" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">1 Cupo · Total a transferir: $5.000 CLP</div>
+
+                        <div class="bank-card" style="margin-top: 12px;">
+                            <div class="bank-card-header">
+                                <span><i class="fa-solid fa-landmark"></i> Cuenta para Transferir</span>
+                                <button type="button" class="btn-copy-mini" onclick="copiarDatosBancarios()">
+                                    <i class="fa-regular fa-copy"></i> Copiar datos
+                                </button>
+                            </div>
+                            <div class="bank-details-grid">
+                                <div class="bank-field"><strong>Titular</strong><span>Karina Montanares</span></div>
+                                <div class="bank-field"><strong>RUT</strong><span>13.776.354-0</span></div>
+                                <div class="bank-field"><strong>Banco</strong><span>Banco Estado</span></div>
+                                <div class="bank-field"><strong>CuentaRUT</strong><span>13776354</span></div>
+                            </div>
+                        </div>
+
+                        <input type="file" id="lookupReceiptInput" accept="image/*" style="display:none;" onchange="procesarArchivoComprobante(this, 'lookup')">
+
+                        <div class="upload-dropzone" id="uploadDropzoneLookup" onclick="document.getElementById('lookupReceiptInput').click()">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <div style="font-weight: 800; font-size: 0.88rem; color: var(--bordo-primary);">Seleccionar captura del comprobante</div>
+                        </div>
+
+                        <div class="upload-preview-box" id="uploadPreviewLookup">
+                            <span id="uploadFileNameLookup" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">comprobante.jpg</span>
+                            <button type="button" onclick="limpiarComprobante('lookup')" style="background:none; border:none; color:#b91c1c; font-weight:800; cursor:pointer;">Cambiar</button>
+                        </div>
+
+                        <button type="button" class="btn-next" id="btnSendReceiptLookup" style="padding: 13px 18px; font-size: 0.95rem;" onclick="enviarComprobante('lookup')">
+                            <i class="fa-solid fa-paper-plane"></i> Enviar Comprobante
+                        </button>
+
+                        <div id="lookupConfirmedMsg" class="status-confirmed-pill" style="display:none;"></div>
+                    </div>
                 </div>
 
             </div>
@@ -1205,6 +1560,7 @@
         const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
         const VALOR_ADULTO = 5000;
         const VALOR_NINO = 3000;
+        const STORAGE_KEY = 'cena_ag2026_autosave_v1';
 
         function calcularValorPorEdad(edad) {
             if (edad === '' || edad === null || edad === undefined) return VALOR_ADULTO;
@@ -1226,13 +1582,97 @@
 
         let currentSlide = 0;
         let lastConfirmedData = null;
+        let lookedUpTicketData = null;
+        let pendingReceipts = {
+            post: null,
+            lookup: null
+        };
         let formState = {
             enGrupo: '',
-            acompanantes: []
+            acompanantes: [],
+            panelTransferenciaAbierto: false,
+            modalidadPagoElegida: ''
         };
 
+        /* =========================================================
+           AUTOGUARDADO LOCAL (LOCALSTORAGE) PARA TELÉFONOS GAMA BAJA
+           ========================================================= */
+        function guardarBorradorLocal() {
+            try {
+                const stateToSave = {
+                    currentSlide: currentSlide,
+                    nombre: document.getElementById('nombreTitular')?.value || '',
+                    telefono: document.getElementById('telefonoTitular')?.value || '',
+                    mensaje: document.getElementById('mensaje')?.value || '',
+                    formState: formState,
+                    lastConfirmedData: lastConfirmedData,
+                    timestamp: Date.now()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        function restaurarSesionLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!saved || !saved.timestamp) return;
+
+                // Expirar borradores muy antiguos (más de 15 días)
+                if (Date.now() - saved.timestamp > 15 * 24 * 60 * 60 * 1000) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    return;
+                }
+
+                if (saved.nombre) document.getElementById('nombreTitular').value = saved.nombre;
+                if (saved.telefono) document.getElementById('telefonoTitular').value = saved.telefono;
+                if (saved.mensaje) document.getElementById('mensaje').value = saved.mensaje;
+                if (saved.formState) {
+                    formState = Object.assign(formState, saved.formState);
+                }
+
+                // Si ya había completado su inscripción, restaurar directo en su cupón y sección de pago
+                if (saved.lastConfirmedData) {
+                    lastConfirmedData = saved.lastConfirmedData;
+                    showConfirmation(lastConfirmedData, true);
+
+                    if (formState.panelTransferenciaAbierto) {
+                        document.getElementById('bankTransferPanel').style.display = 'block';
+                    }
+                    if (formState.modalidadPagoElegida === 'recepcion') {
+                        mostrarEstadoConfirmadoPost('¡Listo! Tu reserva quedó marcada para <strong>pagar en recepción</strong> al llegar a la cena.');
+                    } else if (formState.modalidadPagoElegida === 'comprobante_enviado') {
+                        mostrarEstadoConfirmadoPost('¡Comprobante recibido con éxito! Tu pago quedó registrado para validación.');
+                    }
+                    return;
+                }
+
+                // Si estaba a mitad del formulario, restaurar sus datos y paso
+                if (formState.enGrupo === 'Sí') {
+                    document.getElementById('choice-grupo-si')?.classList.add('selected');
+                    renderFamilyList();
+                    actualizarCalculadoraMesa();
+                } else if (formState.enGrupo === 'No') {
+                    document.getElementById('choice-grupo-no')?.classList.add('selected');
+                }
+
+                if (saved.currentSlide && saved.currentSlide > 0 && saved.currentSlide <= 5) {
+                    goToSlide(saved.currentSlide, 'next');
+                }
+            } catch (e) {
+                console.warn('Error al restaurar sesión local:', e);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', restaurarSesionLocal);
+
+        /* =========================================================
+           EFECTOS VISUALES Y NAVEGACIÓN DE SLIDES
+           ========================================================= */
         function triggerMagicEffect(originX = null, originY = null) {
-            // 1. Barrido de luz dorada en la tarjeta
             const shimmer = document.getElementById('magicShimmer');
             if (shimmer) {
                 shimmer.classList.remove('active');
@@ -1240,7 +1680,6 @@
                 shimmer.classList.add('active');
             }
 
-            // 2. Destellos dorados flotantes
             const cardRect = document.getElementById('mainGlassCard').getBoundingClientRect();
             const cx = originX !== null ? originX : cardRect.left + cardRect.width / 2;
             const cy = originY !== null ? originY : cardRect.top + cardRect.height / 2;
@@ -1259,11 +1698,12 @@
             }
         }
 
-        function showToast(msg) {
+        function showToast(msg, isSuccess = false) {
             const toast = document.getElementById('toastBanner');
             document.getElementById('toastMessage').innerText = msg;
+            toast.classList.toggle('success', isSuccess);
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3200);
+            setTimeout(() => toast.classList.remove('show'), 3400);
         }
 
         function goToSlide(targetStep, direction = 'next', evt = null) {
@@ -1284,11 +1724,13 @@
 
             currentSlide = targetStep;
             updateProgressUI();
+            guardarBorradorLocal();
 
             setTimeout(() => {
                 if (targetStep === 1) document.getElementById('nombreTitular').focus();
                 if (targetStep === 2) document.getElementById('telefonoTitular').focus();
                 if (targetStep === 5) document.getElementById('mensaje').focus();
+                if (targetStep === 7) document.getElementById('lookupTicketInput').focus();
             }, 140);
         }
 
@@ -1304,6 +1746,13 @@
                 return;
             } else {
                 topBar.style.display = 'flex';
+            }
+
+            if (currentSlide === 7) {
+                backBtn.classList.remove('hidden');
+                pill.innerText = 'Subir Comprobante';
+                fill.style.width = '100%';
+                return;
             }
 
             if (currentSlide === 0) {
@@ -1336,11 +1785,19 @@
 
         function prevSlide() {
             if (currentSlide <= 0) return;
+            if (currentSlide === 7) {
+                goToSlide(0, 'prev');
+                return;
+            }
             if (currentSlide === 5 && formState.enGrupo !== 'Sí') {
                 goToSlide(3, 'prev');
             } else {
                 goToSlide(currentSlide - 1, 'prev');
             }
+        }
+
+        function abrirBuscadorComprobante() {
+            goToSlide(7, 'next');
         }
 
         function validateAndNext(step) {
@@ -1392,9 +1849,11 @@
                 } else {
                     actualizarCalculadoraMesa();
                 }
+                guardarBorradorLocal();
                 setTimeout(() => goToSlide(4, 'next'), 260);
             } else {
                 formState.acompanantes = [];
+                guardarBorradorLocal();
                 setTimeout(() => goToSlide(5, 'next'), 260);
             }
         }
@@ -1423,12 +1882,14 @@
             });
             renderFamilyList();
             actualizarCalculadoraMesa();
+            guardarBorradorLocal();
         }
 
         function removeFamilyMember(id) {
             formState.acompanantes = formState.acompanantes.filter(f => f.id !== id);
             renderFamilyList();
             actualizarCalculadoraMesa();
+            guardarBorradorLocal();
         }
 
         function updateFamilyField(id, field, value) {
@@ -1445,6 +1906,7 @@
                     badgeEl.style.display = textoTarifa ? 'inline-block' : 'none';
                 }
             }
+            guardarBorradorLocal();
         }
 
         function renderFamilyList() {
@@ -1490,10 +1952,16 @@
                 } else if (currentSlide === 1 || currentSlide === 2) {
                     e.preventDefault();
                     validateAndNext(currentSlide);
+                } else if (currentSlide === 7) {
+                    e.preventDefault();
+                    buscarTicketPorCodigo();
                 }
             }
         });
 
+        /* =========================================================
+           ENVÍO DE RESERVA A GOOGLE SHEETS
+           ========================================================= */
         async function submitForm() {
             const nombre = document.getElementById('nombreTitular').value.trim();
             const telefono = document.getElementById('telefonoTitular').value.trim();
@@ -1517,6 +1985,7 @@
             const codigoCupon = 'AG-' + Math.floor(1000 + Math.random() * 9000);
 
             const payload = {
+                action: 'crear_reserva',
                 codigoCupon: codigoCupon,
                 nombre: nombre,
                 telefono: telefono,
@@ -1524,14 +1993,14 @@
                 acompanantes: acompanantesFormateado,
                 totalCupos: totalCupos,
                 totalMonto: totalMonto,
-                mensaje: mensaje
+                mensaje: mensaje,
+                estadoPago: 'Pendiente'
             };
 
             const submitBtn = document.getElementById('submitBtn');
             submitBtn.disabled = true;
             submitBtn.innerHTML = `<span class="spinner"></span> Generando tu cupón...`;
 
-            // Enviar los datos a Google Sheets en segundo plano sin congelar la pantalla
             if (GOOGLE_SHEETS_WEBHOOK_URL) {
                 fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
                     method: 'POST',
@@ -1542,30 +2011,34 @@
                 }).catch(err => console.error('Error al enviar a Google Sheets:', err));
             }
 
-            // Mostrar el cupón digital VIP inmediatamente
             setTimeout(() => {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `Confirmar Asistencia <i class="fa-solid fa-champagne-glasses"></i>`;
+                formState.panelTransferenciaAbierto = false;
+                formState.modalidadPagoElegida = '';
                 showConfirmation(payload);
             }, 350);
         }
 
-        function showConfirmation(data) {
+        function showConfirmation(data, isRestore = false) {
             lastConfirmedData = data;
             try {
                 document.getElementById('couponCodeDisplay').innerText = `#${data.codigoCupon}`;
                 document.getElementById('stubSerialCode').innerText = `${data.codigoCupon} · VIP`;
                 document.getElementById('couponHolderName').innerText = data.nombre;
-                document.getElementById('couponTotalAmount').innerText = `$${data.totalMonto.toLocaleString('es-CL')} (${data.totalCupos} cupo${data.totalCupos > 1 ? 's' : ''})`;
+                document.getElementById('couponTotalAmount').innerText = `$${Number(data.totalMonto).toLocaleString('es-CL')} (${data.totalCupos} cupo${data.totalCupos > 1 ? 's' : ''})`;
+                document.getElementById('bankRefCode').innerText = `#${data.codigoCupon}`;
+                document.getElementById('bankAmountDisplay').innerText = `$${Number(data.totalMonto).toLocaleString('es-CL')} CLP`;
 
                 let listaTxt = `Titular: ${data.nombre}`;
                 if (data.enGrupo === 'Sí' && formState.acompanantes.length > 0) {
                     const nombresAcomp = formState.acompanantes.map(f => f.nombre.trim()).join(', ');
                     listaTxt += ` + ${nombresAcomp}`;
+                } else if (data.acompanantes) {
+                    listaTxt += ` + ${data.acompanantes}`;
                 }
                 document.getElementById('couponGuestsList').innerText = listaTxt;
 
-                // Generar QR real en el talón dorado
                 const qrContainer = document.getElementById('couponQrBox');
                 qrContainer.innerHTML = '';
                 const qrPayload = `CENA-AG2026|${data.codigoCupon}|${data.nombre}|CUPOS:${data.totalCupos}|TOTAL:$${data.totalMonto}`;
@@ -1583,9 +2056,297 @@
                 console.error('Error renderizando datos del cupón:', err);
             }
 
+            if (!isRestore) {
+                document.getElementById('bankTransferPanel').style.display = 'none';
+                document.getElementById('paymentStatusConfirmed').style.display = 'none';
+                document.getElementById('paymentChoiceButtons').style.display = 'flex';
+            }
+
             goToSlide(6, 'next');
         }
 
+        /* =========================================================
+           OPCIONES DE PAGO POST-INSCRIPCIÓN Y SUBIDA DE COMPROBANTE
+           ========================================================= */
+        function mostrarPanelTransferencia() {
+            const panel = document.getElementById('bankTransferPanel');
+            panel.style.display = 'block';
+            formState.panelTransferenciaAbierto = true;
+            guardarBorradorLocal();
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function copiarDatosBancarios() {
+            const texto = `Karina Montanares\n13.776.354-0\nBanco Estado\nCuentaRUT\n13776354`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto)
+                    .then(() => showToast('Datos bancarios copiados al portapapeles.', true))
+                    .catch(() => showToast('RUT y CuentaRUT: 13.776.354-0 · Karina Montanares', true));
+            } else {
+                showToast('RUT y CuentaRUT: 13.776.354-0 · Karina Montanares', true);
+            }
+        }
+
+        function mostrarEstadoConfirmadoPost(htmlMsg) {
+            document.getElementById('paymentChoiceButtons').style.display = 'none';
+            document.getElementById('bankTransferPanel').style.display = 'none';
+            const statusBox = document.getElementById('paymentStatusConfirmed');
+            statusBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${htmlMsg}`;
+            statusBox.style.display = 'block';
+        }
+
+        function confirmarPagoRecepcion() {
+            if (!lastConfirmedData) return;
+            const btn = document.getElementById('btnPayReception');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner" style="border-top-color: var(--bordo-primary);"></span> Registrando preferencia...`;
+
+            const payload = {
+                action: 'actualizar_pago',
+                codigoCupon: lastConfirmedData.codigoCupon,
+                estadoPago: 'Pago en recepción'
+            };
+
+            if (GOOGLE_SHEETS_WEBHOOK_URL) {
+                fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).catch(err => console.error('Error actualizando pago en recepción:', err));
+            }
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-door-open"></i> Reservar y pagar en recepción`;
+                formState.modalidadPagoElegida = 'recepcion';
+                formState.panelTransferenciaAbierto = false;
+                guardarBorradorLocal();
+                mostrarEstadoConfirmadoPost('¡Listo! Tu lugar quedó asegurado para <strong>pagar en recepción</strong> al llegar a la cena. Presenta tu cupón QR en la entrada.');
+                showToast('Modalidad registrada: Pago en recepción.', true);
+            }, 400);
+        }
+
+        /* Compresión ligera en el navegador para evitar caídas de RAM en gama baja */
+        function comprimirImagenComprobante(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function (event) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const maxDim = 1280;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                        resolve(dataUrl);
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function procesarArchivoComprobante(input, mode) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+
+            try {
+                const compressedBase64 = await comprimirImagenComprobante(file);
+                pendingReceipts[mode] = {
+                    fileName: file.name || `comprobante_${Date.now()}.jpg`,
+                    base64: compressedBase64
+                };
+
+                if (mode === 'post') {
+                    document.getElementById('uploadDropzonePost').style.display = 'none';
+                    document.getElementById('uploadFileNamePost').innerText = pendingReceipts.post.fileName;
+                    document.getElementById('uploadPreviewPost').style.display = 'flex';
+                } else {
+                    document.getElementById('uploadDropzoneLookup').style.display = 'none';
+                    document.getElementById('uploadFileNameLookup').innerText = pendingReceipts.lookup.fileName;
+                    document.getElementById('uploadPreviewLookup').style.display = 'flex';
+                }
+            } catch (err) {
+                console.error('Error procesando imagen:', err);
+                showToast('No se pudo leer la imagen. Intenta con otra captura.');
+            }
+        }
+
+        function limpiarComprobante(mode) {
+            pendingReceipts[mode] = null;
+            if (mode === 'post') {
+                document.getElementById('receiptFileInput').value = '';
+                document.getElementById('uploadPreviewPost').style.display = 'none';
+                document.getElementById('uploadDropzonePost').style.display = 'block';
+            } else {
+                document.getElementById('lookupReceiptInput').value = '';
+                document.getElementById('uploadPreviewLookup').style.display = 'none';
+                document.getElementById('uploadDropzoneLookup').style.display = 'block';
+            }
+        }
+
+        async function enviarComprobante(mode) {
+            const ticketData = mode === 'post' ? lastConfirmedData : lookedUpTicketData;
+            const receipt = pendingReceipts[mode];
+
+            if (!ticketData || !ticketData.codigoCupon) {
+                showToast('No se encontró el código del ticket.');
+                return;
+            }
+            if (!receipt || !receipt.base64) {
+                showToast('Por favor adjunta primero la captura o foto de tu comprobante.');
+                return;
+            }
+
+            const btn = document.getElementById(mode === 'post' ? 'btnSendReceiptPost' : 'btnSendReceiptLookup');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span> Subiendo comprobante...`;
+
+            const payload = {
+                action: 'subir_comprobante',
+                codigoCupon: ticketData.codigoCupon,
+                nombre: ticketData.nombre || '',
+                totalMonto: ticketData.totalMonto || 0,
+                fileName: `${ticketData.codigoCupon}_${receipt.fileName}`,
+                imageBase64: receipt.base64
+            };
+
+            try {
+                if (GOOGLE_SHEETS_WEBHOOK_URL) {
+                    await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                }
+
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Enviar Comprobante`;
+                limpiarComprobante(mode);
+
+                if (mode === 'post') {
+                    formState.modalidadPagoElegida = 'comprobante_enviado';
+                    formState.panelTransferenciaAbierto = false;
+                    guardarBorradorLocal();
+                    mostrarEstadoConfirmadoPost('¡Comprobante enviado con éxito! Ya quedó vinculado a tu ticket <strong>#' + ticketData.codigoCupon + '</strong>.');
+                } else {
+                    const confBox = document.getElementById('lookupConfirmedMsg');
+                    confBox.innerHTML = `<i class="fa-solid fa-circle-check"></i> ¡Comprobante recibido para el ticket <strong>#${ticketData.codigoCupon}</strong>! Ya quedó registrado en el sistema.`;
+                    confBox.style.display = 'block';
+                    document.getElementById('lookupStatusBadge').innerText = 'Comprobante enviado';
+                }
+
+                showToast('¡Comprobante enviado correctamente!', true);
+            } catch (err) {
+                console.error('Error subiendo comprobante:', err);
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Enviar Comprobante`;
+                showToast('Hubo un problema de conexión al subir la imagen. Inténtalo nuevamente.');
+            }
+        }
+
+        /* =========================================================
+           BUSCADOR DE TICKET DESDE PORTADA (SLIDE 7)
+           ========================================================= */
+        async function buscarTicketPorCodigo() {
+            const rawCode = document.getElementById('lookupTicketInput').value.trim().toUpperCase();
+            if (!rawCode) {
+                showToast('Escribe el código de tu ticket (ej: AG-4821).');
+                return;
+            }
+            const normalizedCode = rawCode.startsWith('AG-') ? rawCode : `AG-${rawCode.replace(/[^0-9]/g, '')}`;
+
+            const btn = document.getElementById('btnLookupTicket');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="spinner"></span>`;
+
+            // 1. Revisar primero si coincide con la reserva guardada localmente en este teléfono
+            if (lastConfirmedData && lastConfirmedData.codigoCupon.toUpperCase() === normalizedCode) {
+                btn.disabled = false;
+                btn.innerText = 'Buscar';
+                mostrarResultadoBusquedaTicket(lastConfirmedData);
+                return;
+            }
+
+            // 2. Consultar en vivo a Google Sheets mediante GET ?action=buscar_ticket&codigo=...
+            try {
+                const url = `${GOOGLE_SHEETS_WEBHOOK_URL}?action=buscar_ticket&codigo=${encodeURIComponent(normalizedCode)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+
+                btn.disabled = false;
+                btn.innerText = 'Buscar';
+
+                if (data && data.found) {
+                    mostrarResultadoBusquedaTicket({
+                        codigoCupon: data.codigoCupon || normalizedCode,
+                        nombre: data.nombre || 'Asistente Registrado',
+                        totalCupos: data.totalCupos || 1,
+                        totalMonto: Number(data.totalMonto || 5000),
+                        estadoPago: data.estadoPago || 'Pendiente'
+                    });
+                } else {
+                    // Respaldo por si el Apps Script aún no tiene el endpoint GET actualizado: permitir adjuntar igual con el código ingresado
+                    mostrarResultadoBusquedaTicket({
+                        codigoCupon: normalizedCode,
+                        nombre: `Ticket ${normalizedCode}`,
+                        totalCupos: 1,
+                        totalMonto: null,
+                        estadoPago: 'Listo para adjuntar'
+                    });
+                }
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerText = 'Buscar';
+                mostrarResultadoBusquedaTicket({
+                    codigoCupon: normalizedCode,
+                    nombre: `Ticket ${normalizedCode}`,
+                    totalCupos: 1,
+                    totalMonto: null,
+                    estadoPago: 'Listo para adjuntar'
+                });
+            }
+        }
+
+        function mostrarResultadoBusquedaTicket(ticket) {
+            lookedUpTicketData = ticket;
+            document.getElementById('lookupHolderName').innerText = ticket.nombre;
+            document.getElementById('lookupStatusBadge').innerText = ticket.estadoPago || 'Pendiente';
+
+            if (ticket.totalMonto !== null && !isNaN(ticket.totalMonto)) {
+                document.getElementById('lookupDetailsText').innerText =
+                    `${ticket.totalCupos} Cupo(s) · Total a transferir: $${Number(ticket.totalMonto).toLocaleString('es-CL')} CLP`;
+            } else {
+                document.getElementById('lookupDetailsText').innerText =
+                    `Código #${ticket.codigoCupon} · Adjunta tu comprobante abajo`;
+            }
+
+            document.getElementById('lookupConfirmedMsg').style.display = 'none';
+            limpiarComprobante('lookup');
+            document.getElementById('lookupResultArea').style.display = 'block';
+        }
+
+        /* =========================================================
+           GENERACIÓN Y DESCARGA DEL CUPÓN ART DÉCO EN CANVAS
+           ========================================================= */
         function generarCanvasCupon() {
             if (!lastConfirmedData) return null;
             const d = lastConfirmedData;
@@ -1597,13 +2358,11 @@
             canvas.height = H;
             const ctx = canvas.getContext('2d');
 
-            // 1. Fondo general con esquinas redondeadas
             ctx.save();
             ctx.beginPath();
             ctx.roundRect(0, 0, W, H, 28);
             ctx.clip();
 
-            // Cuerpo izquierdo bordó profundo
             const bordoGrad = ctx.createLinearGradient(0, 0, stubX, H);
             bordoGrad.addColorStop(0, '#4e0a1a');
             bordoGrad.addColorStop(0.55, '#350611');
@@ -1611,7 +2370,6 @@
             ctx.fillStyle = bordoGrad;
             ctx.fillRect(0, 0, stubX, H);
 
-            // Filigrana geométrica vintage sutil en el fondo bordó
             ctx.strokeStyle = 'rgba(212, 175, 55, 0.075)';
             ctx.lineWidth = 1.5;
             for (let gx = -40; gx < stubX + 40; gx += 68) {
@@ -1629,7 +2387,6 @@
                 }
             }
 
-            // Talón derecho en oro metálico degradado
             const goldGrad = ctx.createLinearGradient(stubX, 0, W, H);
             goldGrad.addColorStop(0, '#f5e7b2');
             goldGrad.addColorStop(0.45, '#d4af37');
@@ -1637,7 +2394,6 @@
             ctx.fillStyle = goldGrad;
             ctx.fillRect(stubX, 0, W - stubX, H);
 
-            // Marco ornamental Art Déco dorado con esquinas cóncavas
             const pad = 28;
             const rx = stubX - 28;
             const notch = 36;
@@ -1656,12 +2412,10 @@
             ctx.closePath();
             ctx.stroke();
 
-            // Segundo filo fino dorado interior
             ctx.strokeStyle = 'rgba(243, 229, 171, 0.48)';
             ctx.lineWidth = 1.2;
             ctx.strokeRect(pad + 14, pad + 14, (rx - pad) - 28, (H - pad * 2) - 28);
 
-            // Línea vertical perforada de corte entre bordó y talón dorado
             ctx.strokeStyle = '#2b040d';
             ctx.lineWidth = 3;
             ctx.setLineDash([10, 9]);
@@ -1671,7 +2425,6 @@
             ctx.stroke();
             ctx.setLineDash([]);
 
-            // Textos del cuerpo bordó
             ctx.fillStyle = '#f3e5ab';
             ctx.font = 'bold 17px sans-serif';
             ctx.fillText(`ACCESO VIP · PASE OFICIAL #${d.codigoCupon}`, 68, 84);
@@ -1684,7 +2437,6 @@
             ctx.font = 'bold 34px sans-serif';
             ctx.fillText(d.nombre, 68, 194);
 
-            // Línea divisoria dorada
             ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
             ctx.lineWidth = 1.5;
             ctx.beginPath();
@@ -1704,9 +2456,8 @@
 
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 40px sans-serif';
-            ctx.fillText(`TOTAL: $${d.totalMonto.toLocaleString('es-CL')} CLP`, 68, 434);
+            ctx.fillText(`TOTAL: $${Number(d.totalMonto).toLocaleString('es-CL')} CLP`, 68, 434);
 
-            // Código de barras vertical simulado en la parte superior del talón dorado
             const bx = stubX + 54;
             const by = 46;
             const barWidths = [4, 2, 6, 2, 3, 5, 2, 4, 2, 6, 3, 2, 5, 3, 2, 4, 6, 2, 3, 4, 2, 5];
@@ -1719,7 +2470,6 @@
                 curY += bw * 3.1;
             });
 
-            // Serial vertical al costado del código de barras
             ctx.save();
             ctx.translate(stubX + 212, 195);
             ctx.rotate(-Math.PI / 2);
@@ -1728,7 +2478,6 @@
             ctx.fillText(`${d.codigoCupon} · 2026`, 0, 0);
             ctx.restore();
 
-            // Código QR en la parte inferior del talón dorado
             const qrCanvas = document.querySelector('#couponQrBox canvas');
             if (qrCanvas) {
                 ctx.fillStyle = '#ffffff';
@@ -1741,7 +2490,6 @@
 
             ctx.restore();
 
-            // Muescas circulares superior e inferior en la línea de corte del talón
             ctx.fillStyle = '#fffcf7';
             ctx.beginPath();
             ctx.arc(stubX, 0, 22, 0, Math.PI * 2);
@@ -1786,17 +2534,22 @@
                     }
                 }
 
-                // Respaldo para navegadores de escritorio que no soportan compartir archivos nativos
                 descargarCuponImagen();
-                showToast('Cupón descargado como imagen. Adjúntalo en tu chat de WhatsApp.');
+                showToast('Cupón descargado como imagen. Adjúntalo en tu chat de WhatsApp.', true);
             }, 'image/png');
         }
 
         function resetForm() {
             formState = {
                 enGrupo: '',
-                acompanantes: []
+                acompanantes: [],
+                panelTransferenciaAbierto: false,
+                modalidadPagoElegida: ''
             };
+            lastConfirmedData = null;
+            pendingReceipts = { post: null, lookup: null };
+            localStorage.removeItem(STORAGE_KEY);
+
             document.getElementById('nombreTitular').value = '';
             document.getElementById('telefonoTitular').value = '';
             document.getElementById('mensaje').value = '';
