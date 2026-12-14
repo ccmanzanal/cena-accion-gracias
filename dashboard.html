@@ -4,17 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Cena de Acción de Gracias · Gala 2026</title>
-    <!-- FontAwesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Cinzel Decorative + Cormorant Garamond + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Chart.js para gráficos interactivos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- SheetJS para exportar a Excel (.xlsx) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-    <!-- Html5-QRCode para escanear tickets con la cámara del celular -->
     <script src="https://unpkg.com/html5-qrcode"></script>
 
     <style>
@@ -68,7 +63,6 @@
             z-index: 1;
         }
 
-        /* Header de Gala */
         header {
             background: var(--glass-bg);
             backdrop-filter: blur(22px);
@@ -241,7 +235,6 @@
             color: #ffffff;
         }
 
-        /* Banner de estado */
         .status-banner {
             background: var(--glass-card);
             border: 1.5px solid var(--border-gold);
@@ -267,7 +260,6 @@
             display: none;
         }
 
-        /* Gráficos Interactivos */
         .charts-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -311,7 +303,6 @@
             cursor: pointer;
         }
 
-        /* Píldoras de filtro rápido */
         .quick-pills-bar {
             display: flex;
             gap: 8px;
@@ -344,7 +335,6 @@
             border-color: var(--gold-primary);
         }
 
-        /* Contenedor de Tabla */
         .table-card {
             background: var(--glass-bg);
             border: 1.5px solid var(--border-gold);
@@ -459,7 +449,6 @@
             background: rgba(212, 175, 55, 0.12);
         }
 
-        /* Badges */
         .badge {
             display: inline-flex;
             align-items: center;
@@ -498,7 +487,6 @@
             color: #ffffff;
         }
 
-        /* Sub-vistas (Recepción Puerta y Control de Pagos) */
         .sub-view { display: none; }
         .sub-view.active { display: block; }
         .main-view.hidden { display: none; }
@@ -584,7 +572,6 @@
             color: #ffffff;
         }
 
-        /* Acordeón de Pagos por Familia */
         .pay-summary-strip {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -716,7 +703,6 @@
             color: #ffffff;
         }
 
-        /* Drawer lateral de Ficha de Invitado */
         .person-drawer-backdrop {
             position: fixed;
             inset: 0;
@@ -764,7 +750,6 @@
             padding-bottom: 0;
         }
 
-        /* Modal reset */
         .modal-backdrop {
             position: fixed;
             inset: 0;
@@ -788,7 +773,6 @@
             text-align: center;
         }
 
-        /* Estilos del Escáner QR de Gala */
         .qr-modal-box {
             background: var(--cream-bg);
             border: 2.5px solid var(--gold-primary);
@@ -827,7 +811,6 @@
             .brand-title { font-size: 1.35rem; }
         }
 
-        /* Tarjetas de Comando Principal (4 Acciones Protagonistas) */
         .hero-actions-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -936,7 +919,6 @@
             color: rgba(36, 4, 11, 0.82);
         }
 
-        /* Pantalla de Bloqueo PIN de Gala */
         .pin-lock-overlay {
             position: fixed;
             inset: 0;
@@ -1022,7 +1004,6 @@
             transform: scale(0.95);
         }
 
-        /* Modal Registro Presencial en Puerta */
         .walkin-modal-box {
             background: var(--cream-bg);
             border: 2.5px solid var(--gold-primary);
@@ -1061,7 +1042,6 @@
 </head>
 <body>
 
-    <!-- Pantalla de Bloqueo con PIN -->
     <div id="pinLockOverlay" class="pin-lock-overlay">
         <div class="pin-lock-card">
             <div style="width:62px; height:62px; border-radius:50%; background:rgba(212,175,55,0.18); border:2px solid var(--gold-primary); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; color:var(--bordo-primary); font-size:1.45rem;">
@@ -1099,7 +1079,6 @@
     <div class="gala-ambient"></div>
 
     <div class="container">
-        <!-- Encabezado -->
         <header>
             <div class="brand-box">
                 <div class="logo-frame">
@@ -1132,21 +1111,18 @@
             </div>
         </header>
 
-        <!-- Mensaje de estado -->
         <div id="statusBanner" class="status-banner hidden">
             <i class="fa-solid fa-circle-info"></i>
             <span id="statusText">Cargando reservas...</span>
         </div>
 
-        <!-- ==================== VISTA PRINCIPAL ==================== -->
         <div id="mainDashboardView" class="main-view">
-            <!-- 4 Tarjetas de Comando Protagonistas -->
             <div class="hero-actions-grid">
                 <button type="button" class="hero-action-btn primary-bordo" onclick="abrirEscanerQR()">
                     <div class="hero-action-icon"><i class="fa-solid fa-qrcode"></i></div>
                     <div>
                         <div class="hero-action-title">Escanear QR</div>
-                        <div class="hero-action-sub">Validar pase VIP e ingreso en puerta</div>
+                        <div class="hero-action-sub">Validar pase de entrada en puerta</div>
                     </div>
                 </button>
 
@@ -1175,7 +1151,6 @@
                 </button>
             </div>
 
-            <!-- Tabla Unificada y por Familia (Colapsable) -->
             <div class="table-card" id="tablaSection">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; cursor:pointer;" onclick="toggleListaInvitados()">
                     <div style="display:flex; align-items:center; gap:12px;">
@@ -1233,7 +1208,6 @@
             </div>
         </div>
 
-        <!-- ==================== VISTA DEDICADA: RECEPCIÓN PUERTA ==================== -->
         <div id="recepcionView" class="sub-view">
             <div class="sub-header-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1278,7 +1252,6 @@
             <div id="checkinChecklistContainer" class="checkin-grid"></div>
         </div>
 
-        <!-- ==================== VISTA DEDICADA: CONTROL DE PAGOS POR FAMILIA ==================== -->
         <div id="paymentControlView" class="sub-view">
             <div class="sub-header-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1335,7 +1308,6 @@
             <div id="payFamiliesContainer" class="pay-families-list"></div>
         </div>
 
-        <!-- ==================== VISTA DEDICADA: BALANCE Y GRÁFICOS ==================== -->
         <div id="balanceView" class="sub-view">
             <div class="sub-header-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -1390,7 +1362,6 @@
         </div>
     </div>
 
-    <!-- Drawer Lateral de Ficha de Invitado -->
     <div id="personDrawerBackdrop" class="person-drawer-backdrop" onclick="cerrarFichaPersona(event)">
         <div class="person-drawer-panel" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -1405,7 +1376,6 @@
         </div>
     </div>
 
-    <!-- Modal de confirmación para reiniciar recepción -->
     <div id="confirmModal" class="modal-backdrop">
         <div class="modal-box">
             <i class="fa-solid fa-triangle-exclamation" style="font-size:2.4rem; color:#dc2626; margin-bottom:10px;"></i>
@@ -1418,7 +1388,6 @@
         </div>
     </div>
 
-    <!-- Modal Escáner QR de Gala -->
     <div id="qrScannerModal" class="modal-backdrop" onclick="cerrarEscanerQR(event)">
         <div class="qr-modal-box" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -1449,7 +1418,6 @@
         </div>
     </div>
 
-    <!-- Modal Registro Presencial en Puerta (Walk-in) -->
     <div id="walkinModal" class="modal-backdrop" onclick="cerrarModalWalkin(event)">
         <div class="walkin-modal-box" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1514,12 +1482,10 @@
     </div>
 
     <script>
-        // URL oficial de Google Apps Script conectada a la hoja de cálculo
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
         const DASHBOARD_PIN = '2026';
         const PIN_SESSION_KEY = 'cena2026_pin_unlocked';
 
-        // ==================== SEGURIDAD PIN DE ACCESO ====================
         let currentPinBuffer = '';
 
         function verificarEstadoPinInicial() {
@@ -1855,7 +1821,6 @@
             document.getElementById('confirmModal').classList.remove('show');
         }
 
-        // ==================== LECTOR QR CON CÁMARA ====================
         let html5QrScanner = null;
         let qrScannerRunning = false;
         let lastScannedCode = '';
@@ -2002,7 +1967,7 @@
                     <div class="qr-result-card">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
                             <span class="badge badge-bordo">${codigoBuscado || 'QR Leído'}</span>
-                            <span class="badge badge-green">Pase VIP Válido ✓</span>
+                            <span class="badge badge-green">Pase Válido ✓</span>
                         </div>
                         ${nombreFallback ? `<div style="font-family:'Cormorant Garamond', serif; font-weight:700; color:var(--bordo-primary); font-size:1.3rem; margin-top:6px;">${nombreFallback}</div>` : ''}
                         ${cuposFallback ? `<div style="font-size:0.84rem; color:var(--text-dark); font-weight:700; margin-top:2px;">Cupos: ${cuposFallback} · Total: ${totalFallback}</div>` : ''}
@@ -2213,7 +2178,6 @@
             if (grupo) procesarTextoQR(grupo.codigoCupon, true);
         }
 
-        // ==================== REGISTRO PRESENCIAL EN PUERTA (WALK-IN) ====================
         let walkinAcompanantes = [];
 
         function abrirModalWalkin() {
