@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Control · Cena de Acción de Gracias 2026</title>
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Librería de Escaneo QR -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
     <style>
@@ -22,7 +19,7 @@
             --gold-light: #f3e5ab;
             --gold-dark: #aa8222;
             --cream-bg: #fffcf7;
-            --glass-bg: rgba(255, 252, 247, 0.94);
+            --glass-bg: rgba(255, 252, 247, 0.95);
             --border-gold: rgba(212, 175, 55, 0.55);
             --text-dark: #2a0810;
             --text-muted: #6b4c53;
@@ -41,33 +38,15 @@
             color: var(--text-dark);
             min-height: 100vh;
             padding: 20px 14px 80px;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .gala-ambient {
-            position: fixed;
-            inset: 0;
-            background-image:
-                radial-gradient(2px 2px at 18% 22%, rgba(243, 229, 171, 0.4), transparent),
-                radial-gradient(2px 2px at 80% 15%, rgba(212, 175, 55, 0.35), transparent),
-                radial-gradient(3px 3px at 70% 82%, rgba(243, 229, 171, 0.28), transparent);
-            pointer-events: none;
-            z-index: 0;
         }
 
         .container {
             max-width: 1120px;
             margin: 0 auto;
-            position: relative;
-            z-index: 1;
         }
 
-        /* Header Bento Card */
         .header-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
             border: 2px solid var(--border-gold);
             border-radius: var(--card-radius);
             padding: 22px 24px;
@@ -76,7 +55,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 16px;
-            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 28px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
             margin-bottom: 20px;
         }
 
@@ -87,12 +66,11 @@
         }
 
         .logo-circle {
-            width: 72px;
-            height: 72px;
+            width: 70px;
+            height: 70px;
             border-radius: 50%;
-            background: linear-gradient(145deg, #ffffff, #f8f0df);
+            background: #ffffff;
             border: 2.5px solid var(--gold-primary);
-            box-shadow: 0 10px 24px rgba(94, 11, 31, 0.28);
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -113,15 +91,13 @@
             letter-spacing: 2.5px;
             text-transform: uppercase;
             color: var(--gold-dark);
-            margin-bottom: 3px;
         }
 
         .main-title {
             font-family: 'Cinzel Decorative', serif;
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 900;
             color: var(--bordo-primary);
-            line-height: 1.15;
         }
 
         .subtitle-church {
@@ -131,52 +107,68 @@
             color: var(--text-muted);
         }
 
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #15803d;
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            padding: 3px 10px;
+            border-radius: 99px;
+            margin-top: 5px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #16a34a;
+            animation: pulseDot 1.6s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
         .header-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 9px;
         }
 
-        /* Botones */
         .btn {
             border: 1.5px solid var(--border-gold);
             background: #ffffff;
             color: var(--bordo-primary);
-            padding: 11px 16px;
+            padding: 11px 15px;
             border-radius: 14px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 7px;
             transition: all 0.2s ease;
             text-decoration: none;
         }
 
-        .btn:hover {
-            background: var(--gold-light);
-            transform: translateY(-1px);
-        }
+        .btn:hover { background: var(--gold-light); }
 
         .btn-gala {
             background: linear-gradient(135deg, var(--bordo-deep), var(--bordo-rich));
             color: var(--gold-light);
             border: 1.5px solid var(--gold-primary);
-            box-shadow: 0 8px 20px rgba(61, 8, 20, 0.28);
-        }
-
-        .btn-gala:hover {
-            background: linear-gradient(135deg, var(--bordo-rich), var(--bordo-deep));
-            color: #ffffff;
         }
 
         .btn-gold {
             background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 55%, #b38728 100%);
             color: #24040b;
             border: 1.5px solid #fff6d6;
-            box-shadow: 0 8px 20px rgba(170, 130, 34, 0.3);
         }
 
         .btn-success {
@@ -185,11 +177,6 @@
             border: 1.5px solid #166534;
         }
 
-        .btn-success:hover {
-            background: #166534;
-        }
-
-        /* Bento KPI Grid */
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -199,50 +186,17 @@
 
         .kpi-card {
             background: var(--glass-bg);
-            backdrop-filter: blur(18px);
             border: 1.5px solid var(--border-gold);
             border-radius: 22px;
             padding: 18px 20px;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .kpi-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 55px;
-            height: 55px;
-            background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.25), transparent 70%);
-        }
-
-        .kpi-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
         }
 
         .kpi-label {
             font-size: 0.74rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
             color: var(--text-muted);
-        }
-
-        .kpi-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
-            background: rgba(94, 11, 31, 0.08);
-            color: var(--bordo-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
         }
 
         .kpi-value {
@@ -250,23 +204,21 @@
             font-size: 2rem;
             font-weight: 700;
             color: var(--bordo-primary);
-            line-height: 1.1;
+            margin-top: 4px;
         }
 
         .kpi-sub {
             font-size: 0.76rem;
             font-weight: 700;
             color: var(--gold-dark);
-            margin-top: 4px;
+            margin-top: 3px;
         }
 
-        /* Navegación por Pestañas */
         .nav-tabs {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
             background: rgba(255, 252, 247, 0.14);
-            backdrop-filter: blur(12px);
             padding: 6px;
             border-radius: 18px;
             border: 1.5px solid var(--border-gold);
@@ -288,19 +240,15 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: all 0.2s ease;
         }
 
         .tab-btn.active {
             background: var(--cream-bg);
             color: var(--bordo-primary);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
         }
 
-        /* Panel Contenido Principal */
         .content-panel {
             background: var(--glass-bg);
-            backdrop-filter: blur(22px);
             border: 2px solid var(--border-gold);
             border-radius: var(--card-radius);
             padding: 22px;
@@ -314,29 +262,21 @@
             margin-bottom: 18px;
         }
 
-        .search-box {
-            flex: 1;
-            min-width: 220px;
-            position: relative;
-        }
-
-        .search-box i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--gold-dark);
-        }
-
-        .search-input {
+        .search-input, .form-input {
             width: 100%;
-            padding: 12px 14px 12px 38px;
+            padding: 12px 14px;
             border-radius: 14px;
             border: 1.5px solid var(--border-gold);
             background: #ffffff;
             font-size: 0.88rem;
             font-weight: 600;
             outline: none;
+        }
+
+        .filters-row .search-input {
+            flex: 1;
+            min-width: 220px;
+            width: auto;
         }
 
         .filter-select {
@@ -350,7 +290,6 @@
             outline: none;
         }
 
-        /* Tarjetas de Familias */
         .familia-card {
             background: #ffffff;
             border: 1.5px solid var(--border-gold);
@@ -358,11 +297,6 @@
             padding: 18px;
             margin-bottom: 14px;
             box-shadow: 0 6px 18px rgba(94, 11, 31, 0.06);
-            transition: all 0.2s ease;
-        }
-
-        .familia-card:hover {
-            border-color: var(--bordo-primary);
         }
 
         .familia-top {
@@ -386,18 +320,27 @@
 
         .badge-code { background: rgba(94, 11, 31, 0.1); color: var(--bordo-primary); }
         .badge-paid { background: #dcfce7; color: #15803d; }
+        .badge-partial { background: #e0f2fe; color: #0369a1; }
         .badge-pending { background: #fef3c7; color: #b45309; }
-        .badge-review { background: #dbeafe; color: #1d4ed8; }
         .badge-in { background: #f3e8ff; color: #6b21a8; }
 
-        .acomp-box {
-            background: rgba(212, 175, 55, 0.1);
+        .integrantes-mini-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 8px;
+            background: rgba(212, 175, 55, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 12px;
             padding: 10px 12px;
-            font-size: 0.82rem;
-            color: var(--text-dark);
-            margin-top: 8px;
+        }
+
+        .integrante-mini-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
         }
 
         .familia-actions {
@@ -409,20 +352,7 @@
             border-top: 1px solid rgba(212, 175, 55, 0.28);
         }
 
-        /* Sección Ensaladas */
-        .ensalada-item {
-            background: #ffffff;
-            border: 1.5px solid var(--border-gold);
-            border-radius: 16px;
-            padding: 14px 16px;
-            margin-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* MODAL ESCÁNER QR CON SCROLL 100% HABILITADO */
+        /* MODALES CON SCROLL FLUIDO Y CIERRE INMEDIATO */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -456,12 +386,36 @@
             position: relative;
         }
 
+        .modal-sticky-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 20;
+        }
+
         #qrReaderBox {
             width: 100%;
+            min-height: 220px;
             border-radius: 18px;
             overflow: hidden;
             border: 2px solid var(--gold-primary);
             background: #1a0409;
+            position: relative;
+            z-index: 1;
+        }
+
+        .scan-error-box {
+            display: none;
+            background: #fee2e2;
+            border: 1.5px solid #ef4444;
+            color: #991b1b;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 10px;
+            font-size: 0.84rem;
+            font-weight: 700;
         }
 
         .scan-result-panel {
@@ -477,7 +431,6 @@
             display: block;
         }
 
-        /* Lista de integrantes seleccionables para pago individual o grupal */
         .integrante-check-row {
             display: flex;
             align-items: center;
@@ -489,7 +442,6 @@
             border-radius: 13px;
             margin-top: 8px;
             cursor: pointer;
-            transition: all 0.15s ease;
         }
 
         .integrante-check-row.selected {
@@ -497,25 +449,22 @@
             border-color: #16a34a;
         }
 
-        .integrante-check-row input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #15803d;
-            cursor: pointer;
-            flex-shrink: 0;
+        .puerta-acomp-row {
+            display: grid;
+            grid-template-columns: 1fr 82px 38px;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
         }
 
         @media (max-width: 820px) {
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-            .main-title { font-size: 1.2rem; }
         }
     </style>
 </head>
 <body>
-    <div class="gala-ambient"></div>
-
     <div class="container">
-        <!-- Header Principal -->
+        <!-- Cabecera -->
         <div class="header-card">
             <div class="brand-cluster">
                 <div class="logo-circle">
@@ -527,7 +476,11 @@
                 <div>
                     <div class="event-tag">Centro Cristiano Manzanal</div>
                     <h1 class="main-title">Panel Cena de Acción de Gracias</h1>
-                    <div class="subtitle-church">Administración de Familias, Pagos, Ensaladas y Recepción QR</div>
+                    <div class="subtitle-church">Control de Familias, Pagos Individuales, Ensaladas y Recepción</div>
+                    <div class="live-indicator" id="liveSyncBadge">
+                        <span class="live-dot"></span>
+                        <span id="liveSyncText">Actualización automática activa</span>
+                    </div>
                 </div>
             </div>
 
@@ -535,55 +488,46 @@
                 <button type="button" class="btn btn-gold" onclick="abrirModalEscaner()">
                     <i class="fa-solid fa-qrcode"></i> Escanear Pase QR
                 </button>
-                <button type="button" class="btn btn-gala" onclick="cargarReservas()">
-                    <i class="fa-solid fa-rotate"></i> Actualizar Datos
+                <button type="button" class="btn btn-success" onclick="abrirModalPuerta()">
+                    <i class="fa-solid fa-user-plus"></i> Inscripción en Puerta
+                </button>
+                <button type="button" class="btn btn-gala" onclick="cargarReservas(false)">
+                    <i class="fa-solid fa-rotate"></i> Actualizar
                 </button>
             </div>
         </div>
 
-        <!-- Tarjetas KPI Bento -->
+        <!-- KPIs -->
         <div class="kpi-grid">
             <div class="kpi-card">
-                <div class="kpi-header">
-                    <span class="kpi-label">Familias Inscritas</span>
-                    <div class="kpi-icon"><i class="fa-solid fa-people-roof"></i></div>
-                </div>
+                <div class="kpi-label">Familias Inscritas</div>
                 <div class="kpi-value" id="kpiFamilias">0</div>
                 <div class="kpi-sub">Grupos registrados</div>
             </div>
 
             <div class="kpi-card">
-                <div class="kpi-header">
-                    <span class="kpi-label">Total Asistentes</span>
-                    <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
-                </div>
+                <div class="kpi-label">Total Asistentes</div>
                 <div class="kpi-value" id="kpiCupos">0</div>
                 <div class="kpi-sub" id="kpiIngresados">0 ingresados al salón</div>
             </div>
 
             <div class="kpi-card">
-                <div class="kpi-header">
-                    <span class="kpi-label">Recaudado Pagado</span>
-                    <div class="kpi-icon" style="color:#15803d; background:#dcfce7;"><i class="fa-solid fa-circle-check"></i></div>
-                </div>
+                <div class="kpi-label">Recaudado Pagado</div>
                 <div class="kpi-value" id="kpiPagado">$0</div>
-                <div class="kpi-sub" id="kpiPagadosCount">0 familias pagadas</div>
+                <div class="kpi-sub" id="kpiPagadosCount">0 personas pagadas</div>
             </div>
 
             <div class="kpi-card">
-                <div class="kpi-header">
-                    <span class="kpi-label">Por Cobrar / Revisar</span>
-                    <div class="kpi-icon" style="color:#b45309; background:#fef3c7;"><i class="fa-solid fa-clock"></i></div>
-                </div>
+                <div class="kpi-label">Por Cobrar</div>
                 <div class="kpi-value" id="kpiPendiente">$0</div>
-                <div class="kpi-sub" id="kpiEnsaladasCount">0 ensaladas comprometidas</div>
+                <div class="kpi-sub" id="kpiEnsaladasCount">0 ensaladas anotadas</div>
             </div>
         </div>
 
         <!-- Pestañas -->
         <div class="nav-tabs">
             <button type="button" class="tab-btn active" id="tabBtnFamilias" onclick="cambiarTab('familias')">
-                <i class="fa-solid fa-list-check"></i> Familias e Inscritos
+                <i class="fa-solid fa-people-roof"></i> Familias e Inscritos
             </button>
             <button type="button" class="tab-btn" id="tabBtnEnsaladas" onclick="cambiarTab('ensaladas')">
                 <i class="fa-solid fa-bowl-food"></i> Control de Ensaladas
@@ -598,18 +542,15 @@
             <!-- VISTA 1: FAMILIAS -->
             <div id="viewFamilias">
                 <div class="filters-row">
-                    <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, código AG-XXXX, teléfono o acompañante..." oninput="renderListaFamilias()">
-                    </div>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, código AG-XXXX, teléfono o acompañante..." oninput="renderListaFamilias()">
                     <select id="filterPago" class="filter-select" onchange="renderListaFamilias()">
                         <option value="TODOS">Todos los pagos</option>
-                        <option value="Pagado">Pagados</option>
-                        <option value="Por revisar">Comprobante por revisar</option>
+                        <option value="Pagado">Totalmente pagados</option>
+                        <option value="Parcial">Pago parcial</option>
                         <option value="Pendiente">Pendientes / Recepción</option>
                     </select>
                     <select id="filterAsistencia" class="filter-select" onchange="renderListaFamilias()">
-                        <option value="TODOS">Todos (Asistencia)</option>
+                        <option value="TODOS">Todos (Ingreso)</option>
                         <option value="Ingresado">Ya ingresaron</option>
                         <option value="No ingresado">Faltan por llegar</option>
                     </select>
@@ -617,61 +558,51 @@
 
                 <div id="listaFamiliasContainer">
                     <div style="text-align:center; padding:34px; color:var(--text-muted); font-weight:700;">
-                        <i class="fa-solid fa-spinner fa-spin"></i> Cargando registros desde Google Sheets...
+                        <i class="fa-solid fa-spinner fa-spin"></i> Cargando familias desde Google Sheets...
                     </div>
                 </div>
             </div>
 
             <!-- VISTA 2: ENSALADAS -->
             <div id="viewEnsaladas" style="display:none;">
-                <div style="margin-bottom:14px;">
-                    <h2 style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary);">
-                        Resumen de Ensaladas Comprometidas
-                    </h2>
-                    <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
-                        Listado de las familias que indicaron aporte de ensalada en su reserva.
-                    </p>
-                </div>
                 <div id="listaEnsaladasContainer"></div>
             </div>
 
             <!-- VISTA 3: COMPROBANTES -->
             <div id="viewComprobantes" style="display:none;">
-                <div style="margin-bottom:14px;">
-                    <h2 style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary);">
-                        Comprobantes de Transferencia Subidos
-                    </h2>
-                    <p style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">
-                        Revisa el archivo adjunto en Google Drive y valida el pago con un clic.
-                    </p>
-                </div>
                 <div id="listaComprobantesContainer"></div>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL ESCÁNER QR ==================== -->
-    <div id="modalEscaner" class="modal-overlay">
+    <!-- ==================== MODAL 1: ESCÁNER QR Y CONTROL DE PAGO ==================== -->
+    <div id="modalEscaner" class="modal-overlay" onclick="if(event.target === this) cerrarModalEscaner();">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div class="modal-sticky-header">
                 <div style="font-family:'Cormorant Garamond', serif; font-size:1.4rem; font-weight:700; color:var(--bordo-primary);">
-                    <i class="fa-solid fa-qrcode" style="color:var(--gold-dark);"></i> Recepción y Escáner QR
+                    <i class="fa-solid fa-qrcode" style="color:var(--gold-dark);"></i> Recepción y Control de Pago
                 </div>
-                <button type="button" class="btn" style="padding:7px 12px;" onclick="cerrarModalEscaner()">
+                <button type="button" class="btn" style="padding:8px 14px; position:relative; z-index:30;" onclick="cerrarModalEscaner()">
                     <i class="fa-solid fa-xmark"></i> Cerrar
                 </button>
             </div>
 
-            <!-- Cámara QR + Búsqueda Manual -->
             <div id="qrCameraWrapper">
                 <div id="qrReaderBox"></div>
+
+                <div id="scanErrorBox" class="scan-error-box">
+                    <div id="scanErrorMsg">No se reconoció el código.</div>
+                    <button type="button" class="btn btn-gold" style="margin-top:8px; padding:7px 12px; font-size:0.78rem; width:100%;" onclick="reiniciarEscanerSiguientePase()">
+                        <i class="fa-solid fa-rotate-right"></i> Reintentar Escaneo
+                    </button>
+                </div>
+
                 <div style="margin-top:12px; display:flex; gap:8px;">
-                    <input type="text" id="manualCodeInput" class="search-input" style="padding-left:14px; text-transform:uppercase;" placeholder="O escribe código (ej: AG-1234)">
+                    <input type="text" id="manualCodeInput" class="search-input" style="text-transform:uppercase;" placeholder="O escribe código (ej: AG-1994)">
                     <button type="button" class="btn btn-gala" onclick="buscarManualEnEscaner()">Buscar</button>
                 </div>
             </div>
 
-            <!-- Resultado del Pase Escaneado (Con Scroll Habilitado y Selección por Persona) -->
             <div id="scanResultPanel" class="scan-result-panel">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1.5px solid rgba(212,175,55,0.35); padding-bottom:10px; margin-bottom:10px;">
                     <div>
@@ -679,19 +610,15 @@
                         <div id="scanNombre" style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary); margin-top:4px;">-</div>
                     </div>
                     <div style="text-align:right;">
-                        <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Reserva</div>
+                        <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Familia</div>
                         <div id="scanMonto" style="font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:700; color:var(--bordo-primary);">$0</div>
                     </div>
                 </div>
 
-                <!-- Estado actual -->
-                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;" id="scanBadgesRow"></div>
-
-                <!-- Selección de Integrantes que Pagan / Ingresan -->
                 <div style="margin-bottom:14px;">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--bordo-primary);">
-                            Selecciona quiénes pagan ahora (<span id="scanTotalCupos">1</span> cupos):
+                            Marca quiénes pagan ahora (<span id="scanTotalCupos">1</span> cupos):
                         </span>
                         <button type="button" style="border:none; background:none; color:var(--gold-dark); font-size:0.76rem; font-weight:800; cursor:pointer; text-decoration:underline;" onclick="seleccionarTodosIntegrantes()">
                             Marcar todos
@@ -701,16 +628,14 @@
                     <div id="scanSubtotalSeleccionado" style="margin-top:8px; text-align:right; font-size:0.86rem; font-weight:800; color:#15803d;"></div>
                 </div>
 
-                <!-- Ensalada -->
                 <div id="scanEnsaladaInfo" style="font-size:0.8rem; font-weight:700; color:var(--bordo-primary); background:#fffbeb; border:1px solid #fde68a; padding:8px 10px; border-radius:10px; margin-bottom:14px; display:none;"></div>
 
-                <!-- BOTONES CLAROS DE RECEPCIÓN -->
                 <div style="display:flex; flex-direction:column; gap:10px;">
-                    <button type="button" id="btnPagarYEntrar" class="btn btn-success" style="width:100%; padding:14px; font-size:0.94rem;" onclick="procesarAccionRecepcion(true, true)">
-                        <i class="fa-solid fa-hand-holding-dollar"></i> Confirmar Pago e Ingreso
+                    <button type="button" id="btnPagarYEntrar" class="btn btn-success" style="width:100%; padding:14px; font-size:0.94rem;" onclick="guardarCambiosRecepcion(true)">
+                        <i class="fa-solid fa-hand-holding-dollar"></i> Guardar Pagos e Ingreso
                     </button>
 
-                    <button type="button" id="btnSoloEntrar" class="btn btn-gala" style="width:100%; padding:12px; font-size:0.88rem;" onclick="procesarAccionRecepcion(false, true)">
+                    <button type="button" id="btnSoloEntrar" class="btn btn-gala" style="width:100%; padding:12px; font-size:0.88rem;" onclick="guardarCambiosRecepcion(false)">
                         <i class="fa-solid fa-door-open"></i> Confirmar Solo Ingreso al Salón
                     </button>
 
@@ -722,13 +647,97 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL 2: INSCRIPCIÓN EN PUERTA ==================== -->
+    <div id="modalPuerta" class="modal-overlay" onclick="if(event.target === this) cerrarModalPuerta();">
+        <div class="modal-box">
+            <div class="modal-sticky-header">
+                <div style="font-family:'Cormorant Garamond', serif; font-size:1.45rem; font-weight:700; color:var(--bordo-primary);">
+                    <i class="fa-solid fa-user-plus" style="color:var(--gold-dark);"></i> Inscripción en Puerta
+                </div>
+                <button type="button" class="btn" style="padding:8px 14px;" onclick="cerrarModalPuerta()">
+                    <i class="fa-solid fa-xmark"></i> Cerrar
+                </button>
+            </div>
+
+            <form id="formInscripcionPuerta" onsubmit="guardarInscripcionPuerta(event)">
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:0.8rem; font-weight:800; color:var(--bordo-primary); margin-bottom:5px;">
+                        Nombre y Apellido del Titular *
+                    </label>
+                    <input type="text" id="puertaNombre" class="form-input" placeholder="Ej: Carlos Muñoz" required>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="display:block; font-size:0.8rem; font-weight:800; color:var(--bordo-primary); margin-bottom:5px;">
+                        Teléfono WhatsApp (Opcional)
+                    </label>
+                    <input type="tel" id="puertaTelefono" class="form-input" placeholder="Ej: +56 9 8765 4321">
+                </div>
+
+                <!-- Acompañantes en puerta -->
+                <div style="background:#ffffff; border:1.5px solid var(--border-gold); border-radius:16px; padding:12px; margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size:0.82rem; font-weight:800; color:var(--bordo-primary);">
+                            <i class="fa-solid fa-users" style="color:var(--gold-dark);"></i> Acompañantes (Opcional)
+                        </span>
+                        <button type="button" class="btn btn-gold" style="padding:6px 11px; font-size:0.78rem;" onclick="agregarAcompPuerta()">
+                            <i class="fa-solid fa-plus"></i> Agregar
+                        </button>
+                    </div>
+                    <div id="puertaListaAcomp"></div>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label style="display:block; font-size:0.8rem; font-weight:800; color:var(--bordo-primary); margin-bottom:5px;">
+                        🥗 Ensalada / Observación (Opcional)
+                    </label>
+                    <input type="text" id="puertaEnsalada" class="form-input" placeholder="Ej: Trajo ensalada / Sin aporte">
+                </div>
+
+                <!-- Resumen Total en Puerta -->
+                <div style="background:rgba(212,175,55,0.16); border:1.5px solid var(--gold-primary); border-radius:16px; padding:12px 15px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                    <div>
+                        <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Cupos</div>
+                        <div id="puertaResumenCupos" style="font-size:0.9rem; font-weight:800; color:var(--bordo-primary);">1 persona</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--gold-dark);">Monto Total</div>
+                        <div id="puertaResumenMonto" style="font-family:'Cormorant Garamond', serif; font-size:1.6rem; font-weight:700; color:var(--bordo-primary);">$5.000</div>
+                    </div>
+                </div>
+
+                <!-- Opciones de Pago e Ingreso inmediato -->
+                <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+                    <label style="display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:700; cursor:pointer; background:#dcfce7; padding:10px 12px; border-radius:12px; border:1px solid #86efac;">
+                        <input type="checkbox" id="puertaCheckPagado" checked style="width:19px; height:19px; accent-color:#15803d;">
+                        <span>Registrar como PAGADO ahora en puerta</span>
+                    </label>
+
+                    <label style="display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:700; cursor:pointer; background:#f3e8ff; padding:10px 12px; border-radius:12px; border:1px solid #d8b4fe;">
+                        <input type="checkbox" id="puertaCheckIngreso" checked style="width:19px; height:19px; accent-color:#6b21a8;">
+                        <span>Dar INGRESO inmediato al salón</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="btnGuardarPuerta" class="btn btn-gala" style="width:100%; padding:14px; font-size:0.95rem;">
+                    <i class="fa-solid fa-check-circle"></i> Registrar Familia en Puerta
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
+        const AUTO_REFRESH_MS = 15000; // Actualización automática cada 15 segundos
 
         let todasLasReservas = [];
+        let estadosMap = {};
         let html5QrCode = null;
+        let camaraActiva = false;
         let reservaEscaneadaActual = null;
         let integrantesActuales = [];
+        let puertaAcompanantes = [];
+        let autoRefreshTimer = null;
 
         function formatearCLP(monto) {
             return '$' + Number(monto || 0).toLocaleString('es-CL');
@@ -740,63 +749,115 @@
             return nums;
         }
 
-        /**
-         * Normaliza los registros sin importar si Apps Script devuelve un array directo
-         * o un objeto { reservas: [...] } / { data: [...] } y soporta distintos nombres de columna.
-         */
-        function normalizarRegistro(raw) {
-            return {
-                codigoCupon: raw.codigoCupon || raw.codigo || raw.cupon || raw['Código Cupón'] || raw['Codigo'] || '',
-                fecha: raw.fecha || raw.timestamp || raw['Fecha'] || '',
-                nombre: raw.nombre || raw.titular || raw['Nombre'] || 'Sin nombre',
-                telefono: raw.telefono || raw.whatsapp || raw['Teléfono'] || '',
-                enGrupo: raw.enGrupo || raw['En Grupo'] || 'No',
-                acompanantes: raw.acompanantes || raw['Acompañantes'] || '',
-                totalCupos: Number(raw.totalCupos || raw.cupos || raw['Total Cupos'] || 1),
-                totalMonto: Number(raw.totalMonto || raw.monto || raw['Total Monto'] || 0),
-                mensaje: raw.mensaje || raw.ensalada || raw['Mensaje / Ensalada'] || raw['Ensalada'] || '',
-                estadoPago: raw.estadoPago || raw['Estado Pago'] || 'Pendiente',
-                asistencia: raw.asistencia || raw['Asistencia'] || '',
-                comprobanteUrl: raw.comprobanteUrl || raw.comprobante || raw['Comprobante'] || ''
-            };
+        function hayModalAbierto() {
+            return document.getElementById('modalEscaner').classList.contains('active') ||
+                   document.getElementById('modalPuerta').classList.contains('active');
         }
 
-        async function cargarReservas() {
+        function obtenerIntegrantesFamilia(r) {
+            const claveTitular = `${r.codigoCupon}_Titular_${r.rowIndex - 1}`;
+            const estTitular = estadosMap[claveTitular] || { pagado: false, ingreso: false };
+
+            const lista = [{
+                clave: claveTitular,
+                nombre: `${r.nombre} (Titular)`,
+                monto: 5000,
+                pagado: estTitular.pagado,
+                ingreso: estTitular.ingreso
+            }];
+
+            if (r.acompanantes && r.acompanantes.trim() !== '') {
+                const partes = r.acompanantes.split(';').map(x => x.trim()).filter(Boolean);
+                partes.forEach((txt, idx) => {
+                    const nombreLimpio = txt.split('(')[0].trim();
+                    const claveAcomp = `${r.codigoCupon}_Acomp_${idx}_${nombreLimpio}`;
+                    const estAcomp = estadosMap[claveAcomp] || { pagado: false, ingreso: false };
+
+                    let monto = 5000;
+                    if (txt.toLowerCase().includes('gratis')) monto = 0;
+                    else if (txt.includes('3.000') || txt.includes('3000')) monto = 3000;
+
+                    lista.push({
+                        clave: claveAcomp,
+                        nombre: txt,
+                        monto: monto,
+                        pagado: estAcomp.pagado,
+                        ingreso: estAcomp.ingreso
+                    });
+                });
+            }
+
+            if ((r.modalidadPago || '').toLowerCase() === 'pagado') {
+                lista.forEach(item => item.pagado = true);
+            }
+
+            return lista;
+        }
+
+        async function cargarReservas(silencioso = false) {
             const container = document.getElementById('listaFamiliasContainer');
-            container.innerHTML = `<div style="text-align:center; padding:34px; color:var(--text-muted); font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando registros desde Google Sheets...</div>`;
+            const liveText = document.getElementById('liveSyncText');
+
+            if (!silencioso && todasLasReservas.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:34px; color:var(--text-muted); font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando familias desde Google Sheets...</div>`;
+            }
+
+            if (liveText) {
+                liveText.innerText = 'Sincronizando...';
+            }
 
             try {
                 const resp = await fetch(`${SCRIPT_URL}?action=listar&t=${Date.now()}`);
                 const data = await resp.json();
 
-                let listaCruda = [];
-                if (Array.isArray(data)) {
-                    listaCruda = data;
-                } else if (data && Array.isArray(data.reservas)) {
-                    listaCruda = data.reservas;
-                } else if (data && Array.isArray(data.data)) {
-                    listaCruda = data.data;
-                } else if (data && Array.isArray(data.records)) {
-                    listaCruda = data.records;
-                }
+                estadosMap = data.estados || {};
+                const rawList = Array.isArray(data) ? data : (data.reservas || []);
 
-                todasLasReservas = listaCruda
-                    .map(normalizarRegistro)
-                    .filter(r => r.codigoCupon || r.nombre !== 'Sin nombre');
+                todasLasReservas = rawList.map((raw, idx) => ({
+                    rowIndex: raw.rowIndex || (idx + 1),
+                    fecha: raw.fecha || raw.Fecha || '',
+                    codigoCupon: raw.codigoCupon || raw.CodigoCupon || '',
+                    nombre: raw.nombre || raw.Nombre || 'Sin nombre',
+                    telefono: raw.telefono || raw.Telefono || '',
+                    enGrupo: raw.enGrupo || raw.EnGrupo || 'No',
+                    acompanantes: raw.acompanantes || raw.Acompanantes || '',
+                    totalCupos: Number(raw.totalCupos || raw.TotalCupos || 1),
+                    totalMonto: Number(raw.totalMonto || raw.TotalMonto || 0),
+                    ensalada: raw.ensalada || raw.Ensalada || '',
+                    modalidadPago: raw.modalidadPago || raw.ModalidadPago || '',
+                    comprobanteUrl: raw.comprobanteUrl || raw.ComprobanteURL || ''
+                })).filter(r => r.codigoCupon);
 
                 actualizarKPIs();
                 renderListaFamilias();
                 renderListaEnsaladas();
                 renderListaComprobantes();
+
+                if (liveText) {
+                    const hora = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    liveText.innerText = `En vivo · Sincronizado ${hora}`;
+                }
             } catch (err) {
                 console.error(err);
-                container.innerHTML = `
-                    <div style="text-align:center; padding:26px; color:#b91c1c; font-weight:700;">
-                        No se pudieron leer los registros desde Google Sheets.<br>
-                        <span style="font-size:0.8rem; font-weight:600;">Verifica que tu Apps Script esté implementado con acceso para "Cualquier usuario".</span>
-                    </div>
-                `;
+                if (liveText) liveText.innerText = 'Reintentando conexión...';
+                if (!silencioso && todasLasReservas.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align:center; padding:26px; color:#b91c1c; font-weight:700;">
+                            No se pudieron cargar los datos. Asegúrate de haber publicado la <strong>Nueva versión</strong> en Google Apps Script.
+                        </div>
+                    `;
+                }
             }
+        }
+
+        function iniciarAutoActualizacion() {
+            if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+            autoRefreshTimer = setInterval(() => {
+                // Solo refresca en segundo plano si la pestaña está visible y no hay modales abiertos
+                if (!document.hidden && !hayModalAbierto()) {
+                    cargarReservas(true);
+                }
+            }, AUTO_REFRESH_MS);
         }
 
         function cambiarTab(tab) {
@@ -815,37 +876,31 @@
             let totalIngresados = 0;
             let montoPagado = 0;
             let montoPendiente = 0;
-            let familiasPagadas = 0;
+            let personasPagadas = 0;
             let ensaladasCount = 0;
 
             todasLasReservas.forEach(r => {
-                const cupos = Number(r.totalCupos || 1);
-                const monto = Number(r.totalMonto || 0);
-                const estadoPago = (r.estadoPago || 'Pendiente').toLowerCase();
-                const asistencia = (r.asistencia || '').toLowerCase();
+                const integrantes = obtenerIntegrantesFamilia(r);
+                totalCupos += integrantes.length;
 
-                totalCupos += cupos;
-                if (asistencia.includes('ingresado') || asistencia.includes('presente') || asistencia === 'sí') {
-                    totalIngresados += cupos;
-                }
+                integrantes.forEach(p => {
+                    if (p.ingreso) totalIngresados++;
+                    if (p.pagado) {
+                        montoPagado += p.monto;
+                        personasPagadas++;
+                    } else {
+                        montoPendiente += p.monto;
+                    }
+                });
 
-                if (estadoPago === 'pagado') {
-                    montoPagado += monto;
-                    familiasPagadas++;
-                } else {
-                    montoPendiente += monto;
-                }
-
-                if (r.mensaje && r.mensaje.trim() !== '') {
-                    ensaladasCount++;
-                }
+                if (r.ensalada && r.ensalada.trim() !== '') ensaladasCount++;
             });
 
             document.getElementById('kpiFamilias').innerText = totalFamilias;
             document.getElementById('kpiCupos').innerText = totalCupos;
             document.getElementById('kpiIngresados').innerText = `${totalIngresados} ingresados al salón`;
             document.getElementById('kpiPagado').innerText = formatearCLP(montoPagado);
-            document.getElementById('kpiPagadosCount').innerText = `${familiasPagadas} familias pagadas`;
+            document.getElementById('kpiPagadosCount').innerText = `${personasPagadas} personas pagadas`;
             document.getElementById('kpiPendiente').innerText = formatearCLP(montoPendiente);
             document.getElementById('kpiEnsaladasCount').innerText = `${ensaladasCount} ensaladas anotadas`;
         }
@@ -857,35 +912,43 @@
             const fAsis = document.getElementById('filterAsistencia').value;
 
             const filtradas = todasLasReservas.filter(r => {
-                const texto = `${r.codigoCupon} ${r.nombre} ${r.telefono} ${r.acompanantes} ${r.mensaje}`.toLowerCase();
+                const texto = `${r.codigoCupon} ${r.nombre} ${r.telefono} ${r.acompanantes} ${r.ensalada}`.toLowerCase();
                 if (query && !texto.includes(query)) return false;
 
-                const estadoPago = (r.estadoPago || 'Pendiente');
-                if (fPago === 'Pagado' && estadoPago !== 'Pagado') return false;
-                if (fPago === 'Por revisar' && !estadoPago.toLowerCase().includes('revisar')) return false;
-                if (fPago === 'Pendiente' && (estadoPago === 'Pagado' || estadoPago.toLowerCase().includes('revisar'))) return false;
+                const integrantes = obtenerIntegrantesFamilia(r);
+                const pagadosCount = integrantes.filter(p => p.pagado).length;
+                const ingresadosCount = integrantes.filter(p => p.ingreso).length;
 
-                const yaIngreso = (r.asistencia || '').toLowerCase().includes('ingresado');
-                if (fAsis === 'Ingresado' && !yaIngreso) return false;
-                if (fAsis === 'No ingresado' && yaIngreso) return false;
+                if (fPago === 'Pagado' && pagadosCount < integrantes.length) return false;
+                if (fPago === 'Parcial' && (pagadosCount === 0 || pagadosCount === integrantes.length)) return false;
+                if (fPago === 'Pendiente' && pagadosCount > 0) return false;
+
+                if (fAsis === 'Ingresado' && ingresadosCount === 0) return false;
+                if (fAsis === 'No ingresado' && ingresadosCount > 0) return false;
 
                 return true;
             });
 
             if (!filtradas.length) {
-                container.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted); font-weight:700;">No hay familias registradas que coincidan con la búsqueda.</div>`;
+                container.innerHTML = `<div style="text-align:center; padding:28px; color:var(--text-muted); font-weight:700;">No hay familias que coincidan con el filtro.</div>`;
                 return;
             }
 
             container.innerHTML = filtradas.map(r => {
-                const estadoPago = r.estadoPago || 'Pendiente';
-                const esPagado = estadoPago === 'Pagado';
-                const esRevisar = estadoPago.toLowerCase().includes('revisar');
-                const yaIngreso = (r.asistencia || '').toLowerCase().includes('ingresado');
-                const badgePagoClass = esPagado ? 'badge-paid' : (esRevisar ? 'badge-review' : 'badge-pending');
+                const integrantes = obtenerIntegrantesFamilia(r);
+                const pagadosCount = integrantes.filter(p => p.pagado).length;
+                const ingresadosCount = integrantes.filter(p => p.ingreso).length;
+                const montoPagadoFam = integrantes.reduce((acc, p) => p.pagado ? acc + p.monto : acc, 0);
+
+                let badgePago = `<span class="badge badge-pending">${r.modalidadPago || 'Pendiente'}</span>`;
+                if (pagadosCount === integrantes.length) {
+                    badgePago = `<span class="badge badge-paid"><i class="fa-solid fa-check"></i> Pagado (${formatearCLP(montoPagadoFam)})</span>`;
+                } else if (pagadosCount > 0) {
+                    badgePago = `<span class="badge badge-partial">Pagado ${pagadosCount}/${integrantes.length} (${formatearCLP(montoPagadoFam)})</span>`;
+                }
 
                 const telClean = limpiarTelefonoWhatsApp(r.telefono);
-                const msgWsp = encodeURIComponent(`Hola ${r.nombre}, te saludamos del equipo de la Cena de Acción de Gracias (Centro Cristiano Manzanal). Tu código de reserva es #${r.codigoCupon}.`);
+                const msgWsp = encodeURIComponent(`Hola ${r.nombre}, te saludamos de la Cena de Acción de Gracias (Centro Cristiano Manzanal). Tu código de reserva es #${r.codigoCupon}.`);
 
                 return `
                     <div class="familia-card">
@@ -893,45 +956,42 @@
                             <div>
                                 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:5px;">
                                     <span class="badge badge-code">#${r.codigoCupon}</span>
-                                    <span class="badge ${badgePagoClass}">${estadoPago}</span>
-                                    ${yaIngreso ? `<span class="badge badge-in"><i class="fa-solid fa-check"></i> Ingresado</span>` : ''}
+                                    ${badgePago}
+                                    ${ingresadosCount > 0 ? `<span class="badge badge-in"><i class="fa-solid fa-door-open"></i> Ingresaron ${ingresadosCount}/${integrantes.length}</span>` : ''}
                                 </div>
                                 <div style="font-family:'Cormorant Garamond', serif; font-size:1.35rem; font-weight:700; color:var(--bordo-primary);">${r.nombre}</div>
                                 <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">
-                                    <i class="fa-brands fa-whatsapp" style="color:#16a34a;"></i> ${r.telefono || 'Sin teléfono'} · <strong>${r.totalCupos} cupo(s)</strong>
+                                    <i class="fa-brands fa-whatsapp" style="color:#16a34a;"></i> ${r.telefono || 'Sin teléfono'} · <strong>${integrantes.length} cupo(s)</strong>
                                 </div>
                             </div>
 
                             <div style="text-align:right;">
-                                <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Adhesión Total</div>
+                                <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Familia</div>
                                 <div style="font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:700; color:var(--bordo-primary);">${formatearCLP(r.totalMonto)}</div>
                             </div>
                         </div>
 
-                        ${r.acompanantes ? `
-                            <div class="acomp-box">
-                                <strong><i class="fa-solid fa-users" style="color:var(--gold-dark);"></i> Integrantes / Acompañantes:</strong> ${r.acompanantes}
-                            </div>
-                        ` : ''}
+                        <div class="integrantes-mini-list">
+                            ${integrantes.map(p => `
+                                <div class="integrante-mini-row">
+                                    <span>${p.pagado ? '✅' : '⏳'} ${p.nombre}</span>
+                                    <span style="color:${p.pagado ? '#15803d' : '#b45309'}; font-weight:800;">
+                                        ${p.pagado ? 'Pagado' : (p.monto === 0 ? 'Gratis' : formatearCLP(p.monto))}
+                                    </span>
+                                </div>
+                            `).join('')}
+                        </div>
 
-                        ${r.mensaje ? `
+                        ${r.ensalada ? `
                             <div style="font-size:0.82rem; font-weight:700; color:var(--bordo-primary); margin-top:8px;">
-                                🥗 Ensalada: <span style="font-weight:600; color:var(--text-dark);">${r.mensaje}</span>
+                                🥗 Ensalada: <span style="font-weight:600; color:var(--text-dark);">${r.ensalada}</span>
                             </div>
                         ` : ''}
 
                         <div class="familia-actions">
-                            ${!esPagado ? `
-                                <button type="button" class="btn btn-success" style="padding:8px 13px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', 'Pagado', null)">
-                                    <i class="fa-solid fa-check"></i> Marcar Pagado
-                                </button>
-                            ` : ''}
-
-                            ${!yaIngreso ? `
-                                <button type="button" class="btn btn-gala" style="padding:8px 13px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', null, 'Ingresado')">
-                                    <i class="fa-solid fa-door-open"></i> Confirmar Ingreso
-                                </button>
-                            ` : ''}
+                            <button type="button" class="btn btn-gala" style="padding:8px 13px; font-size:0.78rem;" onclick="abrirGestionFamilia('${r.codigoCupon}')">
+                                <i class="fa-solid fa-user-check"></i> Gestionar Pagos / Ingreso
+                            </button>
 
                             ${r.comprobanteUrl ? `
                                 <a href="${r.comprobanteUrl}" target="_blank" class="btn btn-gold" style="padding:8px 13px; font-size:0.78rem;">
@@ -952,18 +1012,16 @@
 
         function renderListaEnsaladas() {
             const container = document.getElementById('listaEnsaladasContainer');
-            const conEnsalada = todasLasReservas.filter(r => r.mensaje && r.mensaje.trim() !== '');
-
+            const conEnsalada = todasLasReservas.filter(r => r.ensalada && r.ensalada.trim() !== '');
             if (!conEnsalada.length) {
                 container.innerHTML = `<div style="text-align:center; padding:26px; color:var(--text-muted); font-weight:700;">Aún no hay ensaladas registradas.</div>`;
                 return;
             }
-
             container.innerHTML = conEnsalada.map(r => `
-                <div class="ensalada-item">
+                <div style="background:#fff; border:1.5px solid var(--border-gold); border-radius:16px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
                     <div>
-                        <div style="font-weight:800; color:var(--bordo-primary); font-size:0.95rem;">🥗 ${r.mensaje}</div>
-                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Familia: <strong>${r.nombre}</strong> (#${r.codigoCupon})</div>
+                        <div style="font-weight:800; color:var(--bordo-primary);">🥗 ${r.ensalada}</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">${r.nombre} (#${r.codigoCupon})</div>
                     </div>
                     <span class="badge badge-code">${r.totalCupos} pers.</span>
                 </div>
@@ -972,125 +1030,126 @@
 
         function renderListaComprobantes() {
             const container = document.getElementById('listaComprobantesContainer');
-            const conComprobante = todasLasReservas.filter(r => r.comprobanteUrl && r.comprobanteUrl.trim() !== '');
-
-            if (!conComprobante.length) {
+            const conComp = todasLasReservas.filter(r => r.comprobanteUrl && r.comprobanteUrl.trim() !== '');
+            if (!conComp.length) {
                 container.innerHTML = `<div style="text-align:center; padding:26px; color:var(--text-muted); font-weight:700;">No hay comprobantes adjuntos todavía.</div>`;
                 return;
             }
-
-            container.innerHTML = conComprobante.map(r => {
-                const esPagado = r.estadoPago === 'Pagado';
-                return `
-                    <div class="ensalada-item">
-                        <div>
-                            <div style="font-weight:800; color:var(--bordo-primary); font-size:0.95rem;">${r.nombre} (#${r.codigoCupon})</div>
-                            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Monto: <strong>${formatearCLP(r.totalMonto)}</strong> · Estado: <strong>${r.estadoPago}</strong></div>
-                        </div>
-                        <div style="display:flex; gap:8px;">
-                            <a href="${r.comprobanteUrl}" target="_blank" class="btn btn-gold" style="padding:8px 12px; font-size:0.78rem;">
-                                <i class="fa-solid fa-eye"></i> Ver Archivo
-                            </a>
-                            ${!esPagado ? `
-                                <button type="button" class="btn btn-success" style="padding:8px 12px; font-size:0.78rem;" onclick="actualizarEstadoRapido('${r.codigoCupon}', 'Pagado', null)">
-                                    <i class="fa-solid fa-check"></i> Validar Pago
-                                </button>
-                            ` : ''}
-                        </div>
+            container.innerHTML = conComp.map(r => `
+                <div style="background:#fff; border:1.5px solid var(--border-gold); border-radius:16px; padding:14px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <div>
+                        <div style="font-weight:800; color:var(--bordo-primary);">${r.nombre} (#${r.codigoCupon})</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Total: ${formatearCLP(r.totalMonto)}</div>
                     </div>
-                `;
-            }).join('');
+                    <div style="display:flex; gap:8px;">
+                        <a href="${r.comprobanteUrl}" target="_blank" class="btn btn-gold" style="padding:8px 12px; font-size:0.78rem;">Ver Archivo</a>
+                        <button type="button" class="btn btn-success" style="padding:8px 12px; font-size:0.78rem;" onclick="abrirGestionFamilia('${r.codigoCupon}')">Validar</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        async function actualizarEstadoRapido(codigoCupon, nuevoPago, nuevaAsistencia) {
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'actualizar_estado',
-                        codigoCupon,
-                        estadoPago: nuevoPago,
-                        asistencia: nuevaAsistencia
-                    })
-                });
-
-                const item = todasLasReservas.find(r => r.codigoCupon === codigoCupon);
-                if (item) {
-                    if (nuevoPago) item.estadoPago = nuevoPago;
-                    if (nuevaAsistencia) item.asistencia = nuevaAsistencia;
-                }
-                actualizarKPIs();
-                renderListaFamilias();
-                renderListaComprobantes();
-            } catch (err) {
-                alert('Error al guardar el cambio. Intenta nuevamente.');
-            }
+        // ==================== MODAL 1: ESCÁNER QR ====================
+        function ocultarErrorEscaneo() {
+            document.getElementById('scanErrorBox').style.display = 'none';
         }
 
-        // ==================== ESCÁNER QR CON SELECCIÓN DE PAGOS ====================
+        function mostrarErrorEscaneo(mensaje) {
+            const box = document.getElementById('scanErrorBox');
+            document.getElementById('scanErrorMsg').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${mensaje}`;
+            box.style.display = 'block';
+        }
+
         function abrirModalEscaner() {
+            ocultarErrorEscaneo();
             document.getElementById('modalEscaner').classList.add('active');
             reiniciarEscanerSiguientePase();
         }
 
-        function cerrarModalEscaner() {
-            detenerCamaraQR();
-            document.getElementById('modalEscaner').classList.remove('active');
+        function abrirGestionFamilia(codigoCupon) {
+            const fam = todasLasReservas.find(r => r.codigoCupon === codigoCupon);
+            if (!fam) return;
+            ocultarErrorEscaneo();
+            document.getElementById('modalEscaner').classList.add('active');
+            detenerCamaraQRSeguro();
+            reservaEscaneadaActual = fam;
+            mostrarFichaEscaneada(fam);
         }
 
-        function detenerCamaraQR() {
-            if (html5QrCode) {
-                html5QrCode.stop().then(() => {
-                    html5QrCode.clear();
-                }).catch(() => {});
+        function cerrarModalEscaner() {
+            document.getElementById('modalEscaner').classList.remove('active');
+            ocultarErrorEscaneo();
+            detenerCamaraQRSeguro();
+        }
+
+        async function detenerCamaraQRSeguro() {
+            if (!html5QrCode) return;
+            try {
+                if (camaraActiva) {
+                    camaraActiva = false;
+                    await html5QrCode.stop();
+                }
+                html5QrCode.clear();
+            } catch (e) {
+                camaraActiva = false;
+                const readerDiv = document.getElementById('qrReaderBox');
+                if (readerDiv) readerDiv.innerHTML = '';
             }
         }
 
-        function reiniciarEscanerSiguientePase() {
+        async function reiniciarEscanerSiguientePase() {
             reservaEscaneadaActual = null;
             integrantesActuales = [];
+            ocultarErrorEscaneo();
             document.getElementById('scanResultPanel').classList.remove('active');
             document.getElementById('qrCameraWrapper').style.display = 'block';
             document.getElementById('manualCodeInput').value = '';
 
-            if (!html5QrCode) {
-                html5QrCode = new Html5Qrcode("qrReaderBox");
-            }
+            await detenerCamaraQRSeguro();
 
-            html5QrCode.start(
-                { facingMode: "environment" },
-                { fps: 10, qrbox: { width: 220, height: 220 } },
-                (decodedText) => {
-                    detenerCamaraQR();
-                    procesarCodigoLeido(decodedText);
-                },
-                () => {}
-            ).catch(() => {});
+            try {
+                html5QrCode = new Html5Qrcode("qrReaderBox");
+                await html5QrCode.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 220, height: 220 } },
+                    (decodedText) => {
+                        detenerCamaraQRSeguro();
+                        procesarCodigoLeido(decodedText);
+                    },
+                    () => {}
+                );
+                camaraActiva = true;
+            } catch (err) {
+                camaraActiva = false;
+                mostrarErrorEscaneo('No se pudo iniciar la cámara. Puedes escribir el código manualmente abajo (ej: AG-1994).');
+            }
         }
 
         function buscarManualEnEscaner() {
             const raw = document.getElementById('manualCodeInput').value.trim().toUpperCase();
-            if (!raw) return;
-            detenerCamaraQR();
+            if (!raw) {
+                mostrarErrorEscaneo('Escribe un código antes de buscar (ej: AG-1994).');
+                return;
+            }
+            detenerCamaraQRSeguro();
             procesarCodigoLeido(raw);
         }
 
         function procesarCodigoLeido(texto) {
-            let codigo = texto.trim().toUpperCase();
+            ocultarErrorEscaneo();
+            let codigo = String(texto || '').trim().toUpperCase();
+
             if (codigo.includes('|')) {
-                const partes = codigo.split('|');
-                codigo = partes[1] || codigo;
+                codigo = codigo.split('|')[1] || codigo;
             }
-            if (!codigo.startsWith('AG-')) {
-                codigo = 'AG-' + codigo.replace(/[^0-9]/g, '');
+            const soloNumeros = codigo.replace(/[^0-9]/g, '');
+            if (!codigo.startsWith('AG-') && soloNumeros) {
+                codigo = 'AG-' + soloNumeros;
             }
 
-            const encontrada = todasLasReservas.find(r => (r.codigoCupon || '').toUpperCase() === codigo);
+            const encontrada = todasLasReservas.find(r => r.codigoCupon.toUpperCase() === codigo);
             if (!encontrada) {
-                alert(`No se encontró ninguna familia con el código ${codigo}.`);
-                reiniciarEscanerSiguientePase();
+                mostrarErrorEscaneo(`El código <strong>${codigo || texto}</strong> no está registrado en la lista. Verifica el ticket o presiona "Actualizar".`);
                 return;
             }
 
@@ -1098,62 +1157,38 @@
             mostrarFichaEscaneada(encontrada);
         }
 
-        function construirIntegrantesConMonto(r) {
-            const lista = [
-                { id: 0, label: `${r.nombre} (Titular)`, monto: 5000, checked: true }
-            ];
-
-            if (r.acompanantes && r.acompanantes.trim() !== '') {
-                const partes = r.acompanantes.split(';').map(x => x.trim()).filter(Boolean);
-                partes.forEach((txt, idx) => {
-                    let monto = 5000;
-                    if (txt.toLowerCase().includes('gratis')) monto = 0;
-                    else if (txt.includes('3.000') || txt.includes('3000')) monto = 3000;
-                    lista.push({ id: idx + 1, label: txt, monto, checked: true });
-                });
-            }
-            return lista;
-        }
-
         function toggleIntegranteCheck(idx) {
             if (!integrantesActuales[idx]) return;
-            integrantesActuales[idx].checked = !integrantesActuales[idx].checked;
+            integrantesActuales[idx].pagado = !integrantesActuales[idx].pagado;
             renderIntegrantesEscaneados();
         }
 
         function seleccionarTodosIntegrantes() {
-            integrantesActuales.forEach(i => i.checked = true);
+            integrantesActuales.forEach(i => i.pagado = true);
             renderIntegrantesEscaneados();
         }
 
         function renderIntegrantesEscaneados() {
             const listEl = document.getElementById('scanIntegrantesList');
-            let sumaSeleccionada = 0;
+            let sumaPagada = 0;
 
             listEl.innerHTML = integrantesActuales.map((item, idx) => {
-                if (item.checked) sumaSeleccionada += item.monto;
+                if (item.pagado) sumaPagada += item.monto;
                 return `
-                    <label class="integrante-check-row ${item.checked ? 'selected' : ''}" onclick="toggleIntegranteCheck(${idx}); return false;">
+                    <label class="integrante-check-row ${item.pagado ? 'selected' : ''}" onclick="toggleIntegranteCheck(${idx}); return false;">
                         <div style="display:flex; align-items:center; gap:10px;">
-                            <input type="checkbox" ${item.checked ? 'checked' : ''} readonly>
-                            <span style="font-size:0.84rem; font-weight:700; color:var(--text-dark);">${item.label}</span>
+                            <input type="checkbox" ${item.pagado ? 'checked' : ''} style="width:20px; height:20px; accent-color:#15803d;" readonly>
+                            <span style="font-size:0.84rem; font-weight:700; color:var(--text-dark);">${item.nombre}</span>
                         </div>
-                        <span style="font-size:0.84rem; font-weight:800; color:var(--bordo-primary);">
+                        <span style="font-size:0.84rem; font-weight:800; color:${item.pagado ? '#15803d' : 'var(--bordo-primary)'};">
                             ${item.monto === 0 ? 'Gratis' : formatearCLP(item.monto)}
                         </span>
                     </label>
                 `;
             }).join('');
 
-            const esPagado = (reservaEscaneadaActual.estadoPago || '') === 'Pagado';
-            const btnPagar = document.getElementById('btnPagarYEntrar');
-
-            if (!esPagado) {
-                document.getElementById('scanSubtotalSeleccionado').innerText = `Seleccionado para cobrar: ${formatearCLP(sumaSeleccionada)}`;
-                btnPagar.innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> Cobrar ${formatearCLP(sumaSeleccionada)} e Ingresar`;
-            } else {
-                document.getElementById('scanSubtotalSeleccionado').innerText = 'Esta reserva ya figura como Pagada';
-            }
+            document.getElementById('scanSubtotalSeleccionado').innerText = `Total marcado como pagado: ${formatearCLP(sumaPagada)}`;
+            document.getElementById('btnPagarYEntrar').innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> Guardar Pagos (${formatearCLP(sumaPagada)}) e Ingreso`;
         }
 
         function mostrarFichaEscaneada(r) {
@@ -1166,73 +1201,230 @@
             document.getElementById('scanMonto').innerText = formatearCLP(r.totalMonto);
             document.getElementById('scanTotalCupos').innerText = r.totalCupos || 1;
 
-            const estadoPago = r.estadoPago || 'Pendiente';
-            const esPagado = estadoPago === 'Pagado';
-            const yaIngreso = (r.asistencia || '').toLowerCase().includes('ingresado');
-
-            document.getElementById('scanBadgesRow').innerHTML = `
-                <span class="badge ${esPagado ? 'badge-paid' : 'badge-pending'}">Pago: ${estadoPago}</span>
-                <span class="badge ${yaIngreso ? 'badge-in' : 'badge-review'}">${yaIngreso ? 'Ya ingresó al salón' : 'Pendiente de ingreso'}</span>
-            `;
-
-            integrantesActuales = construirIntegrantesConMonto(r);
+            integrantesActuales = obtenerIntegrantesFamilia(r);
             renderIntegrantesEscaneados();
 
             const ensaladaBox = document.getElementById('scanEnsaladaInfo');
-            if (r.mensaje && r.mensaje.trim() !== '') {
+            if (r.ensalada && r.ensalada.trim() !== '') {
                 ensaladaBox.style.display = 'block';
-                ensaladaBox.innerHTML = `🥗 Ensalada comprometida: ${r.mensaje}`;
+                ensaladaBox.innerHTML = `🥗 Ensalada comprometida: ${r.ensalada}`;
             } else {
                 ensaladaBox.style.display = 'none';
             }
 
-            const btnPagarYEntrar = document.getElementById('btnPagarYEntrar');
-            const btnSoloEntrar = document.getElementById('btnSoloEntrar');
-
-            if (esPagado) {
-                btnPagarYEntrar.style.display = 'none';
-                btnSoloEntrar.innerHTML = yaIngreso
-                    ? '<i class="fa-solid fa-check-double"></i> Ya Ingresado (Reconfirmar)'
-                    : '<i class="fa-solid fa-door-open"></i> Confirmar Ingreso al Salón';
-            } else {
-                btnPagarYEntrar.style.display = 'flex';
-                btnSoloEntrar.innerHTML = '<i class="fa-solid fa-door-open"></i> Confirmar Solo Ingreso (Pago Pendiente)';
-            }
-
-            document.querySelector('.modal-box').scrollTo({ top: 0, behavior: 'smooth' });
+            document.querySelector('#modalEscaner .modal-box').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        async function procesarAccionRecepcion(marcarPagado, marcarIngreso) {
+        async function guardarCambiosRecepcion(conIngreso) {
             if (!reservaEscaneadaActual) return;
-            const codigo = reservaEscaneadaActual.codigoCupon;
-            const totalReserva = Number(reservaEscaneadaActual.totalMonto || 0);
-            const montoSeleccionado = integrantesActuales.reduce((acc, item) => item.checked ? acc + item.monto : acc, 0);
-
-            let nuevoPago = null;
-            if (marcarPagado) {
-                nuevoPago = (montoSeleccionado >= totalReserva)
-                    ? 'Pagado'
-                    : `Abonado ${formatearCLP(montoSeleccionado)} de ${formatearCLP(totalReserva)}`;
-            }
-            const nuevaAsistencia = marcarIngreso ? 'Ingresado' : null;
 
             const btn1 = document.getElementById('btnPagarYEntrar');
             const btn2 = document.getElementById('btnSoloEntrar');
             btn1.disabled = true;
             btn2.disabled = true;
 
-            await actualizarEstadoRapido(codigo, nuevoPago, nuevaAsistencia);
+            const totalPersonas = integrantesActuales.length;
+            const totalPagados = integrantesActuales.filter(i => i.pagado).length;
+            const montoPagado = integrantesActuales.reduce((acc, i) => i.pagado ? acc + i.monto : acc, 0);
+
+            let resumenPago = 'Pendiente';
+            if (totalPagados === totalPersonas) resumenPago = 'Pagado';
+            else if (totalPagados > 0) resumenPago = `Abono ${formatearCLP(montoPagado)} (${totalPagados}/${totalPersonas})`;
+
+            const itemsPayload = integrantesActuales.map(i => ({
+                clave: i.clave,
+                pagado: i.pagado,
+                ingreso: conIngreso ? true : i.ingreso,
+                noAsiste: false
+            }));
+
+            itemsPayload.forEach(it => {
+                estadosMap[it.clave] = { pagado: it.pagado, ingreso: it.ingreso, noAsiste: false };
+            });
+            reservaEscaneadaActual.modalidadPago = resumenPago;
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'guardar_estados_individuales',
+                        codigoCupon: reservaEscaneadaActual.codigoCupon,
+                        resumenPago: resumenPago,
+                        items: itemsPayload
+                    })
+                });
+            } catch (e) {
+                console.error(e);
+            }
+
+            actualizarKPIs();
+            renderListaFamilias();
+            renderListaComprobantes();
 
             btn1.disabled = false;
             btn2.disabled = false;
-
-            if (nuevoPago) reservaEscaneadaActual.estadoPago = nuevoPago;
-            if (nuevaAsistencia) reservaEscaneadaActual.asistencia = nuevaAsistencia;
-
-            mostrarFichaEscaneada(reservaEscaneadaActual);
+            cerrarModalEscaner();
         }
 
-        window.addEventListener('DOMContentLoaded', cargarReservas);
+        // ==================== MODAL 2: INSCRIPCIÓN EN PUERTA ====================
+        function abrirModalPuerta() {
+            document.getElementById('formInscripcionPuerta').reset();
+            puertaAcompanantes = [];
+            renderAcompPuerta();
+            document.getElementById('modalPuerta').classList.add('active');
+        }
+
+        function cerrarModalPuerta() {
+            document.getElementById('modalPuerta').classList.remove('active');
+        }
+
+        function calcularTarifaEdad(edad) {
+            if (edad === '' || edad === null || edad === undefined) return 5000;
+            const n = Number(edad);
+            if (isNaN(n)) return 5000;
+            if (n <= 4) return 0;
+            if (n <= 12) return 3000;
+            return 5000;
+        }
+
+        function agregarAcompPuerta() {
+            puertaAcompanantes.push({ id: Date.now() + Math.random(), nombre: '', edad: '' });
+            renderAcompPuerta();
+        }
+
+        function quitarAcompPuerta(id) {
+            puertaAcompanantes = puertaAcompanantes.filter(a => a.id !== id);
+            renderAcompPuerta();
+        }
+
+        function actualizarAcompPuerta(id, campo, val) {
+            const item = puertaAcompanantes.find(a => a.id === id);
+            if (item) item[campo] = val;
+            recalcularTotalPuerta();
+        }
+
+        function recalcularTotalPuerta() {
+            const totalCupos = 1 + puertaAcompanantes.length;
+            let totalMonto = 5000;
+            puertaAcompanantes.forEach(a => totalMonto += calcularTarifaEdad(a.edad));
+
+            document.getElementById('puertaResumenCupos').innerText = totalCupos === 1 ? '1 persona' : `${totalCupos} personas`;
+            document.getElementById('puertaResumenMonto').innerText = formatearCLP(totalMonto);
+        }
+
+        function renderAcompPuerta() {
+            const cont = document.getElementById('puertaListaAcomp');
+            if (!puertaAcompanantes.length) {
+                cont.innerHTML = '';
+                recalcularTotalPuerta();
+                return;
+            }
+            cont.innerHTML = puertaAcompanantes.map((a, i) => `
+                <div class="puerta-acomp-row">
+                    <input type="text" class="form-input" style="padding:9px 10px; font-size:0.84rem;" placeholder="Nombre #${i + 1} *" value="${a.nombre}" oninput="actualizarAcompPuerta(${a.id}, 'nombre', this.value)" required>
+                    <input type="number" class="form-input" style="padding:9px 8px; font-size:0.84rem;" min="0" max="110" placeholder="Edad *" value="${a.edad}" oninput="actualizarAcompPuerta(${a.id}, 'edad', this.value)" required>
+                    <button type="button" onclick="quitarAcompPuerta(${a.id})" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:10px; height:38px; cursor:pointer;">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+            recalcularTotalPuerta();
+        }
+
+        async function guardarInscripcionPuerta(event) {
+            event.preventDefault();
+            const nombre = document.getElementById('puertaNombre').value.trim();
+            const telefono = document.getElementById('puertaTelefono').value.trim();
+            const ensalada = document.getElementById('puertaEnsalada').value.trim();
+            const yaPagado = document.getElementById('puertaCheckPagado').checked;
+            const yaIngreso = document.getElementById('puertaCheckIngreso').checked;
+
+            if (!nombre) return;
+
+            const btn = document.getElementById('btnGuardarPuerta');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registrando...';
+
+            const codigoCupon = 'AG-' + Math.floor(1000 + Math.random() * 9000);
+            const totalCupos = 1 + puertaAcompanantes.length;
+            let totalMonto = 5000;
+
+            const detallesAcomp = puertaAcompanantes.map(a => {
+                const edadNum = Number(a.edad);
+                const val = calcularTarifaEdad(edadNum);
+                totalMonto += val;
+                const tarifaTxt = val === 0 ? 'Gratis' : formatearCLP(val);
+                return `${a.nombre.trim()} (${edadNum} años · ${tarifaTxt})`;
+            });
+
+            const acompanantesTexto = detallesAcomp.join('; ');
+            const modalidadPago = yaPagado ? 'Pagado' : 'Pago en recepción';
+
+            // 1. Guardar reserva en Hoja 1
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        codigoCupon,
+                        nombre,
+                        telefono,
+                        enGrupo: puertaAcompanantes.length > 0 ? 'Sí' : 'No',
+                        acompanantes: acompanantesTexto,
+                        totalCupos,
+                        totalMonto,
+                        mensaje: ensalada,
+                        estadoPago: modalidadPago
+                    })
+                });
+
+                // 2. Si se marcó Pagado o Ingreso, guardar también estados individuales
+                if (yaPagado || yaIngreso) {
+                    const nuevoRowIndex = todasLasReservas.length + 1;
+                    const itemsEstados = [{
+                        clave: `${codigoCupon}_Titular_${nuevoRowIndex - 1}`,
+                        pagado: yaPagado,
+                        ingreso: yaIngreso,
+                        noAsiste: false
+                    }];
+                    puertaAcompanantes.forEach((a, idx) => {
+                        itemsEstados.push({
+                            clave: `${codigoCupon}_Acomp_${idx}_${a.nombre.trim()}`,
+                            pagado: yaPagado,
+                            ingreso: yaIngreso,
+                            noAsiste: false
+                        });
+                    });
+
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'guardar_estados_individuales',
+                            codigoCupon,
+                            resumenPago: modalidadPago,
+                            items: itemsEstados
+                        })
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Registrar Familia en Puerta';
+            cerrarModalPuerta();
+            setTimeout(() => cargarReservas(false), 700);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            cargarReservas(false);
+            iniciarAutoActualizacion();
+        });
     </script>
 </body>
 </html>
