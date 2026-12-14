@@ -19,7 +19,7 @@
             --gold-light: #f3e5ab;
             --gold-dark: #aa8222;
             --cream-bg: #fffcf7;
-            --glass-bg: rgba(255, 252, 247, 0.95);
+            --glass-bg: rgba(255, 252, 247, 0.96);
             --border-gold: rgba(212, 175, 55, 0.55);
             --text-dark: #2a0810;
             --text-muted: #6b4c53;
@@ -41,7 +41,7 @@
         }
 
         .container {
-            max-width: 1120px;
+            max-width: 1160px;
             margin: 0 auto;
         }
 
@@ -66,8 +66,8 @@
         }
 
         .logo-circle {
-            width: 70px;
-            height: 70px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
             background: #ffffff;
             border: 2.5px solid var(--gold-primary);
@@ -118,7 +118,7 @@
             border: 1px solid #86efac;
             padding: 3px 10px;
             border-radius: 99px;
-            margin-top: 5px;
+            margin-top: 6px;
         }
 
         .live-dot {
@@ -137,16 +137,16 @@
         .header-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 9px;
+            gap: 8px;
         }
 
         .btn {
             border: 1.5px solid var(--border-gold);
             background: #ffffff;
             color: var(--bordo-primary);
-            padding: 11px 15px;
-            border-radius: 14px;
-            font-size: 0.84rem;
+            padding: 10px 14px;
+            border-radius: 13px;
+            font-size: 0.82rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
@@ -175,6 +175,12 @@
             background: #15803d;
             color: #ffffff;
             border: 1.5px solid #166534;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: 1.5px solid #fca5a5;
         }
 
         .kpi-grid {
@@ -233,7 +239,7 @@
             color: var(--gold-light);
             padding: 12px 14px;
             border-radius: 13px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 800;
             cursor: pointer;
             display: flex;
@@ -327,7 +333,7 @@
         .integrantes-mini-list {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
             margin-top: 8px;
             background: rgba(212, 175, 55, 0.08);
             border: 1px solid rgba(212, 175, 55, 0.35);
@@ -337,22 +343,30 @@
 
         .integrante-mini-row {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.8rem;
+            gap: 8px;
+            font-size: 0.81rem;
             font-weight: 600;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+
+        .integrante-mini-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
         .familia-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 7px;
             margin-top: 12px;
             padding-top: 12px;
             border-top: 1px solid rgba(212, 175, 55, 0.28);
         }
 
-        /* MODALES CON SCROLL FLUIDO Y CIERRE INMEDIATO */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -376,7 +390,7 @@
             border: 2.5px solid var(--gold-primary);
             border-radius: 26px;
             width: 100%;
-            max-width: 520px;
+            max-width: 540px;
             max-height: 92vh;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
@@ -441,7 +455,6 @@
             border: 1.5px solid rgba(212, 175, 55, 0.4);
             border-radius: 13px;
             margin-top: 8px;
-            cursor: pointer;
         }
 
         .integrante-check-row.selected {
@@ -476,7 +489,7 @@
                 <div>
                     <div class="event-tag">Centro Cristiano Manzanal</div>
                     <h1 class="main-title">Panel Cena de Acción de Gracias</h1>
-                    <div class="subtitle-church">Control de Familias, Pagos Individuales, Ensaladas y Recepción</div>
+                    <div class="subtitle-church">Control Completo de Familias, Pagos Individuales, Ensaladas y Recepción</div>
                     <div class="live-indicator" id="liveSyncBadge">
                         <span class="live-dot"></span>
                         <span id="liveSyncText">Actualización automática activa</span>
@@ -486,11 +499,17 @@
 
             <div class="header-actions">
                 <button type="button" class="btn btn-gold" onclick="abrirModalEscaner()">
-                    <i class="fa-solid fa-qrcode"></i> Escanear Pase QR
+                    <i class="fa-solid fa-qrcode"></i> Escanear QR
                 </button>
                 <button type="button" class="btn btn-success" onclick="abrirModalPuerta()">
                     <i class="fa-solid fa-user-plus"></i> Inscripción en Puerta
                 </button>
+                <button type="button" class="btn" onclick="exportarCSV()">
+                    <i class="fa-solid fa-file-excel"></i> Exportar Excel
+                </button>
+                <a href="index.html" target="_blank" class="btn">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver Formulario
+                </a>
                 <button type="button" class="btn btn-gala" onclick="cargarReservas(false)">
                     <i class="fa-solid fa-rotate"></i> Actualizar
                 </button>
@@ -518,7 +537,7 @@
             </div>
 
             <div class="kpi-card">
-                <div class="kpi-label">Por Cobrar</div>
+                <div class="kpi-label">Saldo Por Cobrar</div>
                 <div class="kpi-value" id="kpiPendiente">$0</div>
                 <div class="kpi-sub" id="kpiEnsaladasCount">0 ensaladas anotadas</div>
             </div>
@@ -535,6 +554,9 @@
             <button type="button" class="tab-btn" id="tabBtnComprobantes" onclick="cambiarTab('comprobantes')">
                 <i class="fa-solid fa-file-invoice-dollar"></i> Comprobantes Adjuntos
             </button>
+            <button type="button" class="tab-btn" id="tabBtnCaja" onclick="cambiarTab('caja')">
+                <i class="fa-solid fa-cash-register"></i> Resumen de Caja
+            </button>
         </div>
 
         <!-- Contenedor Principal -->
@@ -542,11 +564,11 @@
             <!-- VISTA 1: FAMILIAS -->
             <div id="viewFamilias">
                 <div class="filters-row">
-                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, código AG-XXXX, teléfono o acompañante..." oninput="renderListaFamilias()">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, código AG-XXXX, teléfono, acompañante o ensalada..." oninput="renderListaFamilias()">
                     <select id="filterPago" class="filter-select" onchange="renderListaFamilias()">
                         <option value="TODOS">Todos los pagos</option>
                         <option value="Pagado">Totalmente pagados</option>
-                        <option value="Parcial">Pago parcial</option>
+                        <option value="Parcial">Pago parcial / abono</option>
                         <option value="Pendiente">Pendientes / Recepción</option>
                     </select>
                     <select id="filterAsistencia" class="filter-select" onchange="renderListaFamilias()">
@@ -572,10 +594,15 @@
             <div id="viewComprobantes" style="display:none;">
                 <div id="listaComprobantesContainer"></div>
             </div>
+
+            <!-- VISTA 4: RESUMEN DE CAJA -->
+            <div id="viewCaja" style="display:none;">
+                <div id="resumenCajaContainer"></div>
+            </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL 1: ESCÁNER QR Y CONTROL DE PAGO ==================== -->
+    <!-- ==================== MODAL 1: ESCÁNER QR Y GESTIÓN COMPLETA DE FAMILIA ==================== -->
     <div id="modalEscaner" class="modal-overlay" onclick="if(event.target === this) cerrarModalEscaner();">
         <div class="modal-box">
             <div class="modal-sticky-header">
@@ -608,6 +635,7 @@
                     <div>
                         <span id="scanCodigo" class="badge badge-code">#AG-0000</span>
                         <div id="scanNombre" style="font-family:'Cormorant Garamond', serif; font-size:1.5rem; font-weight:700; color:var(--bordo-primary); margin-top:4px;">-</div>
+                        <div id="scanTelefono" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;"></div>
                     </div>
                     <div style="text-align:right;">
                         <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Familia</div>
@@ -616,13 +644,18 @@
                 </div>
 
                 <div style="margin-bottom:14px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
                         <span style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--bordo-primary);">
-                            Marca quiénes pagan ahora (<span id="scanTotalCupos">1</span> cupos):
+                            Control por integrante (<span id="scanTotalCupos">1</span>):
                         </span>
-                        <button type="button" style="border:none; background:none; color:var(--gold-dark); font-size:0.76rem; font-weight:800; cursor:pointer; text-decoration:underline;" onclick="seleccionarTodosIntegrantes()">
-                            Marcar todos
-                        </button>
+                        <div style="display:flex; gap:10px;">
+                            <button type="button" style="border:none; background:none; color:#15803d; font-size:0.75rem; font-weight:800; cursor:pointer; text-decoration:underline;" onclick="seleccionarTodosIntegrantes(true)">
+                                Marcar todos pagados
+                            </button>
+                            <button type="button" style="border:none; background:none; color:#b45309; font-size:0.75rem; font-weight:800; cursor:pointer; text-decoration:underline;" onclick="seleccionarTodosIntegrantes(false)">
+                                Desmarcar
+                            </button>
+                        </div>
                     </div>
                     <div id="scanIntegrantesList"></div>
                     <div id="scanSubtotalSeleccionado" style="margin-top:8px; text-align:right; font-size:0.86rem; font-weight:800; color:#15803d;"></div>
@@ -630,16 +663,16 @@
 
                 <div id="scanEnsaladaInfo" style="font-size:0.8rem; font-weight:700; color:var(--bordo-primary); background:#fffbeb; border:1px solid #fde68a; padding:8px 10px; border-radius:10px; margin-bottom:14px; display:none;"></div>
 
-                <div style="display:flex; flex-direction:column; gap:10px;">
-                    <button type="button" id="btnPagarYEntrar" class="btn btn-success" style="width:100%; padding:14px; font-size:0.94rem;" onclick="guardarCambiosRecepcion(true)">
+                <div style="display:flex; flex-direction:column; gap:9px;">
+                    <button type="button" id="btnPagarYEntrar" class="btn btn-success" style="width:100%; padding:13px; font-size:0.92rem;" onclick="guardarCambiosRecepcion(true)">
                         <i class="fa-solid fa-hand-holding-dollar"></i> Guardar Pagos e Ingreso
                     </button>
 
-                    <button type="button" id="btnSoloEntrar" class="btn btn-gala" style="width:100%; padding:12px; font-size:0.88rem;" onclick="guardarCambiosRecepcion(false)">
-                        <i class="fa-solid fa-door-open"></i> Confirmar Solo Ingreso al Salón
+                    <button type="button" id="btnSoloGuardarPagos" class="btn" style="width:100%; padding:11px; font-size:0.86rem;" onclick="guardarCambiosRecepcion(false)">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios (Sin marcar ingreso grupal)
                     </button>
 
-                    <button type="button" class="btn btn-gold" style="width:100%; padding:12px; font-size:0.88rem;" onclick="reiniciarEscanerSiguientePase()">
+                    <button type="button" class="btn btn-gold" style="width:100%; padding:11px; font-size:0.86rem;" onclick="reiniciarEscanerSiguientePase()">
                         <i class="fa-solid fa-qrcode"></i> Escanear Siguiente Pase
                     </button>
                 </div>
@@ -674,7 +707,6 @@
                     <input type="tel" id="puertaTelefono" class="form-input" placeholder="Ej: +56 9 8765 4321">
                 </div>
 
-                <!-- Acompañantes en puerta -->
                 <div style="background:#ffffff; border:1.5px solid var(--border-gold); border-radius:16px; padding:12px; margin-bottom:12px;">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
                         <span style="font-size:0.82rem; font-weight:800; color:var(--bordo-primary);">
@@ -694,7 +726,6 @@
                     <input type="text" id="puertaEnsalada" class="form-input" placeholder="Ej: Trajo ensalada / Sin aporte">
                 </div>
 
-                <!-- Resumen Total en Puerta -->
                 <div style="background:rgba(212,175,55,0.16); border:1.5px solid var(--gold-primary); border-radius:16px; padding:12px 15px; display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                     <div>
                         <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Total Cupos</div>
@@ -706,7 +737,6 @@
                     </div>
                 </div>
 
-                <!-- Opciones de Pago e Ingreso inmediato -->
                 <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
                     <label style="display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:700; cursor:pointer; background:#dcfce7; padding:10px 12px; border-radius:12px; border:1px solid #86efac;">
                         <input type="checkbox" id="puertaCheckPagado" checked style="width:19px; height:19px; accent-color:#15803d;">
@@ -726,9 +756,65 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL 3: EDITAR FAMILIA / AGREGAR ACOMPAÑANTE ==================== -->
+    <div id="modalEditar" class="modal-overlay" onclick="if(event.target === this) cerrarModalEditar();">
+        <div class="modal-box">
+            <div class="modal-sticky-header">
+                <div style="font-family:'Cormorant Garamond', serif; font-size:1.4rem; font-weight:700; color:var(--bordo-primary);">
+                    <i class="fa-solid fa-pen-to-square" style="color:var(--gold-dark);"></i> Editar Reserva <span id="editCodigoLabel"></span>
+                </div>
+                <button type="button" class="btn" style="padding:8px 14px;" onclick="cerrarModalEditar()">
+                    <i class="fa-solid fa-xmark"></i> Cerrar
+                </button>
+            </div>
+
+            <form onsubmit="guardarEdicionFamilia(event)">
+                <input type="hidden" id="editRowIndex">
+                <input type="hidden" id="editCodigoCupon">
+
+                <div style="margin-bottom:11px;">
+                    <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--bordo-primary); margin-bottom:4px;">Nombre Titular *</label>
+                    <input type="text" id="editNombre" class="form-input" required>
+                </div>
+
+                <div style="margin-bottom:11px;">
+                    <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--bordo-primary); margin-bottom:4px;">Teléfono WhatsApp</label>
+                    <input type="text" id="editTelefono" class="form-input">
+                </div>
+
+                <div style="margin-bottom:11px;">
+                    <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--bordo-primary); margin-bottom:4px;">
+                        Acompañantes (separados por punto y coma <code>;</code>)
+                    </label>
+                    <textarea id="editAcompanantes" class="form-input" rows="3" placeholder="Ej: Ana Soto (30 años · $5.000); Lucas Soto (8 años · $3.000)"></textarea>
+                </div>
+
+                <div style="margin-bottom:11px;">
+                    <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--bordo-primary); margin-bottom:4px;">Ensalada comprometida</label>
+                    <input type="text" id="editEnsalada" class="form-input">
+                </div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:15px;">
+                    <div>
+                        <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--bordo-primary); margin-bottom:4px;">Total Cupos</label>
+                        <input type="number" id="editTotalCupos" class="form-input" min="1" required>
+                    </div>
+                    <div>
+                        <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--bordo-primary); margin-bottom:4px;">Monto Total ($)</label>
+                        <input type="number" id="editTotalMonto" class="form-input" min="0" step="500" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="btnGuardarEdicion" class="btn btn-gala" style="width:100%; padding:13px; font-size:0.92rem;">
+                    <i class="fa-solid fa-save"></i> Guardar Cambios de la Familia
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
-        const AUTO_REFRESH_MS = 15000; // Actualización automática cada 15 segundos
+        const AUTO_REFRESH_MS = 15000;
 
         let todasLasReservas = [];
         let estadosMap = {};
@@ -751,7 +837,8 @@
 
         function hayModalAbierto() {
             return document.getElementById('modalEscaner').classList.contains('active') ||
-                   document.getElementById('modalPuerta').classList.contains('active');
+                   document.getElementById('modalPuerta').classList.contains('active') ||
+                   document.getElementById('modalEditar').classList.contains('active');
         }
 
         function obtenerIntegrantesFamilia(r) {
@@ -802,9 +889,7 @@
                 container.innerHTML = `<div style="text-align:center; padding:34px; color:var(--text-muted); font-weight:700;"><i class="fa-solid fa-spinner fa-spin"></i> Cargando familias desde Google Sheets...</div>`;
             }
 
-            if (liveText) {
-                liveText.innerText = 'Sincronizando...';
-            }
+            if (liveText) liveText.innerText = 'Sincronizando...';
 
             try {
                 const resp = await fetch(`${SCRIPT_URL}?action=listar&t=${Date.now()}`);
@@ -832,6 +917,7 @@
                 renderListaFamilias();
                 renderListaEnsaladas();
                 renderListaComprobantes();
+                renderResumenCaja();
 
                 if (liveText) {
                     const hora = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -840,20 +926,12 @@
             } catch (err) {
                 console.error(err);
                 if (liveText) liveText.innerText = 'Reintentando conexión...';
-                if (!silencioso && todasLasReservas.length === 0) {
-                    container.innerHTML = `
-                        <div style="text-align:center; padding:26px; color:#b91c1c; font-weight:700;">
-                            No se pudieron cargar los datos. Asegúrate de haber publicado la <strong>Nueva versión</strong> en Google Apps Script.
-                        </div>
-                    `;
-                }
             }
         }
 
         function iniciarAutoActualizacion() {
             if (autoRefreshTimer) clearInterval(autoRefreshTimer);
             autoRefreshTimer = setInterval(() => {
-                // Solo refresca en segundo plano si la pestaña está visible y no hay modales abiertos
                 if (!document.hidden && !hayModalAbierto()) {
                     cargarReservas(true);
                 }
@@ -864,10 +942,12 @@
             document.getElementById('tabBtnFamilias').classList.toggle('active', tab === 'familias');
             document.getElementById('tabBtnEnsaladas').classList.toggle('active', tab === 'ensaladas');
             document.getElementById('tabBtnComprobantes').classList.toggle('active', tab === 'comprobantes');
+            document.getElementById('tabBtnCaja').classList.toggle('active', tab === 'caja');
 
             document.getElementById('viewFamilias').style.display = tab === 'familias' ? 'block' : 'none';
             document.getElementById('viewEnsaladas').style.display = tab === 'ensaladas' ? 'block' : 'none';
             document.getElementById('viewComprobantes').style.display = tab === 'comprobantes' ? 'block' : 'none';
+            document.getElementById('viewCaja').style.display = tab === 'caja' ? 'block' : 'none';
         }
 
         function actualizarKPIs() {
@@ -974,10 +1054,18 @@
                         <div class="integrantes-mini-list">
                             ${integrantes.map(p => `
                                 <div class="integrante-mini-row">
-                                    <span>${p.pagado ? '✅' : '⏳'} ${p.nombre}</span>
-                                    <span style="color:${p.pagado ? '#15803d' : '#b45309'}; font-weight:800;">
-                                        ${p.pagado ? 'Pagado' : (p.monto === 0 ? 'Gratis' : formatearCLP(p.monto))}
-                                    </span>
+                                    <span>${p.pagado ? '✅' : '⏳'} ${p.nombre} ${p.ingreso ? '· 🚪<strong style="color:#6b21a8;">Ingresó</strong>' : ''}</span>
+                                    <div style="display:flex; align-items:center; gap:8px;">
+                                        <span style="color:${p.pagado ? '#15803d' : '#b45309'}; font-weight:800;">
+                                            ${p.pagado ? 'Pagado' : (p.monto === 0 ? 'Gratis' : formatearCLP(p.monto))}
+                                        </span>
+                                        <button type="button" class="btn" style="padding:3px 8px; font-size:0.72rem;" onclick="toggleRapidoPersona('${r.codigoCupon}', '${p.clave.replace(/'/g, "\\'")}', 'pagado')">
+                                            ${p.pagado ? 'Quitar Pago' : 'Cobrar'}
+                                        </button>
+                                        <button type="button" class="btn" style="padding:3px 8px; font-size:0.72rem;" onclick="toggleRapidoPersona('${r.codigoCupon}', '${p.clave.replace(/'/g, "\\'")}', 'ingreso')">
+                                            ${p.ingreso ? 'Salió' : 'Ingreso'}
+                                        </button>
+                                    </div>
                                 </div>
                             `).join('')}
                         </div>
@@ -989,25 +1077,112 @@
                         ` : ''}
 
                         <div class="familia-actions">
-                            <button type="button" class="btn btn-gala" style="padding:8px 13px; font-size:0.78rem;" onclick="abrirGestionFamilia('${r.codigoCupon}')">
-                                <i class="fa-solid fa-user-check"></i> Gestionar Pagos / Ingreso
+                            <button type="button" class="btn btn-gala" style="padding:7px 12px; font-size:0.77rem;" onclick="abrirGestionFamilia('${r.codigoCupon}')">
+                                <i class="fa-solid fa-user-check"></i> Gestionar Todos
+                            </button>
+
+                            <button type="button" class="btn btn-success" style="padding:7px 12px; font-size:0.77rem;" onclick="accionRapidaFamilia('${r.codigoCupon}', true, true)">
+                                <i class="fa-solid fa-check-double"></i> Pagar e Ingresar Todos
+                            </button>
+
+                            <button type="button" class="btn" style="padding:7px 12px; font-size:0.77rem;" onclick="abrirModalEditar('${r.codigoCupon}')">
+                                <i class="fa-solid fa-pen"></i> Editar
                             </button>
 
                             ${r.comprobanteUrl ? `
-                                <a href="${r.comprobanteUrl}" target="_blank" class="btn btn-gold" style="padding:8px 13px; font-size:0.78rem;">
-                                    <i class="fa-solid fa-file-invoice"></i> Ver Comprobante
+                                <a href="${r.comprobanteUrl}" target="_blank" class="btn btn-gold" style="padding:7px 12px; font-size:0.77rem;">
+                                    <i class="fa-solid fa-file-invoice"></i> Comprobante
                                 </a>
                             ` : ''}
 
                             ${telClean ? `
-                                <a href="https://wa.me/${telClean}?text=${msgWsp}" target="_blank" class="btn" style="padding:8px 13px; font-size:0.78rem; color:#15803d; border-color:#86efac;">
+                                <a href="https://wa.me/${telClean}?text=${msgWsp}" target="_blank" class="btn" style="padding:7px 12px; font-size:0.77rem; color:#15803d; border-color:#86efac;">
                                     <i class="fa-brands fa-whatsapp"></i> WhatsApp
                                 </a>
                             ` : ''}
+
+                            <button type="button" class="btn btn-danger" style="padding:7px 11px; font-size:0.77rem;" onclick="eliminarReserva('${r.codigoCupon}')">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </div>
                     </div>
                 `;
             }).join('');
+        }
+
+        async function toggleRapidoPersona(codigoCupon, clave, campo) {
+            const r = todasLasReservas.find(x => x.codigoCupon === codigoCupon);
+            if (!r) return;
+
+            const actual = estadosMap[clave] || { pagado: false, ingreso: false, noAsiste: false };
+            actual[campo] = !actual[campo];
+            estadosMap[clave] = actual;
+
+            const integrantes = obtenerIntegrantesFamilia(r);
+            const itemsPayload = integrantes.map(i => {
+                const st = i.clave === clave ? actual : (estadosMap[i.clave] || { pagado: i.pagado, ingreso: i.ingreso, noAsiste: false });
+                estadosMap[i.clave] = st;
+                return { clave: i.clave, pagado: st.pagado, ingreso: st.ingreso, noAsiste: false };
+            });
+
+            const totalPagados = itemsPayload.filter(x => x.pagado).length;
+            const montoPagado = integrantes.reduce((acc, i) => (estadosMap[i.clave]?.pagado ? acc + i.monto : acc), 0);
+            let resumenPago = 'Pendiente';
+            if (totalPagados === integrantes.length) resumenPago = 'Pagado';
+            else if (totalPagados > 0) resumenPago = `Abono ${formatearCLP(montoPagado)} (${totalPagados}/${integrantes.length})`;
+
+            r.modalidadPago = resumenPago;
+            actualizarKPIs();
+            renderListaFamilias();
+            renderResumenCaja();
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'guardar_estados_individuales',
+                        codigoCupon,
+                        resumenPago,
+                        items: itemsPayload
+                    })
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function accionRapidaFamilia(codigoCupon, marcarPagado, marcarIngreso) {
+            const r = todasLasReservas.find(x => x.codigoCupon === codigoCupon);
+            if (!r) return;
+            const integrantes = obtenerIntegrantesFamilia(r);
+            const itemsPayload = integrantes.map(i => {
+                const nuevo = { pagado: marcarPagado, ingreso: marcarIngreso, noAsiste: false };
+                estadosMap[i.clave] = nuevo;
+                return { clave: i.clave, ...nuevo };
+            });
+
+            r.modalidadPago = marcarPagado ? 'Pagado' : r.modalidadPago;
+            actualizarKPIs();
+            renderListaFamilias();
+            renderResumenCaja();
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'guardar_estados_individuales',
+                        codigoCupon,
+                        resumenPago: r.modalidadPago,
+                        items: itemsPayload
+                    })
+                });
+            } catch (e) {
+                console.error(e);
+            }
         }
 
         function renderListaEnsaladas() {
@@ -1047,6 +1222,67 @@
                     </div>
                 </div>
             `).join('');
+        }
+
+        function renderResumenCaja() {
+            const container = document.getElementById('resumenCajaContainer');
+            let adultos = 0, ninos = 0, gratis = 0;
+            let pagadoTotal = 0, pendienteTotal = 0;
+
+            todasLasReservas.forEach(r => {
+                obtenerIntegrantesFamilia(r).forEach(p => {
+                    if (p.monto === 5000) adultos++;
+                    else if (p.monto === 3000) ninos++;
+                    else gratis++;
+
+                    if (p.pagado) pagadoTotal += p.monto;
+                    else pendienteTotal += p.monto;
+                });
+            });
+
+            container.innerHTML = `
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
+                    <div style="background:#fff; border:1.5px solid var(--border-gold); border-radius:18px; padding:18px;">
+                        <div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Desglose por Tarifa</div>
+                        <div style="margin-top:10px; font-size:0.9rem; font-weight:700; display:flex; flex-direction:column; gap:6px;">
+                            <div>Adultos / +13 años ($5.000): <strong>${adultos}</strong></div>
+                            <div>Niños 5-12 años ($3.000): <strong>${ninos}</strong></div>
+                            <div>Niños 0-4 años (Gratis): <strong>${gratis}</strong></div>
+                        </div>
+                    </div>
+                    <div style="background:#fff; border:1.5px solid var(--border-gold); border-radius:18px; padding:18px;">
+                        <div style="font-size:0.76rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Balance Financiero</div>
+                        <div style="margin-top:10px; font-size:0.92rem; font-weight:700; display:flex; flex-direction:column; gap:6px;">
+                            <div style="color:#15803d;">Recaudado confirmado: <strong>${formatearCLP(pagadoTotal)}</strong></div>
+                            <div style="color:#b45309;">Pendiente por cobrar: <strong>${formatearCLP(pendienteTotal)}</strong></div>
+                            <div style="border-top:1px solid #eee; padding-top:6px; color:var(--bordo-primary);">Total proyectado: <strong>${formatearCLP(pagadoTotal + pendienteTotal)}</strong></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function exportarCSV() {
+            const headers = ['Codigo', 'Nombre Titular', 'Telefono', 'Cupos', 'Monto Total', 'Estado Pago', 'Acompanantes', 'Ensalada'];
+            const rows = todasLasReservas.map(r => [
+                r.codigoCupon,
+                `"${(r.nombre || '').replace(/"/g, '""')}"`,
+                `"${(r.telefono || '').replace(/"/g, '""')}"`,
+                r.totalCupos,
+                r.totalMonto,
+                `"${(r.modalidadPago || '').replace(/"/g, '""')}"`,
+                `"${(r.acompanantes || '').replace(/"/g, '""')}"`,
+                `"${(r.ensalada || '').replace(/"/g, '""')}"`
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(e => e.join(';'))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Cena_Accion_Gracias_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         // ==================== MODAL 1: ESCÁNER QR ====================
@@ -1157,14 +1393,14 @@
             mostrarFichaEscaneada(encontrada);
         }
 
-        function toggleIntegranteCheck(idx) {
+        function toggleIntegranteCampo(idx, campo) {
             if (!integrantesActuales[idx]) return;
-            integrantesActuales[idx].pagado = !integrantesActuales[idx].pagado;
+            integrantesActuales[idx][campo] = !integrantesActuales[idx][campo];
             renderIntegrantesEscaneados();
         }
 
-        function seleccionarTodosIntegrantes() {
-            integrantesActuales.forEach(i => i.pagado = true);
+        function seleccionarTodosIntegrantes(estado) {
+            integrantesActuales.forEach(i => i.pagado = estado);
             renderIntegrantesEscaneados();
         }
 
@@ -1175,20 +1411,29 @@
             listEl.innerHTML = integrantesActuales.map((item, idx) => {
                 if (item.pagado) sumaPagada += item.monto;
                 return `
-                    <label class="integrante-check-row ${item.pagado ? 'selected' : ''}" onclick="toggleIntegranteCheck(${idx}); return false;">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <input type="checkbox" ${item.pagado ? 'checked' : ''} style="width:20px; height:20px; accent-color:#15803d;" readonly>
-                            <span style="font-size:0.84rem; font-weight:700; color:var(--text-dark);">${item.nombre}</span>
+                    <div class="integrante-check-row ${item.pagado ? 'selected' : ''}">
+                        <div style="flex:1;">
+                            <div style="font-size:0.84rem; font-weight:700; color:var(--text-dark);">${item.nombre}</div>
+                            <div style="font-size:0.76rem; font-weight:800; color:${item.pagado ? '#15803d' : 'var(--bordo-primary)'};">
+                                ${item.monto === 0 ? 'Gratis' : formatearCLP(item.monto)}
+                            </div>
                         </div>
-                        <span style="font-size:0.84rem; font-weight:800; color:${item.pagado ? '#15803d' : 'var(--bordo-primary)'};">
-                            ${item.monto === 0 ? 'Gratis' : formatearCLP(item.monto)}
-                        </span>
-                    </label>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <label style="display:flex; align-items:center; gap:4px; font-size:0.76rem; font-weight:800; cursor:pointer;">
+                                <input type="checkbox" ${item.pagado ? 'checked' : ''} onchange="toggleIntegranteCampo(${idx}, 'pagado')" style="width:18px; height:18px; accent-color:#15803d;">
+                                Pagó
+                            </label>
+                            <label style="display:flex; align-items:center; gap:4px; font-size:0.76rem; font-weight:800; cursor:pointer;">
+                                <input type="checkbox" ${item.ingreso ? 'checked' : ''} onchange="toggleIntegranteCampo(${idx}, 'ingreso')" style="width:18px; height:18px; accent-color:#6b21a8;">
+                                Ingresó
+                            </label>
+                        </div>
+                    </div>
                 `;
             }).join('');
 
             document.getElementById('scanSubtotalSeleccionado').innerText = `Total marcado como pagado: ${formatearCLP(sumaPagada)}`;
-            document.getElementById('btnPagarYEntrar').innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> Guardar Pagos (${formatearCLP(sumaPagada)}) e Ingreso`;
+            document.getElementById('btnPagarYEntrar').innerHTML = `<i class="fa-solid fa-hand-holding-dollar"></i> Guardar Pagos (${formatearCLP(sumaPagada)}) e Ingresar Todos`;
         }
 
         function mostrarFichaEscaneada(r) {
@@ -1198,6 +1443,7 @@
 
             document.getElementById('scanCodigo').innerText = '#' + r.codigoCupon;
             document.getElementById('scanNombre').innerText = r.nombre;
+            document.getElementById('scanTelefono').innerText = r.telefono || '';
             document.getElementById('scanMonto').innerText = formatearCLP(r.totalMonto);
             document.getElementById('scanTotalCupos').innerText = r.totalCupos || 1;
 
@@ -1215,11 +1461,11 @@
             document.querySelector('#modalEscaner .modal-box').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        async function guardarCambiosRecepcion(conIngreso) {
+        async function guardarCambiosRecepcion(conIngresoGrupal) {
             if (!reservaEscaneadaActual) return;
 
             const btn1 = document.getElementById('btnPagarYEntrar');
-            const btn2 = document.getElementById('btnSoloEntrar');
+            const btn2 = document.getElementById('btnSoloGuardarPagos');
             btn1.disabled = true;
             btn2.disabled = true;
 
@@ -1234,7 +1480,7 @@
             const itemsPayload = integrantesActuales.map(i => ({
                 clave: i.clave,
                 pagado: i.pagado,
-                ingreso: conIngreso ? true : i.ingreso,
+                ingreso: conIngresoGrupal ? true : i.ingreso,
                 noAsiste: false
             }));
 
@@ -1262,6 +1508,7 @@
             actualizarKPIs();
             renderListaFamilias();
             renderListaComprobantes();
+            renderResumenCaja();
 
             btn1.disabled = false;
             btn2.disabled = false;
@@ -1362,7 +1609,6 @@
             const acompanantesTexto = detallesAcomp.join('; ');
             const modalidadPago = yaPagado ? 'Pagado' : 'Pago en recepción';
 
-            // 1. Guardar reserva en Hoja 1
             try {
                 await fetch(SCRIPT_URL, {
                     method: 'POST',
@@ -1381,7 +1627,6 @@
                     })
                 });
 
-                // 2. Si se marcó Pagado o Ingreso, guardar también estados individuales
                 if (yaPagado || yaIngreso) {
                     const nuevoRowIndex = todasLasReservas.length + 1;
                     const itemsEstados = [{
@@ -1419,6 +1664,86 @@
             btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Registrar Familia en Puerta';
             cerrarModalPuerta();
             setTimeout(() => cargarReservas(false), 700);
+        }
+
+        // ==================== MODAL 3: EDITAR / ELIMINAR FAMILIA ====================
+        function abrirModalEditar(codigoCupon) {
+            const fam = todasLasReservas.find(r => r.codigoCupon === codigoCupon);
+            if (!fam) return;
+
+            document.getElementById('editCodigoLabel').innerText = `#${fam.codigoCupon}`;
+            document.getElementById('editRowIndex').value = fam.rowIndex;
+            document.getElementById('editCodigoCupon').value = fam.codigoCupon;
+            document.getElementById('editNombre').value = fam.nombre;
+            document.getElementById('editTelefono').value = fam.telefono;
+            document.getElementById('editAcompanantes').value = fam.acompanantes;
+            document.getElementById('editEnsalada').value = fam.ensalada;
+            document.getElementById('editTotalCupos').value = fam.totalCupos;
+            document.getElementById('editTotalMonto').value = fam.totalMonto;
+
+            document.getElementById('modalEditar').classList.add('active');
+        }
+
+        function cerrarModalEditar() {
+            document.getElementById('modalEditar').classList.remove('active');
+        }
+
+        async function guardarEdicionFamilia(event) {
+            event.preventDefault();
+            const btn = document.getElementById('btnGuardarEdicion');
+            btn.disabled = true;
+
+            const payload = {
+                action: 'editar_reserva',
+                rowIndex: Number(document.getElementById('editRowIndex').value),
+                codigoCupon: document.getElementById('editCodigoCupon').value,
+                nombre: document.getElementById('editNombre').value.trim(),
+                telefono: document.getElementById('editTelefono').value.trim(),
+                acompanantes: document.getElementById('editAcompanantes').value.trim(),
+                ensalada: document.getElementById('editEnsalada').value.trim(),
+                totalCupos: Number(document.getElementById('editTotalCupos').value),
+                totalMonto: Number(document.getElementById('editTotalMonto').value)
+            };
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {
+                console.error(e);
+            }
+
+            btn.disabled = false;
+            cerrarModalEditar();
+            setTimeout(() => cargarReservas(false), 600);
+        }
+
+        async function eliminarReserva(codigoCupon) {
+            const fam = todasLasReservas.find(r => r.codigoCupon === codigoCupon);
+            if (!fam) return;
+            if (!confirm(`¿Seguro que deseas eliminar la reserva #${codigoCupon} de ${fam.nombre}?`)) return;
+
+            todasLasReservas = todasLasReservas.filter(r => r.codigoCupon !== codigoCupon);
+            actualizarKPIs();
+            renderListaFamilias();
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'eliminar_reserva',
+                        rowIndex: fam.rowIndex,
+                        codigoCupon: fam.codigoCupon
+                    })
+                });
+            } catch (e) {
+                console.error(e);
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
