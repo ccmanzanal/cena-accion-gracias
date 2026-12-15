@@ -45,6 +45,19 @@
             margin: 0 auto;
         }
 
+        .test-banner {
+            display: none;
+            background: #fef3c7;
+            border: 1.5px solid #f59e0b;
+            color: #92400e;
+            border-radius: 14px;
+            padding: 8px 14px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
         .header-card {
             background: var(--glass-bg);
             border: 2px solid var(--border-gold);
@@ -477,6 +490,10 @@
 </head>
 <body>
     <div class="container">
+        <div id="testModeBannerDash" class="test-banner">
+            <i class="fa-solid fa-flask"></i> MODO PRUEBA LOCAL ACTIVO (Simulando datos sin afectar Google Sheets)
+        </div>
+
         <!-- Cabecera -->
         <div class="header-card">
             <div class="brand-cluster">
@@ -507,7 +524,7 @@
                 <button type="button" class="btn" onclick="exportarCSV()">
                     <i class="fa-solid fa-file-excel"></i> Exportar Excel
                 </button>
-                <a href="index.html" target="_blank" class="btn">
+                <a id="linkVerFormulario" href="index.html" target="_blank" class="btn">
                     <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver Formulario
                 </a>
                 <button type="button" class="btn btn-gala" onclick="cargarReservas(false)">
@@ -665,11 +682,11 @@
 
                 <div style="display:flex; flex-direction:column; gap:9px;">
                     <button type="button" id="btnPagarYEntrar" class="btn btn-success" style="width:100%; padding:13px; font-size:0.92rem;" onclick="guardarCambiosRecepcion(true)">
-                        <i class="fa-solid fa-hand-holding-dollar"></i> Guardar Pagos e Ingreso
+                        <i class="fa-solid fa-hand-holding-dollar"></i> Guardar Pagos e Ingresar Todos
                     </button>
 
                     <button type="button" id="btnSoloGuardarPagos" class="btn" style="width:100%; padding:11px; font-size:0.86rem;" onclick="guardarCambiosRecepcion(false)">
-                        <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios (Sin marcar ingreso grupal)
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios Individuales
                     </button>
 
                     <button type="button" class="btn btn-gold" style="width:100%; padding:11px; font-size:0.86rem;" onclick="reiniciarEscanerSiguientePase()">
@@ -756,7 +773,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL 3: EDITAR FAMILIA / AGREGAR ACOMPAÑANTE ==================== -->
+    <!-- ==================== MODAL 3: EDITAR FAMILIA ==================== -->
     <div id="modalEditar" class="modal-overlay" onclick="if(event.target === this) cerrarModalEditar();">
         <div class="modal-box">
             <div class="modal-sticky-header">
@@ -815,6 +832,7 @@
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
         const AUTO_REFRESH_MS = 15000;
+        const IS_TEST_MODE = window.location.protocol === 'file:' || new URLSearchParams(window.location.search).get('test') === '1';
 
         let todasLasReservas = [];
         let estadosMap = {};
@@ -824,6 +842,11 @@
         let integrantesActuales = [];
         let puertaAcompanantes = [];
         let autoRefreshTimer = null;
+
+        if (IS_TEST_MODE) {
+            document.getElementById('testModeBannerDash').style.display = 'block';
+            document.getElementById('linkVerFormulario').href = 'index.html?test=1';
+        }
 
         function formatearCLP(monto) {
             return '$' + Number(monto || 0).toLocaleString('es-CL');
@@ -841,12 +864,26 @@
                    document.getElementById('modalEditar').classList.contains('active');
         }
 
+        function buscarEstadoTitular(codigoCupon, rowIndex) {
+            const claveExacta = `${codigoCupon}_Titular_${rowIndex - 1}`;
+            if (estadosMap[claveExacta]) {
+                return { clave: claveExacta, estado: estadosMap[claveExacta] };
+            }
+            const prefijo = `${codigoCupon}_Titular_`;
+            const claveEncontrada = Object.keys(estadosMap).find(k => k.startsWith(prefijo));
+            if (claveEncontrada) {
+                return { clave: claveEncontrada, estado: estadosMap[claveEncontrada] };
+            }
+            return { clave: claveExacta, estado: null };
+        }
+
         function obtenerIntegrantesFamilia(r) {
-            const claveTitular = `${r.codigoCupon}_Titular_${r.rowIndex - 1}`;
-            const estTitular = estadosMap[claveTitular] || { pagado: false, ingreso: false };
+            const titularInfo = buscarEstadoTitular(r.codigoCupon, r.rowIndex);
+            let tieneEstadosIndividuales = Boolean(titularInfo.estado);
+            const estTitular = titularInfo.estado || { pagado: false, ingreso: false };
 
             const lista = [{
-                clave: claveTitular,
+                clave: titularInfo.clave,
                 nombre: `${r.nombre} (Titular)`,
                 monto: 5000,
                 pagado: estTitular.pagado,
@@ -858,6 +895,7 @@
                 partes.forEach((txt, idx) => {
                     const nombreLimpio = txt.split('(')[0].trim();
                     const claveAcomp = `${r.codigoCupon}_Acomp_${idx}_${nombreLimpio}`;
+                    if (estadosMap[claveAcomp]) tieneEstadosIndividuales = true;
                     const estAcomp = estadosMap[claveAcomp] || { pagado: false, ingreso: false };
 
                     let monto = 5000;
@@ -874,14 +912,63 @@
                 });
             }
 
-            if ((r.modalidadPago || '').toLowerCase() === 'pagado') {
+            if (!tieneEstadosIndividuales && (r.modalidadPago || '').toLowerCase() === 'pagado') {
                 lista.forEach(item => item.pagado = true);
             }
 
             return lista;
         }
 
+        function cargarDatosDemo() {
+            todasLasReservas = [
+                {
+                    rowIndex: 1,
+                    fecha: '9/12/2026 11:39:26',
+                    codigoCupon: 'AG-1994',
+                    nombre: 'Sebastián Martínez',
+                    telefono: '56956290356',
+                    enGrupo: 'Sí',
+                    acompanantes: 'Caterina Ordenes (45 años · $5.000); Mercedes Honores (86 años · $5.000); Monserrat Carrasco (10 años · $3.000)',
+                    totalCupos: 4,
+                    totalMonto: 18000,
+                    ensalada: 'Ensalada surtida',
+                    modalidadPago: 'Pendiente',
+                    comprobanteUrl: ''
+                },
+                {
+                    rowIndex: 2,
+                    fecha: '14/12/2026 17:37:34',
+                    codigoCupon: 'AG-7588',
+                    nombre: 'Roxana Fredes',
+                    telefono: '56948167673',
+                    enGrupo: 'Sí',
+                    acompanantes: 'Patricio Núñez (44 años · $5.000); Jeremías Núñez (19 años · $5.000)',
+                    totalCupos: 3,
+                    totalMonto: 15000,
+                    ensalada: 'Papas mayo',
+                    modalidadPago: 'Pagado',
+                    comprobanteUrl: 'https://drive.google.com/'
+                }
+            ];
+            estadosMap = {
+                'AG-7588_Titular_1': { pagado: true, ingreso: false, noAsiste: false },
+                'AG-7588_Acomp_0_Patricio Núñez': { pagado: true, ingreso: false, noAsiste: false },
+                'AG-7588_Acomp_1_Jeremías Núñez': { pagado: true, ingreso: false, noAsiste: false }
+            };
+            actualizarKPIs();
+            renderListaFamilias();
+            renderListaEnsaladas();
+            renderListaComprobantes();
+            renderResumenCaja();
+            document.getElementById('liveSyncText').innerText = 'Modo Prueba Local · Datos cargados';
+        }
+
         async function cargarReservas(silencioso = false) {
+            if (IS_TEST_MODE) {
+                if (todasLasReservas.length === 0) cargarDatosDemo();
+                return;
+            }
+
             const container = document.getElementById('listaFamiliasContainer');
             const liveText = document.getElementById('liveSyncText');
 
@@ -1110,6 +1197,16 @@
             }).join('');
         }
 
+        async function enviarPostBackend(payload) {
+            if (IS_TEST_MODE) return { status: 'success' };
+            const resp = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            return await resp.json();
+        }
+
         async function toggleRapidoPersona(codigoCupon, clave, campo) {
             const r = todasLasReservas.find(x => x.codigoCupon === codigoCupon);
             if (!r) return;
@@ -1137,16 +1234,11 @@
             renderResumenCaja();
 
             try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'guardar_estados_individuales',
-                        codigoCupon,
-                        resumenPago,
-                        items: itemsPayload
-                    })
+                await enviarPostBackend({
+                    action: 'guardar_estados_individuales',
+                    codigoCupon,
+                    resumenPago,
+                    items: itemsPayload
                 });
             } catch (e) {
                 console.error(e);
@@ -1169,16 +1261,11 @@
             renderResumenCaja();
 
             try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'guardar_estados_individuales',
-                        codigoCupon,
-                        resumenPago: r.modalidadPago,
-                        items: itemsPayload
-                    })
+                await enviarPostBackend({
+                    action: 'guardar_estados_individuales',
+                    codigoCupon,
+                    resumenPago: r.modalidadPago,
+                    items: itemsPayload
                 });
             } catch (e) {
                 console.error(e);
@@ -1490,16 +1577,11 @@
             reservaEscaneadaActual.modalidadPago = resumenPago;
 
             try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'guardar_estados_individuales',
-                        codigoCupon: reservaEscaneadaActual.codigoCupon,
-                        resumenPago: resumenPago,
-                        items: itemsPayload
-                    })
+                await enviarPostBackend({
+                    action: 'guardar_estados_individuales',
+                    codigoCupon: reservaEscaneadaActual.codigoCupon,
+                    resumenPago: resumenPago,
+                    items: itemsPayload
                 });
             } catch (e) {
                 console.error(e);
@@ -1608,13 +1690,49 @@
 
             const acompanantesTexto = detallesAcomp.join('; ');
             const modalidadPago = yaPagado ? 'Pagado' : 'Pago en recepción';
+            const nuevoRowIndex = todasLasReservas.length + 1;
 
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
+            const nuevaReservaObj = {
+                rowIndex: nuevoRowIndex,
+                fecha: new Date().toLocaleString('es-CL'),
+                codigoCupon,
+                nombre,
+                telefono,
+                enGrupo: puertaAcompanantes.length > 0 ? 'Sí' : 'No',
+                acompanantes: acompanantesTexto,
+                totalCupos,
+                totalMonto,
+                ensalada,
+                modalidadPago,
+                comprobanteUrl: ''
+            };
+
+            const itemsEstados = [{
+                clave: `${codigoCupon}_Titular_${nuevoRowIndex - 1}`,
+                pagado: yaPagado,
+                ingreso: yaIngreso,
+                noAsiste: false
+            }];
+            puertaAcompanantes.forEach((a, idx) => {
+                itemsEstados.push({
+                    clave: `${codigoCupon}_Acomp_${idx}_${a.nombre.trim()}`,
+                    pagado: yaPagado,
+                    ingreso: yaIngreso,
+                    noAsiste: false
+                });
+            });
+
+            if (IS_TEST_MODE) {
+                todasLasReservas.push(nuevaReservaObj);
+                itemsEstados.forEach(it => estadosMap[it.clave] = { pagado: it.pagado, ingreso: it.ingreso, noAsiste: false });
+                actualizarKPIs();
+                renderListaFamilias();
+                renderListaEnsaladas();
+                renderResumenCaja();
+            } else {
+                try {
+                    await enviarPostBackend({
+                        action: 'crear_reserva',
                         codigoCupon,
                         nombre,
                         telefono,
@@ -1622,48 +1740,27 @@
                         acompanantes: acompanantesTexto,
                         totalCupos,
                         totalMonto,
-                        mensaje: ensalada,
+                        ensalada,
                         estadoPago: modalidadPago
-                    })
-                });
-
-                if (yaPagado || yaIngreso) {
-                    const nuevoRowIndex = todasLasReservas.length + 1;
-                    const itemsEstados = [{
-                        clave: `${codigoCupon}_Titular_${nuevoRowIndex - 1}`,
-                        pagado: yaPagado,
-                        ingreso: yaIngreso,
-                        noAsiste: false
-                    }];
-                    puertaAcompanantes.forEach((a, idx) => {
-                        itemsEstados.push({
-                            clave: `${codigoCupon}_Acomp_${idx}_${a.nombre.trim()}`,
-                            pagado: yaPagado,
-                            ingreso: yaIngreso,
-                            noAsiste: false
-                        });
                     });
 
-                    await fetch(SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({
+                    if (yaPagado || yaIngreso) {
+                        await enviarPostBackend({
                             action: 'guardar_estados_individuales',
                             codigoCupon,
                             resumenPago: modalidadPago,
                             items: itemsEstados
-                        })
-                    });
+                        });
+                    }
+                } catch (err) {
+                    console.error(err);
                 }
-            } catch (err) {
-                console.error(err);
             }
 
             btn.disabled = false;
             btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Registrar Familia en Puerta';
             cerrarModalPuerta();
-            setTimeout(() => cargarReservas(false), 700);
+            if (!IS_TEST_MODE) setTimeout(() => cargarReservas(false), 600);
         }
 
         // ==================== MODAL 3: EDITAR / ELIMINAR FAMILIA ====================
@@ -1693,10 +1790,11 @@
             const btn = document.getElementById('btnGuardarEdicion');
             btn.disabled = true;
 
+            const codigoCupon = document.getElementById('editCodigoCupon').value;
             const payload = {
                 action: 'editar_reserva',
                 rowIndex: Number(document.getElementById('editRowIndex').value),
-                codigoCupon: document.getElementById('editCodigoCupon').value,
+                codigoCupon,
                 nombre: document.getElementById('editNombre').value.trim(),
                 telefono: document.getElementById('editTelefono').value.trim(),
                 acompanantes: document.getElementById('editAcompanantes').value.trim(),
@@ -1705,20 +1803,24 @@
                 totalMonto: Number(document.getElementById('editTotalMonto').value)
             };
 
+            const fam = todasLasReservas.find(r => r.codigoCupon === codigoCupon);
+            if (fam) {
+                Object.assign(fam, payload, { enGrupo: payload.acompanantes ? 'Sí' : 'No' });
+                actualizarKPIs();
+                renderListaFamilias();
+                renderListaEnsaladas();
+                renderResumenCaja();
+            }
+
             try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                });
+                await enviarPostBackend(payload);
             } catch (e) {
                 console.error(e);
             }
 
             btn.disabled = false;
             cerrarModalEditar();
-            setTimeout(() => cargarReservas(false), 600);
+            if (!IS_TEST_MODE) setTimeout(() => cargarReservas(false), 600);
         }
 
         async function eliminarReserva(codigoCupon) {
@@ -1729,17 +1831,15 @@
             todasLasReservas = todasLasReservas.filter(r => r.codigoCupon !== codigoCupon);
             actualizarKPIs();
             renderListaFamilias();
+            renderListaEnsaladas();
+            renderListaComprobantes();
+            renderResumenCaja();
 
             try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        action: 'eliminar_reserva',
-                        rowIndex: fam.rowIndex,
-                        codigoCupon: fam.codigoCupon
-                    })
+                await enviarPostBackend({
+                    action: 'eliminar_reserva',
+                    rowIndex: fam.rowIndex,
+                    codigoCupon: fam.codigoCupon
                 });
             } catch (e) {
                 console.error(e);
