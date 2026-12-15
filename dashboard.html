@@ -14,6 +14,8 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- SheetJS para exportar a Excel (.xlsx) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Html5-QRCode para escaneo real con cámara en Portería Rápida -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
 
     <style>
         :root {
@@ -1025,26 +1027,16 @@
             border-radius: 18px;
             overflow: hidden;
             border: 2px solid var(--gold-primary);
-            background: radial-gradient(circle at center, #3d0814 0%, #1a0308 100%);
+            background: #140306;
             color: var(--gold-light);
-            padding: 18px 14px;
-            text-align: center;
+            min-height: 250px;
             margin: 12px 0;
             position: relative;
         }
 
-        .qr-scan-laser {
-            height: 2px;
-            width: 72%;
-            margin: 10px auto;
-            background: linear-gradient(90deg, transparent, #e6b84c, #fff3cf, #e6b84c, transparent);
-            box-shadow: 0 0 10px #e6b84c;
-            animation: scanPulse 2s ease-in-out infinite;
-        }
-
-        @keyframes scanPulse {
-            0%, 100% { opacity: 0.35; transform: scaleX(0.9); }
-            50% { opacity: 1; transform: scaleX(1.05); }
+        #qrReaderContainer video {
+            border-radius: 16px;
+            object-fit: cover;
         }
 
         .qr-result-card {
@@ -1551,24 +1543,30 @@
                 <h3 style="font-family:'Cinzel Decorative', serif; color:var(--bordo-primary); font-size:1.05rem; font-weight:900;">
                     <i class="fa-solid fa-qrcode" style="color:var(--gold-dark);"></i> Portería Rápida QR
                 </h3>
-                <button type="button" class="btn" style="padding:6px 12px; font-size:0.8rem;" onclick="cerrarEscanerQR()">
-                    <i class="fa-solid fa-xmark"></i> Cerrar
-                </button>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <button type="button" id="btnQrTorch" class="btn" style="padding:6px 11px; font-size:0.8rem; display:none;" onclick="toggleLinternaQR()" title="Encender/Apagar Linterna">
+                        <i class="fa-solid fa-bolt"></i> Linterna
+                    </button>
+                    <button type="button" class="btn" style="padding:6px 12px; font-size:0.8rem;" onclick="cerrarEscanerQR()">
+                        <i class="fa-solid fa-xmark"></i> Cerrar
+                    </button>
+                </div>
             </div>
             <p style="font-size:0.8rem; color:var(--text-muted); font-weight:600; margin-top:4px;">
-                Simula el escaneo de un pase tocando un código de prueba o escribiéndolo abajo.
+                Apunta la cámara al código QR del pase o ingrésalo manualmente abajo.
             </p>
 
             <div class="qr-reader-frame">
-                <i class="fa-solid fa-qrcode" style="font-size:2.2rem; color:#e6b84c;"></i>
-                <div class="qr-scan-laser"></div>
-                <div style="font-size:0.78rem; font-weight:700; opacity:0.9;">Cámara de Portería Lista · Prueba rápida:</div>
-                <div id="qrQuickDemoButtons" style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:10px;"></div>
+                <div id="qrReaderContainer" style="width:100%;"></div>
+                <div id="qrCameraStatusMsg" style="padding:28px 16px; text-align:center; font-size:0.84rem; font-weight:700; color:var(--gold-light);">
+                    <i class="fa-solid fa-camera fa-bounce" style="font-size:1.6rem; display:block; margin-bottom:8px; color:var(--gold-primary);"></i>
+                    Iniciando cámara de portería...
+                </div>
             </div>
 
             <!-- Búsqueda manual rápida -->
             <div style="display:flex; gap:8px; margin-top:8px;">
-                <input type="text" id="manualQrCodeInput" placeholder="O escribe código (ej: AG-1994)" style="flex:1; padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-gold); font-weight:700; font-size:0.86rem; outline:none;">
+                <input type="text" id="manualQrCodeInput" placeholder="O escribe código (ej: AG-1994)" onkeydown="if(event.key==='Enter') buscarCodigoManualQR()" style="flex:1; padding:10px 12px; border-radius:12px; border:1.5px solid var(--border-gold); font-weight:700; font-size:0.86rem; outline:none;">
                 <button type="button" class="btn btn-gold" style="padding:10px 14px;" onclick="buscarCodigoManualQR()">Buscar</button>
             </div>
 
@@ -2105,31 +2103,143 @@
             mostrarEstado('Registro de puerta reiniciado.');
         }
 
-        // ==================== LECTOR QR (PORTERÍA RÁPIDA INTERACTIVA) ====================
+        // ==================== LECTOR QR REAL CON CÁMARA (PORTERÍA RÁPIDA) ====================
+        let html5QrScanner = null;
+        let qrScannerRunning = false;
+        let qrTorchActive = false;
+        let lastScannedCode = '';
+        let lastScanTimestamp = 0;
+
+        async function iniciarCamaraQR() {
+            const statusMsg = document.getElementById('qrCameraStatusMsg');
+            const torchBtn = document.getElementById('btnQrTorch');
+            if (torchBtn) {
+                torchBtn.style.display = 'none';
+                qrTorchActive = false;
+            }
+
+            if (typeof Html5Qrcode === 'undefined') {
+                if (statusMsg) {
+                    statusMsg.style.display = 'block';
+                    statusMsg.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:#fca5a5;"></i> No se pudo cargar la librería de cámara. Usa el buscador manual de abajo.`;
+                }
+                return;
+            }
+
+            try {
+                if (!html5QrScanner) {
+                    html5QrScanner = new Html5Qrcode('qrReaderContainer');
+                }
+                if (qrScannerRunning) {
+                    await html5QrScanner.stop();
+                    qrScannerRunning = false;
+                }
+
+                if (statusMsg) {
+                    statusMsg.style.display = 'block';
+                    statusMsg.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size:1.5rem; display:block; margin-bottom:8px; color:var(--gold-primary);"></i> Solicitando acceso a la cámara...`;
+                }
+
+                await html5QrScanner.start(
+                    { facingMode: 'environment' },
+                    {
+                        fps: 12,
+                        qrbox: { width: 220, height: 220 },
+                        aspectRatio: 1.0
+                    },
+                    (decodedText) => {
+                        const ahora = Date.now();
+                        if (decodedText === lastScannedCode && (ahora - lastScanTimestamp) < 2500) {
+                            return;
+                        }
+                        lastScannedCode = decodedText;
+                        lastScanTimestamp = ahora;
+
+                        if (navigator.vibrate) {
+                            try { navigator.vibrate(120); } catch (e) {}
+                        }
+                        procesarTextoQR(decodedText);
+                    },
+                    () => {}
+                );
+
+                qrScannerRunning = true;
+                if (statusMsg) statusMsg.style.display = 'none';
+
+                // Verificar si el dispositivo soporta linterna (torch)
+                try {
+                    const capabilities = html5QrScanner.getRunningTrackCameraCapabilities();
+                    if (capabilities && capabilities.torchFeature && capabilities.torchFeature().isSupported()) {
+                        if (torchBtn) {
+                            torchBtn.style.display = 'inline-flex';
+                            torchBtn.classList.remove('btn-gold');
+                        }
+                    }
+                } catch (e) {}
+            } catch (err) {
+                console.error('Error al iniciar cámara QR:', err);
+                qrScannerRunning = false;
+                if (statusMsg) {
+                    statusMsg.style.display = 'block';
+                    statusMsg.innerHTML = `
+                        <i class="fa-solid fa-video-slash" style="font-size:1.5rem; display:block; margin-bottom:8px; color:#fca5a5;"></i>
+                        No se pudo abrir la cámara.<br>
+                        <span style="font-size:0.76rem; font-weight:500; opacity:0.85;">Verifica los permisos de cámara en tu navegador o escribe el código #AG- abajo.</span>
+                    `;
+                }
+            }
+        }
+
+        async function detenerCamaraQR() {
+            if (html5QrScanner && qrScannerRunning) {
+                try {
+                    await html5QrScanner.stop();
+                } catch (e) {}
+                qrScannerRunning = false;
+            }
+            qrTorchActive = false;
+            const torchBtn = document.getElementById('btnQrTorch');
+            if (torchBtn) {
+                torchBtn.style.display = 'none';
+                torchBtn.classList.remove('btn-gold');
+            }
+        }
+
+        async function toggleLinternaQR() {
+            if (!html5QrScanner || !qrScannerRunning) return;
+            try {
+                const capabilities = html5QrScanner.getRunningTrackCameraCapabilities();
+                const torch = capabilities.torchFeature();
+                qrTorchActive = !qrTorchActive;
+                await torch.apply(qrTorchActive);
+                const btn = document.getElementById('btnQrTorch');
+                if (btn) btn.classList.toggle('btn-gold', qrTorchActive);
+            } catch (e) {
+                mostrarEstado('La linterna no está disponible en esta cámara.', true);
+            }
+        }
+
         function abrirEscanerQR() {
             document.getElementById('qrScannerModal').classList.add('show');
             document.getElementById('qrScanResultArea').innerHTML = '';
             document.getElementById('manualQrCodeInput').value = '';
-
-            const quickBtns = document.getElementById('qrQuickDemoButtons');
-            quickBtns.innerHTML = gruposFamiliares.map(g => `
-                <button type="button" class="btn btn-gold" style="padding:5px 10px; font-size:0.74rem;" onclick="procesarTextoQR('${g.codigoCupon}')">
-                    #${g.codigoCupon} (${g.titular.split(' ')[0]})
-                </button>
-            `).join('');
+            lastScannedCode = '';
+            iniciarCamaraQR();
         }
 
         function siguientePaseQR() {
+            lastScannedCode = '';
             document.getElementById('manualQrCodeInput').value = '';
             document.getElementById('qrScanResultArea').innerHTML = `
                 <div style="text-align:center; padding:12px; font-size:0.82rem; font-weight:700; color:var(--gold-dark);">
-                    <i class="fa-solid fa-camera"></i> Listo para escanear el siguiente ticket...
+                    <i class="fa-solid fa-qrcode"></i> Apunta la cámara al siguiente código QR...
                 </div>
             `;
         }
 
         function cerrarEscanerQR(event) {
             if (event && event.target !== document.getElementById('qrScannerModal')) return;
+            detenerCamaraQR();
             document.getElementById('qrScannerModal').classList.remove('show');
         }
 
