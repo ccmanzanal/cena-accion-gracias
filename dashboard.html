@@ -1240,8 +1240,8 @@
                     <div class="brand-title">Cena de Acción de Gracias</div>
                     <div class="brand-desc">
                         <span>Panel de familias, recaudación y ensaladas · Centro Cristiano Manzanal</span>
-                        <span id="cloudSyncBadge" style="display:inline-flex; align-items:center; gap:5px; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:99px; background:#dcfce7; color:#15803d;">
-                            <i class="fa-solid fa-circle-check"></i> Vista previa interactiva ✓
+                        <span id="cloudSyncBadge" onclick="abrirModalConfigSync()" style="cursor:pointer; display:inline-flex; align-items:center; gap:5px; font-size:0.74rem; font-weight:800; padding:3px 10px; border-radius:99px; background:#fef3c7; color:#b45309;" title="Haz clic para configurar la URL de Google Apps Script">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Configurar Google Sheets
                         </span>
                     </div>
                 </div>
@@ -1249,7 +1249,10 @@
 
             <div class="actions" id="mainHeaderActions">
                 <button type="button" class="btn btn-gala" onclick="abrirModalWalkin()"><i class="fa-solid fa-user-plus"></i> + Invitado en Puerta</button>
-                <button type="button" class="btn" onclick="simularActualizar()"><i class="fa-solid fa-rotate"></i> Actualizar</button>
+                <button type="button" class="btn" onclick="cargarDesdeAppsScript(true)"><i class="fa-solid fa-rotate"></i> Actualizar</button>
+                <button type="button" class="btn btn-icon-only" onclick="abrirModalConfigSync()" title="Conectar Google Apps Script" aria-label="Conectar Google Apps Script">
+                    <i class="fa-solid fa-link"></i>
+                </button>
                 <button type="button" class="btn btn-icon-only" onclick="abrirVistaBalance()" title="Balance General y Gráficos" aria-label="Balance General y Gráficos">
                     <i class="fa-solid fa-chart-pie"></i>
                 </button>
@@ -1638,10 +1641,106 @@
         </div>
     </div>
 
+    <!-- Modal Configuración Google Apps Script -->
+    <div id="syncConfigModal" class="modal-backdrop" onclick="cerrarModalConfigSync(event)">
+        <div class="walkin-modal-box" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-family:'Cinzel Decorative', serif; color:var(--bordo-primary); font-size:1.1rem; font-weight:900;">
+                    <i class="fa-solid fa-cloud" style="color:var(--gold-dark);"></i> Conexión Google Sheets
+                </h3>
+                <button type="button" class="btn" style="padding:6px 12px; font-size:0.8rem;" onclick="cerrarModalConfigSync()">
+                    <i class="fa-solid fa-xmark"></i> Cerrar
+                </button>
+            </div>
+            <p style="font-size:0.82rem; color:var(--text-muted); font-weight:600; margin-bottom:12px;">
+                Pega la <strong>URL de Aplicación Web</strong> generada al implementar tu Google Apps Script (<code>https://script.google.com/macros/s/.../exec</code>).
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+                <div>
+                    <label style="font-size:0.76rem; font-weight:800; color:var(--bordo-primary); display:block; margin-bottom:4px;">URL de Google Apps Script *</label>
+                    <input type="url" id="appsScriptUrlInput" class="walkin-input" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+                </div>
+                <div style="background:rgba(212,175,55,0.14); border:1px solid var(--border-gold); border-radius:12px; padding:10px 12px; font-size:0.76rem; color:var(--text-muted); line-height:1.45;">
+                    <strong><i class="fa-solid fa-circle-info"></i> Compatibilidad automática:</strong><br>
+                    • <code>GET</code> lee las filas de reservas y el estado sincronizado (pagos, salón y ausencias).<br>
+                    • <code>POST</code> envía cambios de estado y nuevos registros en puerta a tu hoja.
+                </div>
+                <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:4px;">
+                    <button type="button" class="btn btn-gala" style="padding:12px; font-size:0.9rem;" onclick="guardarUrlAppsScript()">
+                        <i class="fa-solid fa-plug-circle-check"></i> Guardar y Sincronizar
+                    </button>
+                    <button type="button" class="btn btn-danger" style="padding:12px;" onclick="desconectarAppsScript()" title="Volver a datos de prueba">
+                        <i class="fa-solid fa-link-slash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
         const DASHBOARD_PIN = '2026';
         const VALOR_ADULTO = 5000;
         const VALOR_NINO = 3000;
+
+        // ==================== CONFIGURACIÓN GOOGLE APPS SCRIPT ====================
+        // URL de tu Google Apps Script conectada por defecto
+        const DEFAULT_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
+        const STORAGE_URL_KEY = 'cena_2026_apps_script_url';
+        const STORAGE_STATE_KEY = 'cena_2026_local_state_v1';
+
+        function getAppsScriptUrl() {
+            return (localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_APPS_SCRIPT_URL || '').trim();
+        }
+
+        function actualizarBadgeSync(estado, detalle = '') {
+            const badge = document.getElementById('cloudSyncBadge');
+            if (!badge) return;
+            if (estado === 'syncing') {
+                badge.style.background = '#e0f2fe';
+                badge.style.color = '#0369a1';
+                badge.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sincronizando con Sheets...`;
+            } else if (estado === 'connected') {
+                badge.style.background = '#dcfce7';
+                badge.style.color = '#15803d';
+                badge.innerHTML = `<i class="fa-solid fa-cloud-check"></i> Conectado a Sheets ${detalle ? '· ' + detalle : '✓'}`;
+            } else if (estado === 'error') {
+                badge.style.background = '#fee2e2';
+                badge.style.color = '#b91c1c';
+                badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Error de conexión (Clic para revisar)`;
+            } else {
+                badge.style.background = '#fef3c7';
+                badge.style.color = '#b45309';
+                badge.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Conectar Google Sheets`;
+            }
+        }
+
+        function abrirModalConfigSync() {
+            document.getElementById('appsScriptUrlInput').value = getAppsScriptUrl();
+            document.getElementById('syncConfigModal').classList.add('show');
+        }
+
+        function cerrarModalConfigSync(event) {
+            if (event && event.target !== document.getElementById('syncConfigModal')) return;
+            document.getElementById('syncConfigModal').classList.remove('show');
+        }
+
+        function guardarUrlAppsScript() {
+            const url = document.getElementById('appsScriptUrlInput').value.trim();
+            if (!url || !url.startsWith('http')) {
+                mostrarEstado('Ingresa una URL válida de Google Apps Script (https://script.google.com/...).', true);
+                return;
+            }
+            localStorage.setItem(STORAGE_URL_KEY, url);
+            cerrarModalConfigSync();
+            cargarDesdeAppsScript(true);
+        }
+
+        function desconectarAppsScript() {
+            localStorage.removeItem(STORAGE_URL_KEY);
+            cerrarModalConfigSync();
+            cargarDesdeAppsScript(true);
+            mostrarEstado('Restaurada la URL principal de Google Apps Script.');
+        }
 
         // ==================== SEGURIDAD PIN DE ACCESO ====================
         let currentPinBuffer = '';
@@ -1765,15 +1864,62 @@
         let payFilterActual = 'todos';
         let expandedFamilies = { 'mesa_0_AG-1994': true };
 
-        let checkinMap = {
-            'AG-2481_Titular_1': true,
-            'AG-2481_Acomp_0_Tomás Rojas': true
-        };
-        let paymentMap = {
-            'AG-2481_Titular_1': true,
-            'AG-3072_Titular_2': true
-        };
+        let checkinMap = {};
+        let paymentMap = {};
         let noAttendMap = {};
+
+        function cargarEstadoLocal() {
+            try {
+                const raw = localStorage.getItem(STORAGE_STATE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed.checkinMap) checkinMap = parsed.checkinMap;
+                if (parsed.paymentMap) paymentMap = parsed.paymentMap;
+                if (parsed.noAttendMap) noAttendMap = parsed.noAttendMap;
+            } catch (e) {}
+        }
+
+        function persistirEstadoLocal() {
+            try {
+                localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify({
+                    checkinMap,
+                    paymentMap,
+                    noAttendMap
+                }));
+            } catch (e) {}
+        }
+
+        let syncTimeout = null;
+        function sincronizarEstadoConSheets(accion = 'sync_state', extraPayload = {}) {
+            persistirEstadoLocal();
+            const url = getAppsScriptUrl();
+            if (!url) return;
+
+            clearTimeout(syncTimeout);
+            syncTimeout = setTimeout(async () => {
+                actualizarBadgeSync('syncing');
+                try {
+                    const payload = {
+                        action: accion,
+                        checkinMap,
+                        paymentMap,
+                        noAttendMap,
+                        ...extraPayload
+                    };
+                    await fetch(url, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    const hora = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+                    actualizarBadgeSync('connected', hora);
+                } catch (err) {
+                    console.error('Error enviando estado a Apps Script:', err);
+                    actualizarBadgeSync('error');
+                }
+            }, 350);
+        }
 
         let chartTramosInst = null;
         let chartPagosInst = null;
@@ -1840,6 +1986,7 @@
             renderTabla();
             renderVistaRecepcion();
             if (selectedPersonKey) renderFichaPersona();
+            sincronizarEstadoConSheets('update_checkin');
         }
 
         function guardarPagos() {
@@ -1848,6 +1995,7 @@
             renderVistaPagos();
             renderVistaRecepcion();
             if (selectedPersonKey) renderFichaPersona();
+            sincronizarEstadoConSheets('update_payment');
         }
 
         function togglePagoVerificado(personKey) {
@@ -2330,6 +2478,32 @@
             renderVistaRecepcion();
             renderVistaPagos();
             cerrarModalWalkin();
+
+            // Enviar nuevo invitado en puerta a Google Sheets si está conectado
+            const acompTexto = walkinAcompanantes.map(a => {
+                const edadNum = a.edad !== '' ? Number(a.edad) : null;
+                const val = calcularTarifaPorEdad(edadNum);
+                const edadLabel = edadNum !== null ? `${edadNum} años · ` : '';
+                const valLabel = val === 0 ? 'Gratis' : formatearCLP(val);
+                return `${a.nombre.trim()} (${edadLabel}${valLabel})`;
+            }).join('; ');
+
+            const totalMontoWalkin = miembrosGrupo.reduce((s, m) => s + m.valor, 0);
+
+            sincronizarEstadoConSheets('add_walkin', {
+                registro: {
+                    fecha: new Date().toISOString(),
+                    codigoCupon,
+                    nombre: nombreTitular,
+                    telefono,
+                    enGrupo: walkinAcompanantes.length > 0 ? 'Sí' : 'No',
+                    acompanantes: acompTexto,
+                    totalCupos: miembrosGrupo.length,
+                    totalMonto: totalMontoWalkin,
+                    mensaje: ensalada
+                }
+            });
+
             mostrarEstado(`¡Registrado en puerta! Pase #${codigoCupon} (${nombreTitular}) agregado.`, false);
         }
 
@@ -2661,7 +2835,7 @@
                 ${grupo && grupo.miembros.length > 1 ? `
                     <div class="drawer-box">
                         <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">
-                            Integrantes del Grupo (${grupo.miembros.length})
+                            Integrantes de la Familia (${grupo.miembros.length})
                         </div>
                         ${miembrosHTML}
                     </div>
@@ -2669,16 +2843,21 @@
             `;
         }
 
-        function inicializarDatosDemo() {
+        function procesarFilasReservas(rows) {
             personasUnificadas = [];
             gruposFamiliares = [];
 
-            SAMPLE_ROWS.forEach((row, idx) => {
-                const nombreTitular = String(row.nombre || '').trim();
-                const codigoCupon = row.codigoCupon;
-                const fechaStr = new Date(row.fecha).toLocaleDateString('es-CL');
-                const telefono = row.telefono || '';
-                const ensalada = String(row.mensaje || '').trim();
+            rows.forEach((row, idx) => {
+                const nombreTitular = String(row.nombre || row.Nombre || row['Nombre Completo'] || '').trim();
+                if (!nombreTitular) return;
+
+                const codigoCupon = String(row.codigoCupon || row.cupon || row.Cupon || row['Código'] || `AG-${1000 + idx}`).trim();
+                const fechaRaw = row.fecha || row.Fecha || row.Timestamp || new Date().toISOString();
+                const fechaObj = new Date(fechaRaw);
+                const fechaStr = isNaN(fechaObj.getTime()) ? String(fechaRaw) : fechaObj.toLocaleDateString('es-CL');
+                const telefono = String(row.telefono || row.Telefono || row['Teléfono'] || row.WhatsApp || '').trim();
+                const ensalada = String(row.mensaje || row.ensalada || row.Ensalada || '').trim();
+                const acompanantesRaw = String(row.acompanantes || row.Acompanantes || row['Acompañantes'] || '').trim();
                 const groupId = `mesa_${idx}_${codigoCupon}`;
 
                 const miembrosGrupo = [];
@@ -2699,7 +2878,7 @@
                 personasUnificadas.push(objTitular);
                 miembrosGrupo.push(objTitular);
 
-                const listaAcomp = parsearAcompanantesCena(row.acompanantes);
+                const listaAcomp = parsearAcompanantesCena(acompanantesRaw);
                 listaAcomp.forEach((ac, aIdx) => {
                     const val = calcularTarifaPorEdad(ac.edad);
                     const objAcomp = {
@@ -2736,13 +2915,78 @@
             renderVistaPagos();
         }
 
-        function simularActualizar() {
-            actualizarKPIs();
-            renderTabla();
-            renderVistaRecepcion();
-            renderVistaPagos();
-            const hora = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            mostrarEstado(`Sincronizado (${hora}): ${personasUnificadas.length} invitados en ${gruposFamiliares.length} familias.`);
+        function inicializarDatosDemo() {
+            cargarEstadoLocal();
+            if (Object.keys(checkinMap).length === 0 && Object.keys(paymentMap).length === 0) {
+                checkinMap = {
+                    'AG-2481_Titular_1': true,
+                    'AG-2481_Acomp_0_Tomás Rojas': true
+                };
+                paymentMap = {
+                    'AG-2481_Titular_1': true,
+                    'AG-3072_Titular_2': true
+                };
+            }
+            procesarFilasReservas(SAMPLE_ROWS);
+        }
+
+        async function cargarDesdeAppsScript(mostrarNotificacion = false) {
+            const url = getAppsScriptUrl();
+            if (!url) {
+                actualizarBadgeSync('demo');
+                inicializarDatosDemo();
+                if (mostrarNotificacion) {
+                    abrirModalConfigSync();
+                }
+                return;
+            }
+
+            actualizarBadgeSync('syncing');
+            try {
+                const separator = url.includes('?') ? '&' : '?';
+                const response = await fetch(`${url}${separator}t=${Date.now()}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+
+                // Soporta tanto arreglo directo [...] como objeto { rows/reservas/data, state: { checkinMap, paymentMap, noAttendMap } }
+                const rows = Array.isArray(data)
+                    ? data
+                    : (data.rows || data.reservas || data.data || data.items || []);
+
+                if (data && !Array.isArray(data)) {
+                    const remoteState = data.state || data;
+                    if (remoteState.checkinMap && typeof remoteState.checkinMap === 'object') {
+                        checkinMap = remoteState.checkinMap;
+                    }
+                    if (remoteState.paymentMap && typeof remoteState.paymentMap === 'object') {
+                        paymentMap = remoteState.paymentMap;
+                    }
+                    if (remoteState.noAttendMap && typeof remoteState.noAttendMap === 'object') {
+                        noAttendMap = remoteState.noAttendMap;
+                    }
+                    persistirEstadoLocal();
+                } else {
+                    cargarEstadoLocal();
+                }
+
+                procesarFilasReservas(rows);
+                const hora = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+                actualizarBadgeSync('connected', hora);
+
+                if (mostrarNotificacion) {
+                    mostrarEstado(`Sincronizado con Google Sheets (${hora}): ${personasUnificadas.length} invitados en ${gruposFamiliares.length} familias.`);
+                }
+            } catch (error) {
+                console.error('Error cargando desde Google Apps Script:', error);
+                actualizarBadgeSync('error');
+                cargarEstadoLocal();
+                if (personasUnificadas.length === 0) {
+                    procesarFilasReservas(SAMPLE_ROWS);
+                }
+                if (mostrarNotificacion) {
+                    mostrarEstado('No se pudo conectar con Google Sheets. Verifica que el Apps Script esté implementado como "Cualquier usuario".', true);
+                }
+            }
         }
 
         function actualizarKPIs() {
@@ -3055,8 +3299,8 @@
             mostrarEstado('Archivo Excel (.xlsx) descargado correctamente.');
         }
 
-        // Inicializar vista previa al cargar
-        inicializarDatosDemo();
+        // Inicializar conexión con Google Apps Script (o datos de respaldo si aún no hay URL)
+        cargarDesdeAppsScript(false);
     </script>
 </body>
 </html>
