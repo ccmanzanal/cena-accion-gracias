@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         :root {
@@ -48,11 +49,24 @@
             max-width: 560px;
         }
 
+        .test-banner {
+            display: none;
+            background: #fef3c7;
+            border: 1.5px solid #f59e0b;
+            color: #92400e;
+            border-radius: 14px;
+            padding: 8px 14px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
         .main-card {
             background: var(--glass-bg);
             border: 2px solid var(--border-gold);
             border-radius: var(--card-radius);
-            padding: 26px 22px 30px;
+            padding: 26px 20px 30px;
             box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
         }
 
@@ -107,7 +121,7 @@
             margin-top: 4px;
         }
 
-        /* BARRA DE PASOS */
+        /* BARRA DE 4 PASOS */
         .stepper-bar {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -212,7 +226,7 @@
             text-align: center;
             cursor: pointer;
             font-weight: 800;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             color: var(--bordo-primary);
             transition: all 0.2s ease;
         }
@@ -262,9 +276,9 @@
             border: 1.5px solid var(--border-gold);
             background: #ffffff;
             color: var(--bordo-primary);
-            padding: 13px 18px;
+            padding: 13px 16px;
             border-radius: 15px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
@@ -272,6 +286,12 @@
             justify-content: center;
             gap: 8px;
             flex: 1;
+            transition: all 0.2s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
 
         .btn-gala {
@@ -286,30 +306,135 @@
             border: 1.5px solid #fff6d6;
         }
 
-        /* TICKET FINAL */
-        .ticket-card {
-            background: #ffffff;
-            border: 2px solid var(--gold-primary);
-            border-radius: 22px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 14px 30px rgba(94, 11, 31, 0.14);
+        .btn-whatsapp {
+            background: #16a34a;
+            color: #ffffff;
+            border: 1.5px solid #15803d;
         }
 
-        #qrcodeBox {
-            display: flex;
-            justify-content: center;
-            margin: 14px auto;
-            padding: 12px;
+        /* ==================== PASE DIGITAL OFICIAL DE GALA ==================== */
+        .gala-pass-wrapper {
+            background: linear-gradient(160deg, #4b0a1a 0%, #2b040d 100%);
+            border: 2.5px solid #d4af37;
+            border-radius: 24px;
+            padding: 20px 18px;
+            color: #fffcf7;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+            text-align: center;
+        }
+
+        .gala-pass-header {
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.55);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .gala-pass-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid #d4af37;
+            color: #f3e5ab;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 6px;
+        }
+
+        .gala-pass-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #f3e5ab;
+            line-height: 1.2;
+        }
+
+        .gala-pass-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.98rem;
+            color: #e5d0a1;
+            margin-top: 2px;
+        }
+
+        .gala-qr-frame {
             background: #ffffff;
+            padding: 12px;
+            border-radius: 18px;
+            border: 3px solid #d4af37;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin: 6px auto 10px;
+        }
+
+        .gala-code-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #f3e5ab, #d4af37);
+            color: #24040b;
+            font-weight: 900;
+            font-size: 1.05rem;
+            letter-spacing: 2px;
+            padding: 5px 18px;
+            border-radius: 99px;
+            margin-bottom: 12px;
+        }
+
+        .gala-pass-details {
+            background: rgba(255, 252, 247, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 16px;
-            border: 1.5px dashed var(--gold-primary);
-            width: fit-content;
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 0.82rem;
+            line-height: 1.55;
+        }
+
+        .gala-pass-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+            padding: 5px 0;
+        }
+
+        .gala-pass-row:last-child {
+            border-bottom: none;
+        }
+
+        .gala-pass-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.55);
+            font-size: 0.72rem;
+            color: #e5d0a1;
+            font-weight: 600;
+        }
+
+        .pass-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .recover-box {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--border-gold);
+            text-align: center;
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <div id="testModeBanner" class="test-banner">
+            <i class="fa-solid fa-flask"></i> MODO PRUEBA LOCAL ACTIVO (Los datos no modifican Google Sheets ni Drive)
+        </div>
+
         <div class="main-card">
             <!-- Cabecera -->
             <div class="header-center">
@@ -329,7 +454,7 @@
                 <div class="step-pill active" id="pill1">1. Titular</div>
                 <div class="step-pill" id="pill2">2. Grupo</div>
                 <div class="step-pill" id="pill3">3. Pago</div>
-                <div class="step-pill" id="pill4">4. Pase QR</div>
+                <div class="step-pill" id="pill4">4. Tu Pase</div>
             </div>
 
             <!-- ==================== PASO 1: DATOS DEL TITULAR ==================== -->
@@ -363,6 +488,21 @@
                     <button type="button" class="btn btn-gala" onclick="avanzarDesdePaso1()">
                         Siguiente <i class="fa-solid fa-arrow-right"></i>
                     </button>
+                </div>
+
+                <!-- Recuperar pase existente -->
+                <div class="recover-box">
+                    <button type="button" style="background:none; border:none; color:var(--bordo-primary); font-size:0.8rem; font-weight:800; cursor:pointer; text-decoration:underline;" onclick="toggleBuscadorPase()">
+                        <i class="fa-solid fa-ticket"></i> ¿Ya te inscribiste? Recuperar mi Pase QR
+                    </button>
+                    <div id="recoverPanel" style="display:none; margin-top:10px;">
+                        <div style="display:flex; gap:8px;">
+                            <input type="text" id="recoverCodeInput" class="form-input" style="padding:10px 12px; font-size:0.85rem; text-transform:uppercase;" placeholder="Ej: AG-1994">
+                            <button type="button" id="btnBuscarPase" class="btn btn-gold" style="padding:10px 14px; flex:0 0 auto;" onclick="buscarPaseExistente()">
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -427,18 +567,21 @@
                 </div>
 
                 <div id="bloqueTransferencia" style="display:none;">
-                    <div class="bank-box">
-                        <strong>Datos de Transferencia:</strong><br>
-                        Banco Estado · Cuenta Vista / RUT<br>
-                        <strong>Centro Cristiano Manzanal</strong><br>
+                    <div class="bank-box" id="datosBancariosBox">
+                        <strong>Datos para Transferencia:</strong><br>
+                        Titular: <strong>Centro Cristiano Manzanal</strong><br>
+                        Banco: <strong>Banco Estado</strong><br>
                         <button type="button" class="btn btn-gold" style="margin-top:8px; padding:7px 12px; font-size:0.78rem; width:100%;" onclick="copiarDatosCuenta()">
                             <i class="fa-solid fa-copy"></i> Copiar Datos Bancarios
                         </button>
                     </div>
 
                     <div class="field-group" style="margin-top:12px;">
-                        <label class="field-label">Adjuntar Comprobante (Imagen o PDF)</label>
-                        <input type="file" id="inputComprobante" class="form-input" accept="image/*,application/pdf">
+                        <label class="field-label">Adjuntar Comprobante (Foto o PDF) *</label>
+                        <input type="file" id="inputComprobante" class="form-input" accept="image/*,application/pdf" onchange="previsualizarNombreArchivo()">
+                        <div id="estadoArchivoMsg" style="font-size:0.76rem; color:var(--text-muted); font-weight:700; margin-top:5px;">
+                            Sube una captura o comprobante de tu transferencia.
+                        </div>
                     </div>
                 </div>
 
@@ -452,45 +595,100 @@
                 </div>
             </div>
 
-            <!-- ==================== PASO 4: PASE QR CONFIRMADO ==================== -->
+            <!-- ==================== PASO 4: PASE DIGITAL OFICIAL DESCARGABLE ==================== -->
             <div class="step-section" id="step4">
-                <div class="ticket-card">
-                    <div style="color:#15803d; font-size:2.2rem; margin-bottom:4px;">
-                        <i class="fa-solid fa-circle-check"></i>
+                <div style="text-align:center; margin-bottom:12px;">
+                    <span id="badgeConfirmacionPaso4" style="display:inline-flex; align-items:center; gap:6px; background:#dcfce7; color:#15803d; padding:5px 14px; border-radius:99px; font-size:0.8rem; font-weight:800;">
+                        <i class="fa-solid fa-circle-check"></i> ¡Inscripción Registrada con Éxito!
+                    </span>
+                </div>
+
+                <!-- TARJETA QUE SE CONVIERTE EN IMAGEN PNG -->
+                <div id="paseDigitalCapturable" class="gala-pass-wrapper">
+                    <div class="gala-pass-header">
+                        <div class="gala-pass-badge">Pase Oficial de Acceso</div>
+                        <div class="gala-pass-title">Cena de Acción de Gracias</div>
+                        <div class="gala-pass-sub">Centro Cristiano Manzanal · Noche de Gala 2026</div>
                     </div>
-                    <h2 style="font-family:'Cinzel Decorative', serif; font-size:1.25rem; color:var(--bordo-primary);">¡Inscripción Confirmada!</h2>
-                    <p style="font-size:0.82rem; color:var(--text-muted); font-weight:600; margin-top:4px;">
-                        Guarda una captura de pantalla de este pase para presentarlo en la entrada.
-                    </p>
 
-                    <div id="qrcodeBox"></div>
+                    <div class="gala-qr-frame">
+                        <div id="qrcodeBox"></div>
+                    </div>
+                    <br>
+                    <div class="gala-code-pill" id="ticketCodigo">#AG-0000</div>
 
-                    <div id="ticketCodigo" style="font-size:1.2rem; font-weight:800; color:var(--bordo-primary); letter-spacing:1.5px;">#AG-0000</div>
-                    <div id="ticketTitular" style="font-family:'Cormorant Garamond', serif; font-size:1.45rem; font-weight:700; color:var(--text-dark); margin-top:4px;">-</div>
-                    <div id="ticketDetalle" style="font-size:0.82rem; color:var(--text-muted); font-weight:700; margin-top:4px;">-</div>
+                    <div class="gala-pass-details">
+                        <div class="gala-pass-row">
+                            <span style="color:#e5d0a1;">Titular:</span>
+                            <strong id="ticketTitular" style="color:#ffffff; text-align:right;">-</strong>
+                        </div>
+                        <div class="gala-pass-row">
+                            <span style="color:#e5d0a1;">Cupos Reservados:</span>
+                            <strong id="ticketCupos" style="color:#f3e5ab;">1 persona</strong>
+                        </div>
+                        <div class="gala-pass-row">
+                            <span style="color:#e5d0a1;">Aporte / Total:</span>
+                            <strong id="ticketMonto" style="color:#ffffff;">$5.000</strong>
+                        </div>
+                        <div class="gala-pass-row">
+                            <span style="color:#e5d0a1;">Estado de Pago:</span>
+                            <strong id="ticketPago" style="color:#86efac; text-align:right;">-</strong>
+                        </div>
+                        <div id="ticketRowComprobante" class="gala-pass-row" style="display:none;">
+                            <span style="color:#e5d0a1;">Comprobante Drive:</span>
+                            <strong style="color:#86efac;"><i class="fa-solid fa-cloud-check"></i> Respaldado</strong>
+                        </div>
+                        <div id="ticketRowAcomp" class="gala-pass-row" style="display:none; flex-direction:column; gap:2px;">
+                            <span style="color:#e5d0a1;">Acompañantes:</span>
+                            <span id="ticketAcompList" style="color:#ffffff; font-size:0.76rem;"></span>
+                        </div>
+                        <div id="ticketRowEnsalada" class="gala-pass-row" style="display:none;">
+                            <span style="color:#e5d0a1;">Ensalada:</span>
+                            <strong id="ticketEnsalada" style="color:#f3e5ab; text-align:right;">-</strong>
+                        </div>
+                    </div>
 
-                    <button type="button" class="btn btn-gold" style="width:100%; margin-top:16px;" onclick="location.reload()">
-                        <i class="fa-solid fa-plus"></i> Realizar Otra Inscripción
+                    <div class="gala-pass-footer">
+                        Presenta este pase en la entrada el día del evento.<br>
+                        ¡Te esperamos para celebrar juntos!
+                    </div>
+                </div>
+
+                <!-- BOTONES DE DESCARGAR Y COMPARTIR -->
+                <div class="pass-actions-grid">
+                    <button type="button" id="btnDescargarPase" class="btn btn-gold" onclick="descargarPasePNG()">
+                        <i class="fa-solid fa-download"></i> Descargar Pase
+                    </button>
+                    <button type="button" id="btnCompartirPase" class="btn btn-whatsapp" onclick="compartirPase()">
+                        <i class="fa-brands fa-whatsapp"></i> Compartir
                     </button>
                 </div>
+
+                <button type="button" class="btn" style="width:100%; margin-top:10px;" onclick="location.reload()">
+                    <i class="fa-solid fa-plus"></i> Realizar Otra Inscripción
+                </button>
             </div>
         </div>
     </div>
 
     <script>
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
+        const IS_TEST_MODE = window.location.protocol === 'file:' || new URLSearchParams(window.location.search).get('test') === '1';
 
-        let pasoActual = 1;
         let enGrupo = 'No';
         let metodoPago = 'Pago en recepción';
         let acompanantes = [];
+        let datosPaseActual = null;
+
+        if (IS_TEST_MODE) {
+            document.getElementById('testModeBanner').style.display = 'block';
+        }
 
         function formatearCLP(monto) {
             return '$' + Number(monto || 0).toLocaleString('es-CL');
         }
 
         function irAPaso(num) {
-            pasoActual = num;
             for (let i = 1; i <= 4; i++) {
                 document.getElementById(`step${i}`).classList.toggle('active', i === num);
                 const pill = document.getElementById(`pill${i}`);
@@ -522,11 +720,8 @@
                 return;
             }
             actualizarTotales();
-            if (enGrupo === 'Sí') {
-                irAPaso(2);
-            } else {
-                irAPaso(3);
-            }
+            if (enGrupo === 'Sí') irAPaso(2);
+            else irAPaso(3);
         }
 
         function avanzarDesdePaso2() {
@@ -604,27 +799,123 @@
         }
 
         function copiarDatosCuenta() {
-            navigator.clipboard.writeText('Centro Cristiano Manzanal · Banco Estado');
+            const texto = document.getElementById('datosBancariosBox').innerText.replace('Copiar Datos Bancarios', '').trim();
+            navigator.clipboard.writeText(texto);
             alert('Datos copiados al portapapeles.');
         }
 
-        function leerArchivoBase64(file) {
+        function previsualizarNombreArchivo() {
+            const fileInput = document.getElementById('inputComprobante');
+            const msg = document.getElementById('estadoArchivoMsg');
+            if (fileInput.files && fileInput.files[0]) {
+                msg.style.color = '#15803d';
+                msg.innerHTML = `<i class="fa-solid fa-file-circle-check"></i> Archivo listo: ${fileInput.files[0].name}`;
+            } else {
+                msg.style.color = 'var(--text-muted)';
+                msg.innerText = 'Sube una captura o comprobante de tu transferencia.';
+            }
+        }
+
+        function procesarComprobanteParaSubida(file) {
             return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result.split(',')[1]);
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
+                if (!file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve({
+                        base64: reader.result.split(',')[1],
+                        mime: file.type || 'application/pdf',
+                        name: file.name
+                    });
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                    return;
+                }
+
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                img.onload = () => {
+                    const maxDim = 1280;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    URL.revokeObjectURL(url);
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    resolve({
+                        base64: dataUrl.split(',')[1],
+                        mime: 'image/jpeg',
+                        name: file.name.replace(/\.[^.]+$/, '') + '.jpg'
+                    });
+                };
+                img.onerror = reject;
+                img.src = url;
             });
         }
 
-        async function enviarInscripcion() {
-            const btn = document.getElementById('btnEnviarReserva');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Registrando...';
+        function renderizarPaseOficial(datos) {
+            datosPaseActual = datos;
 
+            document.getElementById('qrcodeBox').innerHTML = '';
+            new QRCode(document.getElementById('qrcodeBox'), {
+                text: `CENA2026|${datos.codigoCupon}|${datos.nombre}`,
+                width: 165,
+                height: 165,
+                colorDark: '#3d0814',
+                colorLight: '#ffffff'
+            });
+
+            document.getElementById('ticketCodigo').innerText = `#${datos.codigoCupon}`;
+            document.getElementById('ticketTitular').innerText = datos.nombre;
+            document.getElementById('ticketCupos').innerText = datos.totalCupos === 1 ? '1 persona' : `${datos.totalCupos} personas`;
+            document.getElementById('ticketMonto').innerText = formatearCLP(datos.totalMonto);
+            document.getElementById('ticketPago').innerText = datos.metodoPago;
+
+            document.getElementById('ticketRowComprobante').style.display = datos.tieneComprobante ? 'flex' : 'none';
+
+            if (datos.acompanantesTexto) {
+                document.getElementById('ticketRowAcomp').style.display = 'flex';
+                document.getElementById('ticketAcompList').innerText = datos.acompanantesTexto;
+            } else {
+                document.getElementById('ticketRowAcomp').style.display = 'none';
+            }
+
+            if (datos.ensalada) {
+                document.getElementById('ticketRowEnsalada').style.display = 'flex';
+                document.getElementById('ticketEnsalada').innerText = datos.ensalada;
+            } else {
+                document.getElementById('ticketRowEnsalada').style.display = 'none';
+            }
+
+            irAPaso(4);
+        }
+
+        async function enviarInscripcion() {
             const nombre = document.getElementById('inputNombre').value.trim();
             const telefono = document.getElementById('inputTelefono').value.trim();
             const ensalada = document.getElementById('inputEnsalada').value.trim();
+            const fileInput = document.getElementById('inputComprobante');
+
+            if (metodoPago === 'Transferencia' && (!fileInput.files || !fileInput.files[0])) {
+                alert('Por favor adjunta la foto o PDF del comprobante de transferencia.');
+                return;
+            }
+
+            const btn = document.getElementById('btnEnviarReserva');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Subiendo y generando pase...';
+
             const { totalCupos, totalMonto } = actualizarTotales();
             const codigoCupon = 'AG-' + Math.floor(1000 + Math.random() * 9000);
 
@@ -638,54 +929,188 @@
             let fileBase64 = '';
             let fileName = '';
             let fileMime = '';
-            const fileInput = document.getElementById('inputComprobante');
+
             if (metodoPago === 'Transferencia' && fileInput.files && fileInput.files[0]) {
-                const f = fileInput.files[0];
-                fileBase64 = await leerArchivoBase64(f);
-                fileName = `${codigoCupon}_${f.name}`;
-                fileMime = f.type;
+                try {
+                    const procesado = await procesarComprobanteParaSubida(fileInput.files[0]);
+                    fileBase64 = procesado.base64;
+                    fileName = `${codigoCupon}_${procesado.name}`;
+                    fileMime = procesado.mime;
+                } catch (e) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Confirmar Inscripción';
+                    alert('No se pudo leer el archivo seleccionado. Intenta con otra imagen.');
+                    return;
+                }
             }
 
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        codigoCupon,
-                        nombre,
-                        telefono,
-                        enGrupo,
-                        acompanantes: acompanantesTexto,
-                        totalCupos,
-                        totalMonto,
-                        mensaje: ensalada,
-                        estadoPago: metodoPago,
-                        fileBase64,
-                        fileName,
-                        fileMime
-                    })
-                });
-            } catch (err) {
-                console.error(err);
+            const payload = {
+                action: 'crear_reserva',
+                codigoCupon,
+                nombre,
+                telefono,
+                enGrupo,
+                acompanantes: acompanantesTexto,
+                totalCupos,
+                totalMonto,
+                ensalada,
+                mensaje: ensalada,
+                estadoPago: metodoPago,
+                modalidadPago: metodoPago,
+                fileBase64,
+                fileName,
+                fileMime,
+                comprobanteBase64: fileBase64,
+                comprobanteNombre: fileName,
+                comprobanteTipo: fileMime
+            };
+
+            let comprobanteSubidoOk = false;
+
+            if (IS_TEST_MODE) {
+                await new Promise(r => setTimeout(r, 400));
+                comprobanteSubidoOk = Boolean(fileBase64);
+            } else {
+                try {
+                    const resp = await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload)
+                    });
+                    const resJson = await resp.json();
+                    if (resJson.status === 'error') {
+                        throw new Error(resJson.message || 'Error en servidor');
+                    }
+                    comprobanteSubidoOk = Boolean(resJson.comprobanteUrl || fileBase64);
+                } catch (err) {
+                    console.error(err);
+                    alert('Hubo un problema al conectar con Google Sheets/Drive. Verifica tu conexión e inténtalo nuevamente.');
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Confirmar Inscripción';
+                    return;
+                }
             }
-
-            document.getElementById('qrcodeBox').innerHTML = '';
-            new QRCode(document.getElementById('qrcodeBox'), {
-                text: `CENA2026|${codigoCupon}|${nombre}`,
-                width: 170,
-                height: 170,
-                colorDark: '#3d0814',
-                colorLight: '#ffffff'
-            });
-
-            document.getElementById('ticketCodigo').innerText = `#${codigoCupon}`;
-            document.getElementById('ticketTitular').innerText = nombre;
-            document.getElementById('ticketDetalle').innerText = `${totalCupos} cupo(s) · Total: ${formatearCLP(totalMonto)} · ${metodoPago}`;
 
             btn.disabled = false;
             btn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Confirmar Inscripción';
-            irAPaso(4);
+
+            renderizarPaseOficial({
+                codigoCupon,
+                nombre,
+                totalCupos,
+                totalMonto,
+                metodoPago: comprobanteSubidoOk ? 'Transferencia (Comprobante)' : metodoPago,
+                tieneComprobante: comprobanteSubidoOk,
+                acompanantesTexto,
+                ensalada
+            });
+        }
+
+        function toggleBuscadorPase() {
+            const p = document.getElementById('recoverPanel');
+            p.style.display = p.style.display === 'none' ? 'block' : 'none';
+        }
+
+        async function buscarPaseExistente() {
+            let code = document.getElementById('recoverCodeInput').value.trim().toUpperCase();
+            if (!code) return;
+            if (!code.startsWith('AG-')) code = 'AG-' + code.replace(/[^0-9]/g, '');
+
+            const btn = document.getElementById('btnBuscarPase');
+            btn.disabled = true;
+
+            if (IS_TEST_MODE) {
+                btn.disabled = false;
+                renderizarPaseOficial({
+                    codigoCupon: code,
+                    nombre: 'Sebastián Martínez (Demo)',
+                    totalCupos: 6,
+                    totalMonto: 28000,
+                    metodoPago: 'Pago en recepción',
+                    tieneComprobante: false,
+                    acompanantesTexto: 'Caterina Ordenes (45 años · $5.000); Monserrat Carrasco (10 años · $3.000)',
+                    ensalada: 'Pensando aún'
+                });
+                return;
+            }
+
+            try {
+                const resp = await fetch(`${SCRIPT_URL}?action=buscar_ticket&codigo=${encodeURIComponent(code)}&t=${Date.now()}`);
+                const data = await resp.json();
+                if (!data.found) {
+                    alert(`No se encontró ninguna reserva con el código ${code}.`);
+                } else {
+                    const r = data.reserva || data;
+                    document.getElementById('badgeConfirmacionPaso4').innerHTML = '<i class="fa-solid fa-ticket"></i> Pase Recuperado';
+                    renderizarPaseOficial({
+                        codigoCupon: r.codigoCupon,
+                        nombre: r.nombre,
+                        totalCupos: Number(r.totalCupos || 1),
+                        totalMonto: Number(r.totalMonto || 0),
+                        metodoPago: r.modalidadPago || data.estadoPago || 'Pendiente',
+                        tieneComprobante: Boolean(r.comprobanteUrl),
+                        acompanantesTexto: r.acompanantes || '',
+                        ensalada: r.ensalada || ''
+                    });
+                }
+            } catch (e) {
+                alert('Error al buscar el pase. Intenta nuevamente.');
+            }
+            btn.disabled = false;
+        }
+
+        async function generarCanvasPase() {
+            const paseEl = document.getElementById('paseDigitalCapturable');
+            return await html2canvas(paseEl, {
+                scale: 2.5,
+                backgroundColor: '#2b040d',
+                useCORS: true
+            });
+        }
+
+        async function descargarPasePNG() {
+            if (!datosPaseActual) return;
+            const btn = document.getElementById('btnDescargarPase');
+            const textoOrig = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generando...';
+
+            try {
+                const canvas = await generarCanvasPase();
+                const link = document.createElement('a');
+                link.download = `Pase_Cena_${datosPaseActual.codigoCupon}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (e) {
+                alert('No se pudo generar la descarga automática. Toma una captura de pantalla del pase.');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = textoOrig;
+        }
+
+        async function compartirPase() {
+            if (!datosPaseActual) return;
+            const textoShare = `🎟️ *Pase Cena de Acción de Gracias*\n*Código:* #${datosPaseActual.codigoCupon}\n*Titular:* ${datosPaseActual.nombre}\n*Cupos:* ${datosPaseActual.totalCupos}\n*Total:* ${formatearCLP(datosPaseActual.totalMonto)} (${datosPaseActual.metodoPago})`;
+
+            try {
+                const canvas = await generarCanvasPase();
+                const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+                const file = new File([blob], `Pase_${datosPaseActual.codigoCupon}.png`, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: `Pase Cena de Acción de Gracias #${datosPaseActual.codigoCupon}`,
+                        text: textoShare,
+                        files: [file]
+                    });
+                    return;
+                }
+            } catch (e) {
+                console.log('Compartir archivo no soportado, abriendo WhatsApp texto:', e);
+            }
+
+            window.open(`https://wa.me/?text=${encodeURIComponent(textoShare)}`, '_blank');
         }
     </script>
 </body>
