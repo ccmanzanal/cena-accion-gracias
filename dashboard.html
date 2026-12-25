@@ -1081,13 +1081,18 @@
         }
 
         function normalizarUrlDrive(url) {
-            if (!url || typeof url !== 'string') return { original: '', fileId: '', directImageUrl: '' };
+            if (!url || typeof url !== 'string') return { original: '', fileId: '', directImageUrl: '', previewUrl: '' };
             const limpia = url.trim();
-            if (!limpia) return { original: '', fileId: '', directImageUrl: '' };
+            if (!limpia) return { original: '', fileId: '', directImageUrl: '', previewUrl: '' };
             const matchD = limpia.match(/\/d\/([a-zA-Z0-9_-]+)/);
             const matchId = limpia.match(/[?&]id=([a-zA-Z0-9_-]+)/);
             const fileId = matchD ? matchD[1] : (matchId ? matchId[1] : '');
-            return { original: limpia, fileId, directImageUrl: fileId ? `https://drive.google.com/uc?export=view&id=${fileId}` : limpia };
+            return {
+                original: limpia,
+                fileId,
+                directImageUrl: fileId ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1200` : limpia,
+                previewUrl: fileId ? `https://drive.google.com/file/d/${fileId}/preview` : limpia
+            };
         }
 
         function crearComprobanteBadge(comprobanteUrl, titular, codigoCupon) {
@@ -1105,22 +1110,43 @@
             const titular = decodeURIComponent(encodedTitular || '');
             const cupon = decodeURIComponent(encodedCupon || '');
             const info = normalizarUrlDrive(url);
+            const grupo = gruposFamiliares.find(g => g.codigoCupon === cupon);
+            const pagan = grupo ? grupo.miembros.filter(m => m.valor > 0 && !esNoAsiste(m.stableKey)) : [];
+            const pagadoCompleto = pagan.length > 0 && pagan.every(m => paymentMap[m.stableKey]);
+
             document.getElementById('comprobanteModalTitle').innerHTML = `<i class="fa-solid fa-receipt" style="color:var(--gold-dark);"></i> Comprobante · ${titular || cupon}`;
             const bodyEl = document.getElementById('comprobantePreviewBody');
             const actionEl = document.getElementById('comprobanteExternalAction');
+
+            const aprobarBtnHtml = grupo && pagan.length > 0
+                ? (pagadoCompleto
+                    ? `<button type="button" class="btn" style="width:100%; background:#dcfce7; color:#15803d; border-color:#86efac; cursor:default;" disabled><i class="fa-solid fa-circle-check"></i> Pago Aprobado ✓</button>`
+                    : `<button type="button" class="btn btn-gold" style="width:100%;" onclick="aprobarPagoDesdeComprobante('${grupo.groupId}')"><i class="fa-solid fa-check-double"></i> Aprobar Pago</button>`)
+                : '';
+
             if (info.directImageUrl) {
                 bodyEl.innerHTML = `
-                    <img src="${info.directImageUrl}" alt="Comprobante de ${titular}" style="max-width:100%; max-height:340px; border-radius:12px; object-fit:contain;"
-                         onerror="this.style.display='none'; document.getElementById('comprobanteFallbackNote').style.display='block';">
-                    <div id="comprobanteFallbackNote" style="display:none; font-size:0.84rem; color:var(--text-muted); font-weight:600; padding:12px;">
-                        Abre el enlace de Google Drive para visualizar el archivo en la carpeta <strong>Comprobantes Cena Acción de Gracias 2026</strong>.
+                    <img id="comprobanteImgPreview" src="${info.directImageUrl}" alt="Comprobante de ${titular}" style="max-width:100%; max-height:380px; border-radius:12px; object-fit:contain;"
+                         onerror="this.style.display='none'; const f=document.getElementById('comprobanteIframePreview'); if(f){ f.style.display='block'; f.src='${info.previewUrl}'; }">
+                    <iframe id="comprobanteIframePreview" style="display:none; width:100%; height:400px; border:0; border-radius:12px;" allow="autoplay"></iframe>`;
+                actionEl.innerHTML = `
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        ${aprobarBtnHtml}
+                        <a href="${info.original}" target="_blank" rel="noopener noreferrer" class="btn btn-gala" style="width:100%;"><i class="fa-brands fa-google-drive"></i> Abrir en Google Drive (opcional)</a>
                     </div>`;
-                actionEl.innerHTML = `<a href="${info.original}" target="_blank" rel="noopener noreferrer" class="btn btn-gala" style="width:100%;"><i class="fa-brands fa-google-drive"></i> Abrir en Google Drive</a>`;
             } else {
                 bodyEl.innerHTML = `<span style="color:var(--text-muted); font-weight:700;">Sin comprobante adjunto · Paga en portería</span>`;
-                actionEl.innerHTML = '';
+                actionEl.innerHTML = aprobarBtnHtml;
             }
             document.getElementById('comprobanteModal').classList.add('show');
+        }
+
+        function aprobarPagoDesdeComprobante(groupId) {
+            const g = gruposFamiliares.find(item => item.groupId === groupId);
+            if (!g) return;
+            marcarFamiliaCompleta(groupId, true);
+            cerrarModalComprobante();
+            mostrarEstado(`Pago aprobado para Familia ${g.titular} (${g.codigoCupon}) ✓`);
         }
 
         function cerrarModalComprobante(e) {
@@ -1215,6 +1241,14 @@
             guardarCheckin();
             cerrarModalReset();
             mostrarEstado('Registro de puerta reiniciado.');
+        }
+        function abrirVistaRecepcion() {
+            document.getElementById('mainDashboardView').classList.add('hidden');
+            document.getElementById('paymentControlView').classList.remove('active');
+            document.getElementById('balanceView').classList.remove('active');
+            document.getElementById('recepcionView').classList.add('active');
+            renderVistaRecepcion();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         function abrirVistaPagos() {
             document.getElementById('mainDashboardView').classList.add('hidden');
