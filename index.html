@@ -406,6 +406,166 @@
             text-align: center;
         }
 
+        /* Aviso de inscripciones cerradas */
+        .closed-notice-box {
+            background: rgba(94, 11, 31, 0.06);
+            border: 1.5px solid rgba(153, 27, 27, 0.35);
+            border-radius: 20px;
+            padding: 20px 18px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .closed-icon-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background: #fee2e2;
+            border: 1.5px solid #fca5a5;
+            color: #991b1b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .closed-notice-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--bordo-primary);
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .closed-notice-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.48;
+            margin-bottom: 14px;
+        }
+
+        .closed-contacts-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Contenedor de cada contacto con menú desplegable */
+        .closed-contact-item {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(94, 11, 31, 0.06);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .closed-contact-item.open {
+            border-color: var(--gold-primary);
+            box-shadow: 0 10px 22px rgba(94, 11, 31, 0.14);
+        }
+
+        /* Botón de enlace compacto sin número visible */
+        .btn-contact-toggle {
+            width: 100%;
+            min-height: 48px;
+            padding: 13px 16px;
+            border: none;
+            background: linear-gradient(135deg, var(--bordo-deep), var(--bordo-primary));
+            color: var(--gold-light);
+            font-size: 0.96rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            text-decoration: underline;
+            text-decoration-color: rgba(243, 229, 171, 0.45);
+            text-underline-offset: 4px;
+            transition: filter 0.2s ease, background 0.2s ease;
+        }
+
+        .btn-contact-toggle:hover {
+            filter: brightness(1.08);
+        }
+
+        .contact-chevron {
+            font-size: 0.78rem;
+            color: var(--gold-primary);
+            transition: transform 0.22s ease;
+        }
+
+        .closed-contact-item.open .contact-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Menú desplegable de acciones de contacto */
+        .contact-dropdown-menu {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            padding: 12px;
+            background: #fffcf7;
+            border-top: 1px solid rgba(212, 175, 55, 0.38);
+        }
+
+        .closed-contact-item.open .contact-dropdown-menu {
+            display: flex;
+            animation: dropdownReveal 0.2s ease forwards;
+        }
+
+        @keyframes dropdownReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .contact-menu-option {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            background: #ffffff;
+            color: var(--bordo-primary);
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.18s ease;
+        }
+
+        .contact-menu-option:hover {
+            background: var(--gold-light);
+            border-color: var(--gold-dark);
+        }
+
+        .contact-menu-option.option-whatsapp {
+            background: #f0fdf4;
+            border-color: #86efac;
+            color: #15803d;
+        }
+
+        .contact-menu-option.option-whatsapp:hover {
+            background: #16a34a;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
         /* Estilo de Preguntas por Slide */
         .question-kicker {
             display: inline-flex;
@@ -1085,7 +1245,7 @@
                 <button type="button" class="btn-back-step hidden" id="btnBackStep" onclick="prevSlide()">
                     <i class="fa-solid fa-arrow-left"></i> Anterior
                 </button>
-                <span class="step-pill" id="stepCounterPill">Invitación</span>
+                <span class="step-pill" id="stepCounterPill">Cerrado</span>
             </div>
 
             <div class="slides-viewport">
@@ -1116,12 +1276,56 @@
                         </div>
                     </div>
 
-                    <div class="slide-footer">
-                        <button type="button" class="btn-next" onclick="nextSlide(event)">
-                            Reservar mi Lugar <i class="fa-solid fa-star"></i>
-                        </button>
-                        <span class="enter-hint">O presiona <kbd>Enter ↵</kbd> para comenzar</span>
+                    <div class="closed-notice-box">
+                        <div class="closed-icon-badge">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h2 class="closed-notice-title">Inscripciones Cerradas</h2>
+                        <p class="closed-notice-text">
+                            El formulario de inscripción se encuentra cerrado. Si necesitas hacer alguna consulta, por favor comunícate con:
+                        </p>
+                        <div class="closed-contacts-stack">
+                            <!-- Botón desplegable Hermana Roxana -->
+                            <div class="closed-contact-item" id="contactItemRoxana">
+                                <button type="button" class="btn-contact-toggle" aria-expanded="false" aria-controls="contactMenuRoxana" onclick="toggleContactMenu('contactItemRoxana', event)">
+                                    <span>Hermana Roxana</span>
+                                    <i class="fa-solid fa-chevron-down contact-chevron"></i>
+                                </button>
+                                <div class="contact-dropdown-menu" id="contactMenuRoxana" role="menu">
+                                    <a href="https://wa.me/56948167673?text=Hola%20Hermana%20Roxana%2C%20quisiera%20consultar%20por%20la%20Cena%20de%20Acci%C3%B3n%20de%20Gracias%202026." target="_blank" rel="noopener" class="contact-menu-option option-whatsapp" role="menuitem">
+                                        <i class="fa-brands fa-whatsapp"></i> Hablar por WhatsApp
+                                    </a>
+                                    <a href="tel:+56948167673" class="contact-menu-option" role="menuitem">
+                                        <i class="fa-solid fa-phone"></i> Llamar
+                                    </a>
+                                    <button type="button" class="contact-menu-option" role="menuitem" onclick="copiarNumeroContacto('+56948167673', 'Hermana Roxana')">
+                                        <i class="fa-solid fa-copy"></i> Copiar
+                                    </button>
+                                </div>
+                            </div>
 
+                            <!-- Botón desplegable Hermana Karina -->
+                            <div class="closed-contact-item" id="contactItemKarina">
+                                <button type="button" class="btn-contact-toggle" aria-expanded="false" aria-controls="contactMenuKarina" onclick="toggleContactMenu('contactItemKarina', event)">
+                                    <span>Hermana Karina</span>
+                                    <i class="fa-solid fa-chevron-down contact-chevron"></i>
+                                </button>
+                                <div class="contact-dropdown-menu" id="contactMenuKarina" role="menu">
+                                    <a href="https://wa.me/56959761427?text=Hola%20Hermana%20Karina%2C%20quisiera%20consultar%20por%20la%20Cena%20de%20Acci%C3%B3n%20de%20Gracias%202026." target="_blank" rel="noopener" class="contact-menu-option option-whatsapp" role="menuitem">
+                                        <i class="fa-brands fa-whatsapp"></i> Hablar por WhatsApp
+                                    </a>
+                                    <a href="tel:+56959761427" class="contact-menu-option" role="menuitem">
+                                        <i class="fa-solid fa-phone"></i> Llamar
+                                    </a>
+                                    <button type="button" class="contact-menu-option" role="menuitem" onclick="copiarNumeroContacto('+56959761427', 'Hermana Karina')">
+                                        <i class="fa-solid fa-copy"></i> Copiar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="slide-footer">
                         <div class="already-registered-link">
                             <button type="button" class="btn-link-subtle" onclick="abrirSubidaComprobante()">
                                 <i class="fa-solid fa-file-invoice-dollar"></i> ¿Ya te inscribiste? Pincha aquí para copiar datos de transferencia y adjuntar comprobante
@@ -1348,7 +1552,7 @@
                     </div>
 
                     <button type="button" class="btn-gold-outline" style="width: 100%; padding: 12px 18px; font-size: 0.9rem;" onclick="resetForm()">
-                        <i class="fa-solid fa-rotate-left"></i> Registrar otra reserva
+                        <i class="fa-solid fa-rotate-left"></i> Volver al inicio
                     </button>
                 </div>
 
@@ -1410,6 +1614,10 @@
     <script>
         // URL oficial de Google Apps Script conectada a la hoja de cálculo
         const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzzy3O0Sz3z0-CLFOUQr_oRgbEotyrLxK04BivdYhqyzp0DM4W5VrwWHabmp19s-sw/exec';
+        const INSCRIPCIONES_CERRADAS = true;
+        const CONTACTO_ROXANA_TEL = '+56948167673';
+        const CONTACTO_KARINA_TEL = '+56959761427';
+        const MENSAJE_CIERRE_CONTACTOS = 'Las inscripciones están cerradas. Comunícate con Hermana Roxana o Hermana Karina.';
         const VALOR_ADULTO = 5000;
         const VALOR_NINO = 3000;
 
@@ -1500,6 +1708,11 @@
         }
 
         function goToSlide(targetStep, direction = 'next', evt = null) {
+            // Bloquear acceso a los pasos de nueva inscripción cuando el formulario está cerrado
+            if (INSCRIPCIONES_CERRADAS && targetStep >= 1 && targetStep <= 5) {
+                showToast(MENSAJE_CIERRE_CONTACTOS);
+                return;
+            }
             const allSlides = document.querySelectorAll('.slide-step');
             allSlides.forEach(s => {
                 s.classList.remove('active', 'prev-anim');
@@ -1549,8 +1762,8 @@
 
             if (currentSlide === 0) {
                 backBtn.classList.add('hidden');
-                pill.innerText = 'Invitación';
-                fill.style.width = '14%';
+                pill.innerText = INSCRIPCIONES_CERRADAS ? 'Cerrado' : 'Invitación';
+                fill.style.width = INSCRIPCIONES_CERRADAS ? '100%' : '14%';
                 return;
             }
 
@@ -1568,6 +1781,10 @@
         }
 
         function nextSlide(evt = null) {
+            if (INSCRIPCIONES_CERRADAS && currentSlide === 0) {
+                showToast(MENSAJE_CIERRE_CONTACTOS);
+                return;
+            }
             if (currentSlide === 3 && formState.enGrupo !== 'Sí') {
                 goToSlide(5, 'next', evt);
             } else {
@@ -1733,7 +1950,7 @@
             if (e.key === 'Enter') {
                 if (currentSlide === 0) {
                     e.preventDefault();
-                    nextSlide();
+                    if (!INSCRIPCIONES_CERRADAS) nextSlide();
                 } else if (currentSlide === 1 || currentSlide === 2) {
                     e.preventDefault();
                     validateAndNext(currentSlide);
@@ -1745,6 +1962,10 @@
         });
 
         async function submitForm() {
+            if (INSCRIPCIONES_CERRADAS) {
+                showToast(MENSAJE_CIERRE_CONTACTOS);
+                return;
+            }
             const nombre = document.getElementById('nombreTitular').value.trim();
             const telefono = document.getElementById('telefonoTitular').value.trim();
             const mensaje = document.getElementById('mensaje').value.trim();
@@ -1910,6 +2131,48 @@
             document.getElementById('panelTransferenciaPost').style.display = 'block';
         }
 
+        // Cierra todos los menús desplegables de contacto y actualiza aria-expanded
+        function cerrarMenusContacto() {
+            document.querySelectorAll('.closed-contact-item').forEach(item => {
+                item.classList.remove('open');
+                const btn = item.querySelector('.btn-contact-toggle');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        // Alterna el menú de opciones del contacto seleccionado y cierra el otro
+        function toggleContactMenu(itemId, evt) {
+            if (evt) evt.stopPropagation();
+            const targetItem = document.getElementById(itemId);
+            if (!targetItem) return;
+
+            const yaAbierto = targetItem.classList.contains('open');
+            cerrarMenusContacto();
+
+            if (!yaAbierto) {
+                targetItem.classList.add('open');
+                const btn = targetItem.querySelector('.btn-contact-toggle');
+                if (btn) btn.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        // Cerrar el menú desplegable si el usuario toca fuera o presiona Escape
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.closed-contact-item')) {
+                cerrarMenusContacto();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') cerrarMenusContacto();
+        });
+
+        function copiarNumeroContacto(numero = CONTACTO_ROXANA_TEL, etiqueta = 'Hermana Roxana') {
+            const msgOk = `Número de ${etiqueta} copiado al portapapeles.`;
+            fallbackCopyText(numero, msgOk);
+            cerrarMenusContacto();
+        }
+
         function copiarDatosBancarios() {
             const texto = 'Karina Montanares\nBanco Estado\nCuenta RUT (Vista)\n13.776.354-0';
             if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1921,7 +2184,7 @@
             }
         }
 
-        function fallbackCopyText(text) {
+        function fallbackCopyText(text, successMsg = 'Datos bancarios copiados al portapapeles.') {
             const ta = document.createElement('textarea');
             ta.value = text;
             ta.style.position = 'fixed';
@@ -1930,7 +2193,7 @@
             ta.select();
             try {
                 document.execCommand('copy');
-                showToast('Datos bancarios copiados al portapapeles.', true);
+                showToast(successMsg, true);
             } catch (e) {
                 showToast('No se pudo copiar automáticamente.');
             }
@@ -2403,6 +2666,9 @@
 
             goToSlide(0, 'prev');
         }
+
+        // Aplicar estado inicial de cierre en la barra de progreso y etiqueta
+        updateProgressUI();
     </script>
 </body>
 </html>
